@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Desktop Companion GUI**: Standalone graphical interface for visual system updates, health status, and one-click snapshot rollbacks.
 - **Native Windows Port (Far Future)**: Support native Windows environments and package managers (Winget, Scoop, Chocolatey) alongside Linux/WSL.
 
+## [0.15.1] — 2026-12-04
+
+### Fixed
+- **Profile Group ID Pairing & Partial Readiness Notice**: Extracted profile Group IDs (`grp-...`) from pre-snapshot summaries when passing `--pre-id` to post-update snapshots so every configured profile target stays paired, warned when `checkpoint check --porcelain` reports `CHECKPOINT_GROUP_STATUS="partial"`, and documented `checkpoint --dry-run` (`-n`) alongside `advance --check` in `README.md`.
+
 ## [0.15.0] — 2026-12-04
 
 ### Added

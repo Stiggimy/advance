@@ -501,8 +501,22 @@ EOF
         local cp_missing=true
         if command -v checkpoint >/dev/null 2>&1; then
             cp_missing=false
-            if checkpoint check >/dev/null 2>&1; then
+            local cp_check_out=""
+            if cp_check_out=$(checkpoint check --porcelain 2>/dev/null); then
                 cp_ready=true
+                local cp_group_status="" cp_profile="" cp_targets="" ck cv
+                while IFS='=' read -r ck cv || [[ -n "$ck" ]]; do
+                    ck="${ck%$'\r'}"; cv="${cv%$'\r'}"
+                    cv="${cv#\"}"; cv="${cv%\"}"
+                    case "$ck" in
+                        CHECKPOINT_GROUP_STATUS) cp_group_status="$cv" ;;
+                        CHECKPOINT_PROFILE) cp_profile="$cv" ;;
+                        CHECKPOINT_TARGETS) cp_targets="$cv" ;;
+                    esac
+                done <<< "$cp_check_out"
+                if [[ "$cp_group_status" == "partial" ]]; then
+                    ui_warn "Snapshot profile '${cp_profile:-default}' is partially ready (${cp_targets:-partial}). Run 'checkpoint check' for details."
+                fi
             fi
         fi
 
@@ -757,7 +771,10 @@ EOF
         if run_with_retry "Pre-Snapshot" "checkpoint" "$snap_cmd" "" "" "" "" "" "" "${cli_stall_timeout:-${STALL_TIMEOUT:-0}}"; then
             local clean_last
             clean_last=$(echo "$LAST_CMD_OUTPUT" | sed -E 's/\x1B\[[0-9;]*[a-zA-Z]//g')
-            PRE_SNAPSHOT_ID=$(echo "$clean_last" | sed -n 's/.*Snapshot created: *\([^ ]*\).*/\1/p' | tail -n 1)
+            PRE_SNAPSHOT_ID=$(echo "$clean_last" | sed -n 's/.*\[Profile Group Summary: *\([^ )]*\).*/\1/p' | tail -n 1)
+            if [[ -z "$PRE_SNAPSHOT_ID" ]]; then
+                PRE_SNAPSHOT_ID=$(echo "$clean_last" | sed -n 's/.*Snapshot created: *\([^ ]*\).*/\1/p' | tail -n 1)
+            fi
             if [[ -z "$PRE_SNAPSHOT_ID" || "$PRE_SNAPSHOT_ID" == "done" ]]; then
                 PRE_SNAPSHOT_ID=$(checkpoint -l --porcelain 2>/dev/null | head -n 1 | awk '{print $1}')
             fi

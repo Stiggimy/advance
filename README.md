@@ -94,7 +94,10 @@ advance --keep-snapshot                  # Protect post-update snapshot as [KEEP
 advance --keep 10                        # Keep the last 10 normal snapshots (short: -k 10)
 advance --only-pre-snapshot              # Only create a pre-update snapshot and exit (short: -oprs)
 advance --only-post-snapshot             # Only create a post-update snapshot and exit (short: -ops)
+checkpoint --dry-run                     # Preview Checkpoint's snapshot plan safely without making changes (short: -n)
 ```
+
+> **Preview before updating:** Run `advance --check` (`-ch`) to see pending package updates without installing anything, and `checkpoint --dry-run` (`-n`) to inspect which snapshot targets and commands will run (and whether every target is ready).
 
 ---
 
