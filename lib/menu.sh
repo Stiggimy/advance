@@ -5,6 +5,12 @@
 # Lazy-loaded on-demand when "advance config" or "advance schedule" is called
 # ==============================================================================
 
+if ! declare -f _adv_wizard_infer_from_cmd >/dev/null 2>&1; then
+    _adv_wiz_lib="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/wizard.sh"
+    [[ -f "$_adv_wiz_lib" ]] && source "$_adv_wiz_lib"
+    unset _adv_wiz_lib
+fi
+
 config_export() {
     local target="$1"
     load_custom_managers
@@ -1390,6 +1396,672 @@ _format_group_order_preview() {
     done
 }
 
+_adv_wizard_sync_locals_to_wiz() {
+    WIZ_NAME="$name"
+    WIZ_EMOJI="$emoji"
+    WIZ_UPDATE_CMD="$update_cmd"
+    WIZ_REQUIRES_CMD="$requires_cmd"
+    WIZ_GROUP="$target_group"
+    WIZ_PRIORITY="$priority"
+    WIZ_CHECK_CMD="$check_cmd"
+    WIZ_CHECK_EXIT_CODE="$check_exit_code"
+    WIZ_CHECK_FILTER="$check_filter"
+    WIZ_CHECK_TIMEOUT_FB="$check_timeout_fb"
+    WIZ_FLAGS_AUTO_CONFIRM="$flags_auto_confirm"
+    WIZ_FLAGS_INTERACTIVE="$flags_interactive"
+    WIZ_AUTO_CONFIRM="$auto_confirm"
+    WIZ_FLAGS_OVERRIDE="$flags_override"
+    WIZ_FLAGS="$extra_flags"
+    WIZ_COLOR_FLAG="$color_flag"
+    WIZ_EXCLUDE_FLAG="$exclude_flag"
+    WIZ_EXCLUDE_JOIN="$exclude_join"
+    WIZ_EXCLUDE_HOLD_CMD="$exclude_hold_cmd"
+    WIZ_EXCLUDE_UNHOLD_CMD="$exclude_unhold_cmd"
+    WIZ_POST_UPDATE_MSG_ID="$post_update_msg_id"
+    WIZ_POST_UPDATE_MSG="$post_update_msg"
+    WIZ_CHECK_DEP_BIN="$check_dep_bin"
+    WIZ_CHECK_DEP_CMD="$check_dep_cmd"
+    WIZ_PROBE_CMD="$probe_cmd"
+    WIZ_LOCK_FILE="$lock_file"
+    WIZ_STALL_TIMEOUT="$stall_timeout"
+}
+
+_adv_wizard_sync_wiz_to_locals() {
+    name="$WIZ_NAME"
+    emoji="${WIZ_EMOJI:-📦}"
+    update_cmd="$WIZ_UPDATE_CMD"
+    requires_cmd="$WIZ_REQUIRES_CMD"
+    target_group="$WIZ_GROUP"
+    priority="${WIZ_PRIORITY:-0}"
+    check_cmd="$WIZ_CHECK_CMD"
+    check_exit_code="$WIZ_CHECK_EXIT_CODE"
+    check_filter="$WIZ_CHECK_FILTER"
+    check_timeout_fb="$WIZ_CHECK_TIMEOUT_FB"
+    flags_auto_confirm="$WIZ_FLAGS_AUTO_CONFIRM"
+    flags_interactive="$WIZ_FLAGS_INTERACTIVE"
+    auto_confirm="$WIZ_AUTO_CONFIRM"
+    flags_override="$WIZ_FLAGS_OVERRIDE"
+    extra_flags="$WIZ_FLAGS"
+    color_flag="$WIZ_COLOR_FLAG"
+    exclude_flag="$WIZ_EXCLUDE_FLAG"
+    exclude_join="${WIZ_EXCLUDE_JOIN:-,}"
+    exclude_hold_cmd="$WIZ_EXCLUDE_HOLD_CMD"
+    exclude_unhold_cmd="$WIZ_EXCLUDE_UNHOLD_CMD"
+    post_update_msg_id="$WIZ_POST_UPDATE_MSG_ID"
+    post_update_msg="$WIZ_POST_UPDATE_MSG"
+    check_dep_bin="$WIZ_CHECK_DEP_BIN"
+    check_dep_cmd="$WIZ_CHECK_DEP_CMD"
+    probe_cmd="$WIZ_PROBE_CMD"
+    lock_file="$WIZ_LOCK_FILE"
+    stall_timeout="$WIZ_STALL_TIMEOUT"
+}
+
+_adv_wizard_commit_manager() {
+    local target_dir="$CUSTOM_DIR"
+    [[ -n "$target_group" ]] && target_dir="$CUSTOM_DIR/$target_group"
+    local conf_file="$target_dir/${name// /_}.conf"
+
+    save_custom_manager "$name" "$emoji" "$check_cmd" "$update_cmd" \
+        "$flags_auto_confirm" "$flags_interactive" "$flags_override" "true" "$conf_file" \
+        "$requires_cmd" "$priority" "$extra_flags" "$auto_confirm" "$color_flag" \
+        "$exclude_flag" "$exclude_join" "$exclude_hold_cmd" "$exclude_unhold_cmd" \
+        "$check_exit_code" "$check_filter" "$check_timeout_fb" \
+        "$post_update_msg_id" "$post_update_msg" \
+        "$check_dep_bin" "$check_dep_cmd" "$probe_cmd" "$lock_file" "$stall_timeout"
+
+    load_custom_managers
+    if [[ -n "$target_group" ]]; then
+        local new_k
+        for ((new_k=0; new_k<${#CUSTOM_FILES[@]}; new_k++)); do
+            if [[ "${CUSTOM_FILES[$new_k]}" == "$conf_file" ]]; then
+                _set_manager_priority_conflict_free "$new_k" "$priority"
+                break
+            fi
+        done
+    fi
+
+    _adv_wizard_delete_draft "$resumed_draft"
+    ui_ok "Package manager '$name' added and enabled successfully!"
+    target_meta="mgr:$name"
+}
+
+add_custom_manager_wizard() {
+    local groups=("$@")
+    _adv_wizard_reset_fields
+
+    local name="" emoji="📦" update_cmd="" requires_cmd="" target_group="" priority="0"
+    local check_cmd="" check_exit_code="" check_filter="" check_timeout_fb=""
+    local flags_auto_confirm="" flags_interactive="" auto_confirm=""
+    local flags_override="" extra_flags="" color_flag=""
+    local exclude_flag="" exclude_join="," exclude_hold_cmd="" exclude_unhold_cmd=""
+    local post_update_msg_id="" post_update_msg="" check_dep_bin="" check_dep_cmd=""
+    local probe_cmd="" lock_file="" stall_timeout=""
+    local resumed_draft="" has_progress=false
+
+    local _wiz_sigint_flag=false
+    local _prev_sigint_trap
+    _prev_sigint_trap=$(trap -p SIGINT || true)
+    trap '_wiz_sigint_flag=true' SIGINT
+
+    _adv_wizard_cleanup_trap() {
+        if [[ -n "$_prev_sigint_trap" ]]; then
+            eval "$_prev_sigint_trap"
+        else
+            trap - SIGINT
+        fi
+    }
+
+    # Check for saved partial drafts
+    local -a draft_rows=()
+    local d_line
+    while IFS= read -r d_line; do
+        [[ -n "$d_line" ]] && draft_rows+=("$d_line")
+    done < <(_adv_wizard_list_drafts)
+
+    if [[ ${#draft_rows[@]} -gt 0 ]]; then
+        local d_opts=()
+        local d_path d_name d_cmd d_saved
+        for d_line in "${draft_rows[@]}"; do
+            IFS='|' read -r d_path d_name d_cmd d_saved <<< "$d_line"
+            d_opts+=("$(e 📝)Resume Draft: $d_name — $d_cmd (saved $d_saved)"$'\t'"resume:$d_path")
+        done
+        d_opts+=("$(e ✨)Start Fresh (New Package Manager)"$'\t'"fresh")
+        d_opts+=("$(e 🗑️)Delete All Saved Drafts"$'\t'"clear")
+        d_opts+=("$(e ❌)Cancel"$'\t'"cancel")
+
+        local d_pick
+        d_pick=$(printf "%s\n" "${d_opts[@]}" | fzf --delimiter=$'\t' --with-nth=1 --height 12 --reverse \
+            --header "Saved Partial Drafts Found")
+        local d_meta="${d_pick#*$'\t'}"
+        if [[ -z "$d_pick" || "$d_meta" == "cancel" ]]; then
+            _adv_wizard_cleanup_trap
+            ui_info "Wizard cancelled."
+            return 0
+        elif [[ "$d_meta" == "clear" ]]; then
+            for d_line in "${draft_rows[@]}"; do
+                IFS='|' read -r d_path _ _ _ <<< "$d_line"
+                _adv_wizard_delete_draft "$d_path"
+            done
+            ui_ok "Cleared saved drafts."
+        elif [[ "$d_meta" == resume:* ]]; then
+            resumed_draft="${d_meta#resume:}"
+            if _adv_wizard_load_draft "$resumed_draft"; then
+                _adv_wizard_sync_wiz_to_locals
+                has_progress=true
+                ui_ok "Resumed draft '${name:-unnamed}'."
+            fi
+        fi
+    fi
+
+    ui_info "Add New Package Manager Wizard"
+    echo -e "${C_DIM}Type your update command and Advance will auto-detect everything it can.${C_RESET}\n"
+
+    # Choose Express vs Comprehensive
+    local wiz_modes=(
+        "$(e ⚡)Express Setup (Recommended)    — Enter your update command; auto-infers defaults in 1–2 steps"
+        "$(e 🧭)Comprehensive Walkthrough      — Step-by-step setup with plain-language guides & examples"
+    )
+    local w_choice
+    w_choice=$(printf "%s\n" "${wiz_modes[@]}" | fzf --height 8 --reverse \
+        --header "Select Setup Mode" \
+        --preview 'case "{}" in
+            *Express*)
+                echo -e "⚡ Express Setup (Fastest)\n──────────────────────────\n1. Paste or type the command you run to update packages.\n2. Advance automatically extracts the tool name, any confirmation flag (-y, --noconfirm, etc.), and matching catalog defaults.\n3. Confirm the display name and save in one click (or inspect/tweak any field first)." ;;
+            *Comprehensive*)
+                echo -e "🧭 Comprehensive Walkthrough\n────────────────────────────\nStep-by-step setup with plain-language explanations and copy-paste examples for every option:\n• Update command & auto-detected binary\n• Category / priority group (standalone vs alternative)\n• Update check detection mode\n• Confirmation prompt behavior\n• Full Review & Save screen\n\nYou can save a partial draft if you exit early." ;;
+        esac' --preview-window=right:55%:wrap)
+
+    if [[ -z "$w_choice" || "$_wiz_sigint_flag" == true ]]; then
+        _wiz_sigint_flag=false
+        if [[ "$has_progress" == true ]]; then
+            _adv_wizard_sync_locals_to_wiz
+            _adv_wizard_confirm_exit true "$resumed_draft"
+            [[ "$WIZ_EXIT_ACTION" != "continue" ]] && { _adv_wizard_cleanup_trap; return 0; }
+        else
+            _adv_wizard_cleanup_trap
+            ui_info "Wizard cancelled."
+            return 0
+        fi
+    fi
+
+    local is_express=true
+    [[ "$w_choice" == *"Comprehensive"* ]] && is_express=false
+
+    # Step 1 (Command-First): Update Command
+    while true; do
+        echo -e "\n${C_BOLD}Step 1: Update Command${C_RESET}"
+        echo "What command do you normally run in a terminal to update these packages?"
+        echo -e "${C_DIM}Copy-paste examples:  my-tool update   |   sudo pkgmgr upgrade -y   |   tool self-update${C_RESET}"
+        local cmd_prompt="Update Command"
+        [[ -n "$update_cmd" ]] && cmd_prompt+=" [Enter to keep: $update_cmd]"
+        echo -n "${cmd_prompt}: "
+        local input_cmd=""
+        if ! read -r input_cmd || [[ "$_wiz_sigint_flag" == true ]]; then
+            _wiz_sigint_flag=false
+            _adv_wizard_sync_locals_to_wiz
+            _adv_wizard_confirm_exit "$has_progress" "$resumed_draft"
+            [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+            _adv_wizard_cleanup_trap
+            return 0
+        fi
+        input_cmd=$(trim "$input_cmd")
+        if [[ -z "$input_cmd" ]]; then
+            if [[ -n "$update_cmd" ]]; then
+                break
+            fi
+            _adv_wizard_sync_locals_to_wiz
+            _adv_wizard_confirm_exit "$has_progress" "$resumed_draft"
+            [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+            _adv_wizard_cleanup_trap
+            [[ "$has_progress" != true ]] && ui_info "Wizard cancelled."
+            return 0
+        fi
+
+        if [[ "$input_cmd" != "$update_cmd" || -z "$resumed_draft" ]]; then
+            _adv_wizard_infer_from_cmd "$input_cmd"
+            _adv_wizard_sync_wiz_to_locals
+            priority=$(_get_next_free_group_priority "$target_group" "highest")
+        fi
+        has_progress=true
+        break
+    done
+
+    # Show clear auto-inference card
+    echo -e "\n${C_CYAN}${C_BOLD}Auto-Detected Settings:${C_RESET}"
+    echo "  • Command to run:    $update_cmd"
+    echo "  • Required tool:     ${requires_cmd:-(none detected)}"
+    echo "  • Auto-confirm flag: ${flags_auto_confirm:-(none — follows global settings)}"
+    echo "  • Category / group:  ${target_group:-(standalone — runs alongside all others)}"
+    echo "  • Update check:      ${check_cmd:-(always runs)}"
+    if [[ -n "$WIZ_INFER_NOTES" ]]; then
+        while IFS= read -r nline; do
+            [[ -n "$nline" ]] && echo -e "  ${C_DIM}ℹ $nline${C_RESET}"
+        done <<< "$WIZ_INFER_NOTES"
+    fi
+
+    # Step 2: Confirm / Edit Display Name
+    local suggested_name="${name:-Custom Manager}"
+    while true; do
+        echo -e "\n${C_BOLD}Step 2: Display Name${C_RESET}"
+        echo "Pick a short friendly name shown in Advance status lists and summaries."
+        echo -n "Display Name [Enter for '$suggested_name']: "
+        local input_name=""
+        if ! read -r input_name || [[ "$_wiz_sigint_flag" == true ]]; then
+            _wiz_sigint_flag=false
+            _adv_wizard_sync_locals_to_wiz
+            _adv_wizard_confirm_exit true "$resumed_draft"
+            [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+            _adv_wizard_cleanup_trap
+            return 0
+        fi
+        input_name=$(trim "$input_name")
+        [[ -z "$input_name" ]] && input_name="$suggested_name"
+
+        if [[ "$input_name" =~ [/\\:] ]]; then
+            ui_error "Manager name cannot contain slashes or colons. Choose another name."
+            continue
+        fi
+
+        local dup=false j
+        for ((j=0; j<${#CUSTOM_NAMES[@]}; j++)); do
+            if [[ "${CUSTOM_NAMES[$j],,}" == "${input_name,,}" ]]; then
+                dup=true
+                break
+            fi
+        done
+        if [[ "$dup" == true ]]; then
+            ui_error "Manager name '$input_name' already exists. Choose another name."
+            continue
+        fi
+        name="$input_name"
+        break
+    done
+
+    local go_review=true
+
+    if [[ "$is_express" == true ]]; then
+        while true; do
+            local exp_opts=(
+                "$(e ✅)Save & Enable '$name' Now       — Finish immediately with auto-detected defaults"
+                "$(e 🔧)Review / Customize Any Field     — Inspect or edit flags, check command, group, or timeouts"
+                "$(e ❌)Exit Wizard                      — Save a partial draft or discard"
+            )
+            local exp_pick
+            exp_pick=$(printf "%s\n" "${exp_opts[@]}" | fzf --height 8 --reverse \
+                --header "Express Summary for '$name' ($update_cmd)")
+            if [[ -z "$exp_pick" || "$exp_pick" == *"Exit Wizard"* || "$_wiz_sigint_flag" == true ]]; then
+                _wiz_sigint_flag=false
+                _adv_wizard_sync_locals_to_wiz
+                _adv_wizard_confirm_exit true "$resumed_draft"
+                [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+                _adv_wizard_cleanup_trap
+                return 0
+            elif [[ "$exp_pick" == *"Save & Enable"* ]]; then
+                _adv_wizard_commit_manager
+                _adv_wizard_cleanup_trap
+                return 0
+            else
+                go_review=true
+                break
+            fi
+        done
+    else
+        # Comprehensive Walkthrough (every field pre-filled from inference; ESC offers safe draft exit)
+        # Step 3: Required Binary
+        while true; do
+            echo -e "\n${C_BOLD}Step 3: Installed Program Check (REQUIRES_CMD)${C_RESET}"
+            echo "Advance checks if this program exists on your computer before running it."
+            echo -e "${C_DIM}Tip: Press Enter to keep '${requires_cmd:-(none)}', or type 'none' to skip this check.${C_RESET}"
+            echo -n "Program command [Enter to keep '${requires_cmd:-(none)}']: "
+            local in_req=""
+            if ! read -r in_req || [[ "$_wiz_sigint_flag" == true ]]; then
+                _wiz_sigint_flag=false
+                _adv_wizard_sync_locals_to_wiz
+                _adv_wizard_confirm_exit true "$resumed_draft"
+                [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+                _adv_wizard_cleanup_trap
+                return 0
+            fi
+            in_req=$(trim "$in_req")
+            if [[ "$in_req" == "none" || "$in_req" == "-" || "$in_req" == "clear" ]]; then
+                requires_cmd=""
+            elif [[ -n "$in_req" ]]; then
+                requires_cmd="$in_req"
+            fi
+            break
+        done
+
+        # Step 4: Group / Category
+        while true; do
+            local grp_opts=()
+            local g
+            for g in "${groups[@]}"; do
+                [[ -n "$g" ]] && grp_opts+=("$g")
+            done
+            grp_opts+=("(standalone — runs independently alongside all other managers)")
+            grp_opts+=("(new group — create a new mutually-exclusive category)")
+            grp_opts+=("$(e ⏭️)(skip to Review & Save)")
+
+            echo -e "\n${C_BOLD}Step 4: Category / Group${C_RESET}"
+            echo "Standalone tools always run; grouped tools compete so only your top-priority choice runs."
+
+            local grp_choice
+            grp_choice=$(printf "%s\n" "${grp_opts[@]}" | fzf --height 14 --reverse \
+                --header "Select Group for '$name' (Current: ${target_group:-standalone})" \
+                --preview 'case "{}" in
+                    *skip*)
+                        echo -e "Skip to Review\n──────────────\nKeeps current group setting and jumps straight to Review & Save." ;;
+                    "(standalone"*)
+                        echo -e "Standalone Manager\n──────────────────\n• Runs independently alongside all other managers.\n• Best for tools with no alternatives on your system." ;;
+                    "(new group"*)
+                        echo -e "Create New Category / Group\n───────────────────────────\n• Only the highest-priority available tool in a group runs (others act as fallbacks)." ;;
+                    *)
+                        echo -e "Existing Group: {}\n──────────────────\n• Only the highest-priority available tool in '\''{}'\'' runs." ;;
+                esac' --preview-window=right:55%:wrap)
+
+            if [[ -z "$grp_choice" || "$_wiz_sigint_flag" == true ]]; then
+                _wiz_sigint_flag=false
+                _adv_wizard_sync_locals_to_wiz
+                _adv_wizard_confirm_exit true "$resumed_draft"
+                [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+                _adv_wizard_cleanup_trap
+                return 0
+            fi
+
+            if [[ "$grp_choice" == *skip* ]]; then
+                go_review=true
+                break
+            elif [[ "$grp_choice" == "(new group"* ]]; then
+                echo -n "Enter new group name (e.g. tools, lang, apps): "
+                local new_grp=""
+                read -r new_grp || true
+                new_grp=$(trim "$new_grp")
+                if [[ -z "$new_grp" ]]; then
+                    continue
+                fi
+                new_grp="${new_grp//[\/\\\:]/}"
+                new_grp=$(echo "$new_grp" | tr '[:upper:]' '[:lower:]' | tr ' ' '_')
+                [[ -n "$new_grp" ]] && target_group="$new_grp"
+            elif [[ "$grp_choice" == "(standalone"* ]]; then
+                target_group=""
+            else
+                target_group="$grp_choice"
+            fi
+            priority=$(_get_next_free_group_priority "$target_group" "highest")
+            break
+        done
+
+        # Step 5: Check Updates Mode (unless skipped)
+        if [[ "$grp_choice" != *skip* ]]; then
+            while true; do
+                echo -e "\n${C_BOLD}Step 5: Check Updates Mode${C_RESET}"
+                echo "Choose how Advance checks whether '$name' has pending updates (current: ${check_cmd:-Always Run})."
+                if ! _select_check_mode "$check_cmd" "$check_exit_code" "$check_filter" || [[ "$_wiz_sigint_flag" == true ]]; then
+                    _wiz_sigint_flag=false
+                    _adv_wizard_sync_locals_to_wiz
+                    _adv_wizard_confirm_exit true "$resumed_draft"
+                    [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+                    _adv_wizard_cleanup_trap
+                    return 0
+                fi
+                check_cmd="$SEL_CHECK_CMD"
+                check_exit_code="$SEL_CHECK_EXIT_CODE"
+                check_filter="$SEL_CHECK_FILTER"
+                break
+            done
+
+            # Step 6: Confirmation Mode
+            while true; do
+                echo -e "\n${C_BOLD}Step 6: Confirmation Prompts${C_RESET}"
+                echo "Choose how '$name' handles [Y/n] prompts (current auto-confirm: ${flags_auto_confirm:-global default})."
+                if ! _select_confirm_mode "$flags_auto_confirm" "$flags_interactive" || [[ "$_wiz_sigint_flag" == true ]]; then
+                    _wiz_sigint_flag=false
+                    _adv_wizard_sync_locals_to_wiz
+                    _adv_wizard_confirm_exit true "$resumed_draft"
+                    [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+                    _adv_wizard_cleanup_trap
+                    return 0
+                fi
+                flags_auto_confirm="$SEL_AUTO_CONFIRM"
+                flags_interactive="$SEL_INTERACTIVE"
+                auto_confirm="$SEL_AUTO_CONFIRM_MODE"
+                break
+            done
+        fi
+    fi
+
+    # Review & Save Screen with Safe Exit
+    if [[ "$go_review" == true ]]; then
+        while true; do
+            local cf_summary="${flags_auto_confirm:-(none)}"
+            [[ "$flags_auto_confirm" == "none" ]] && cf_summary="none (already non-interactive)"
+            [[ -n "$flags_interactive" ]] && cf_summary="interactive ($flags_interactive)"
+            [[ "$auto_confirm" == "false" && -z "$flags_interactive" ]] && cf_summary="manual prompt (always interactive)"
+
+            local chk_summary="${check_cmd:-(Always Runs)}"
+            [[ -n "$check_cmd" && -n "$check_exit_code" ]] && chk_summary="$check_cmd [exit:$check_exit_code]"
+
+            local rev_opts=(
+                "$(e ✅)Save & Enable Manager"
+                "$(e 🔍)Required Binary:          ${requires_cmd:-(none)}"
+                "$(e 🚀)Update Command:           $update_cmd"
+                "$(e 🔎)Check Updates & Survey:   $chk_summary"
+                "$(e 📁)Group / Category:         ${target_group:-(standalone)}"
+                "$(e 🤖)Confirmation Mode:        $cf_summary"
+                "$(e 🎨)Emoji Icon:               $emoji"
+                "$(e 🔢)Group Priority:           $priority"
+                "$(e 🚩)Persistent Flags:         ${extra_flags:-(none)}"
+                "$(e 🌈)Color Flag:               ${color_flag:-(none)}"
+                "$(e 💥)File Conflict Override:   ${flags_override:-(none)}"
+                "$(e 🚫)Package Exclude Flag:     ${exclude_flag:-(none)} [join: ${exclude_join:-,}]"
+                "$(e ⚙️)Advanced Engine Settings... (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
+                "---"
+                "$(e ❌)Cancel / Save Draft"
+            )
+
+            local preview_text
+            preview_text=$(cat <<PREV_EOF
+=== $(e "$emoji") $name ===
+
+  Status:        Enabled
+  Required Cmd:  ${requires_cmd:-(none)}
+  Probe Cmd:     ${probe_cmd:-(none)}
+  Group:         ${target_group:-(standalone)}
+  Priority:      $priority
+
+── Commands & Survey ──
+  Update Cmd:    $update_cmd
+  Check Cmd:     ${check_cmd:-(always runs)}
+  Exit Code:     ${check_exit_code:-(standard)}
+  Noise Filter:  ${check_filter:-(none)}
+  Fallback Cmd:  ${check_timeout_fb:-(none)}
+  Dep Binary:    ${check_dep_bin:-(none)}
+
+── Confirmation & Flags ──
+  Confirm Mode:  $cf_summary
+  Auto-Confirm:  ${flags_auto_confirm:-(none)}
+  Interactive:   ${flags_interactive:-(none)}
+  Override Flag: ${flags_override:-(none)}
+  Color Flag:    ${color_flag:-(none)}
+  Extra Flags:   ${extra_flags:-(none)}
+
+── Exclusions & Engine ──
+  Lock File:     ${lock_file:-(none)}
+  Stall Timeout: ${stall_timeout:-(follow global)}
+  Exclude Flag:  ${exclude_flag:-(none)}
+  Join Mode:     ${exclude_join:-,}
+  Hold Cmd:      ${exclude_hold_cmd:-(none)}
+  Unhold Cmd:    ${exclude_unhold_cmd:-(none)}
+  Post-Msg:      ${post_update_msg:-(none)}
+PREV_EOF
+)
+            local rev_choice
+            rev_choice=$(export MGR_PREV="$preview_text"; printf "%s\n" "${rev_opts[@]}" | fzf --height 20 --reverse \
+                --header "=== Review & Save Manager: $name ===" \
+                --preview 'printf "%s\n" "$MGR_PREV"' --preview-window=right:55%:wrap)
+
+            if [[ -z "$rev_choice" || "$rev_choice" == *Cancel* || "$_wiz_sigint_flag" == true ]]; then
+                _wiz_sigint_flag=false
+                unset MGR_PREV
+                _adv_wizard_sync_locals_to_wiz
+                _adv_wizard_confirm_exit true "$resumed_draft"
+                [[ "$WIZ_EXIT_ACTION" == "continue" ]] && continue
+                _adv_wizard_cleanup_trap
+                return 0
+            fi
+
+            if [[ "$rev_choice" == *"Save & Enable"* ]]; then
+                unset MGR_PREV
+                _adv_wizard_commit_manager
+                _adv_wizard_cleanup_trap
+                return 0
+            elif [[ "$rev_choice" == *"Advanced Engine Settings"* ]]; then
+                _edit_advanced_settings_menu "wizard"
+            elif [[ "$rev_choice" == *"Required Binary"* ]]; then
+                echo -n "Enter required binary (command in PATH, 'none' to clear) [current: ${requires_cmd:-(none)}]: "
+                read -r r_val
+                r_val=$(trim "$r_val")
+                [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && requires_cmd=""
+                [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && requires_cmd="$r_val"
+            elif [[ "$rev_choice" == *"Update Command"* ]]; then
+                echo -n "Enter update command [current: $update_cmd]: "
+                read -r r_val
+                r_val=$(trim "$r_val")
+                [[ -n "$r_val" ]] && update_cmd="$r_val"
+            elif [[ "$rev_choice" == *"Group / Category"* ]]; then
+                local mv_groups
+                mapfile -t mv_groups < <(get_all_groups)
+                local mv_opts=()
+                for g in "${mv_groups[@]}"; do
+                    [[ -n "$g" ]] && mv_opts+=("$g")
+                done
+                mv_opts+=("(standalone — runs independently alongside all other managers)")
+                mv_opts+=("(new group — create a new mutually-exclusive category)")
+                local g_pick
+                g_pick=$(printf "%s\n" "${mv_opts[@]}" | fzf --height 14 --reverse \
+                    --header "Select group for '$name'" \
+                    --preview 'case "{}" in
+                        "(standalone"*)
+                            echo -e "Standalone Manager\n──────────────────\n• Runs independently alongside all other managers." ;;
+                        "(new group"*)
+                            echo -e "Create New Category / Group\n───────────────────────────\n• Creates a new mutually-exclusive category." ;;
+                        *)
+                            echo -e "Existing Group: {}\n──────────────────\n• Belongs to the '\''{}'\'' mutually-exclusive category." ;;
+                    esac' --preview-window=right:55%:wrap)
+                if [[ "$g_pick" == "(new group"* ]]; then
+                    echo -n "Enter new group name: "
+                    read -r new_g
+                    new_g=$(trim "$new_g")
+                    if [[ -n "$new_g" ]]; then
+                        new_g="${new_g//[\/\\\:]/}"
+                        new_g=$(echo "$new_g" | tr '[:upper:]' '[:lower:]' | tr ' ' '_')
+                        if [[ -n "$new_g" ]]; then
+                            target_group="$new_g"
+                            priority=$(_get_next_free_group_priority "$target_group" "highest")
+                        fi
+                    fi
+                elif [[ "$g_pick" == "(standalone"* ]]; then
+                    target_group=""
+                    priority="0"
+                elif [[ -n "$g_pick" ]]; then
+                    target_group="$g_pick"
+                    priority=$(_get_next_free_group_priority "$target_group" "highest")
+                fi
+            elif [[ "$rev_choice" == *"Confirmation Mode"* ]]; then
+                if _select_confirm_mode "$flags_auto_confirm" "$flags_interactive"; then
+                    flags_auto_confirm="$SEL_AUTO_CONFIRM"
+                    flags_interactive="$SEL_INTERACTIVE"
+                    auto_confirm="$SEL_AUTO_CONFIRM_MODE"
+                fi
+            elif [[ "$rev_choice" == *"Emoji Icon"* ]]; then
+                echo -n "Enter emoji icon [current: $emoji]: "
+                read -r r_val
+                r_val=$(trim "$r_val")
+                [[ -n "$r_val" ]] && emoji="$r_val"
+            elif [[ "$rev_choice" == *"Check Updates"* ]]; then
+                _edit_check_settings_menu "wizard"
+            elif [[ "$rev_choice" == *"Group Priority"* ]]; then
+                if [[ -n "$target_group" ]]; then
+                    local p_high p_low
+                    p_high=$(_get_next_free_group_priority "$target_group" "highest")
+                    p_low=$(_get_next_free_group_priority "$target_group" "lowest")
+                    local p_opts=(
+                        "$(e 🥇)Highest Priority (P:$p_high) — Run as ★ Active Winner in '$target_group'"
+                        "$(e ⬇️)Fallback Priority (P:$p_low) — Run as ↳ Standby if others are missing"
+                        "$(e 🔢)Custom Priority Number...    — Enter integer manually"
+                    )
+                    local g_prev
+                    g_prev=$(_format_group_order_preview "$target_group")
+                    local p_pick
+                    p_pick=$(export GRP_PREV="$g_prev"; printf "%s\n" "${p_opts[@]}" | fzf --height 12 --reverse \
+                        --header "--- Select Priority in Group '$target_group' ---" \
+                        --preview 'printf "%s\n" "$GRP_PREV"' --preview-window=right:55%:wrap)
+                    unset GRP_PREV
+                    if [[ "$p_pick" == *"Highest Priority"* ]]; then
+                        priority="$p_high"
+                    elif [[ "$p_pick" == *"Fallback Priority"* ]]; then
+                        priority="$p_low"
+                    elif [[ "$p_pick" == *"Custom Priority"* ]]; then
+                        echo -n "Enter priority within group (integer, higher = preferred) [current: $priority]: "
+                        read -r r_val
+                        r_val=$(trim "$r_val")
+                        [[ "$r_val" =~ ^-?[0-9]+$ ]] && priority="$r_val"
+                    fi
+                else
+                    echo -n "Enter priority (integer, higher = preferred) [current: $priority]: "
+                    read -r r_val
+                    r_val=$(trim "$r_val")
+                    if [[ -n "$r_val" && "$r_val" =~ ^-?[0-9]+$ ]]; then
+                        priority="$r_val"
+                    elif [[ -n "$r_val" ]]; then
+                        ui_warn "Priority must be an integer."
+                    fi
+                fi
+            elif [[ "$rev_choice" == *"Persistent Flags"* ]]; then
+                echo -n "Enter persistent flags (e.g. --needed, 'none' to clear) [current: ${extra_flags:-(none)}]: "
+                read -r r_val
+                r_val=$(trim "$r_val")
+                [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && extra_flags=""
+                [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && extra_flags="$r_val"
+            elif [[ "$rev_choice" == *"Color Flag"* ]]; then
+                echo -n "Enter color output flag (e.g. --color=always, 'none' to clear) [current: ${color_flag:-(none)}]: "
+                read -r r_val
+                r_val=$(trim "$r_val")
+                [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && color_flag=""
+                [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && color_flag="$r_val"
+            elif [[ "$rev_choice" == *"File Conflict Override"* ]]; then
+                echo -n "Enter file conflict override flag (e.g. --overwrite '*', 'none' to clear) [current: ${flags_override:-(none)}]: "
+                read -r r_val
+                r_val=$(trim "$r_val")
+                [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && flags_override=""
+                [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && flags_override="$r_val"
+            elif [[ "$rev_choice" == *"Package Exclude Flag"* ]]; then
+                echo -n "Enter package exclude flag (e.g. --ignore, 'none' to clear, press Enter to keep) [current: ${exclude_flag:-(none)}]: "
+                read -r r_val
+                r_val=$(trim "$r_val")
+                if [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]]; then
+                    exclude_flag=""
+                else
+                    [[ -n "$r_val" ]] && exclude_flag="$r_val"
+                    if [[ -n "$exclude_flag" ]]; then
+                        echo -n "Enter join mode (comma, space, or repeat) [current: ${exclude_join:-,}]: "
+                        read -r r_join
+                        r_join=$(trim "$r_join")
+                        case "$r_join" in
+                            repeat|--repeat) exclude_join="repeat" ;;
+                            space|" ") exclude_join="space" ;;
+                            comma|",") exclude_join="," ;;
+                            *) [[ -n "$r_join" ]] && exclude_join="$r_join" ;;
+                        esac
+                    fi
+                fi
+            fi
+        done
+    fi
+    _adv_wizard_cleanup_trap
+    return 0
+}
+
 manage_custom_managers_menu() {
     local last_idx=0
     local target_meta=""
@@ -1700,448 +2372,7 @@ manage_custom_managers_menu() {
         fi
 
         if [[ "$choice" == *Add* ]]; then
-            ui_info "Add New Package Manager Wizard"
-            echo -e "${C_DIM}Follow the guided steps below to configure your custom package manager.${C_RESET}"
-            echo -e "${C_DIM}Press Enter on empty prompts to cancel at any time.${C_RESET}\n"
-
-            # Step 1: Manager Name
-            local name=""
-            while true; do
-                echo -e "${C_BOLD}Step 1: Manager Name${C_RESET}"
-                echo "Enter a unique display name (e.g. 'Flatpak', 'Cargo', 'My Tools')."
-                echo -n "Manager Name: "
-                read -r name
-                name=$(trim "$name")
-                if [[ -z "$name" ]]; then
-                    ui_info "Wizard cancelled."
-                    break
-                fi
-
-                if [[ "$name" =~ [/\\:] ]]; then
-                    ui_error "Manager name cannot contain slashes or colons. Choose another name."
-                    continue
-                fi
-
-                local dup=false
-                local j
-                for ((j=0; j<${#CUSTOM_NAMES[@]}; j++)); do
-                    if [[ "${CUSTOM_NAMES[$j],,}" == "${name,,}" ]]; then
-                        dup=true
-                        break
-                    fi
-                done
-                if [[ "$dup" == true ]]; then
-                    ui_error "Manager name '$name' already exists. Choose another name."
-                    continue
-                fi
-                break
-            done
-            [[ -z "$name" ]] && continue
-
-            # Step 2: Update Command (Mandatory)
-            echo -e "\n${C_BOLD}Step 2: Update Command (Mandatory)${C_RESET}"
-            echo "Enter the command Advance executes to update packages (e.g. 'sudo apt full-upgrade', 'flatpak update')."
-            local update_cmd=""
-            echo -n "Update Command: "
-            read -r update_cmd
-            update_cmd=$(trim "$update_cmd")
-            if [[ -z "$update_cmd" ]]; then
-                ui_info "Update command is required. Wizard cancelled."
-                continue
-            fi
-
-            local auto_bin
-            auto_bin=$(_infer_required_binary "$update_cmd")
-            local requires_cmd="$auto_bin"
-            local target_group=""
-            local priority="0"
-            local check_cmd="" check_exit_code="" check_filter=""
-            local flags_auto_confirm="" flags_interactive="" auto_confirm=""
-            local skip_wizard=false
-
-            local wiz_modes=(
-                "$(e 🧙)Guided Walkthrough            — Configure binary check, category, check updates, and flags step-by-step"
-                "$(e ⚡)Quick Setup (Skip to Review)    — Use smart defaults & jump straight to Review & Save"
-            )
-            local w_choice
-            w_choice=$(printf "%s\n" "${wiz_modes[@]}" | fzf --height 8 --reverse \
-                --header "Select Setup Mode for '$name'" \
-                --preview 'case "{}" in
-                    *Guided*)
-                        echo -e "Guided Walkthrough\n──────────────────\nStep-by-step interactive setup:\n• Step 3: Required binary check\n• Step 4: Category / priority group\n• Step 5: Check updates mode & command\n• Step 6: Confirmation handling & flags" ;;
-                    *Quick*)
-                        echo -e "Quick Setup with Smart Defaults\n────────────────────────────────\nSkips directly to the Review & Save screen using:\n• Inferred Binary: ${auto_bin:-(none)}\n• Category: standalone (runs alongside all other managers)\n• Check Updates: Always Run\n• Confirmation: Follow Global Settings\n\nYou can still customize or add advanced settings (probe, hold/unhold, flags) in Review & Save before saving." ;;
-                esac' --preview-window=right:55%:wrap)
-
-            [[ -z "$w_choice" ]] && { ui_info "Wizard cancelled."; continue; }
-
-            if [[ "$w_choice" == *"Quick Setup"* ]]; then
-                skip_wizard=true
-            fi
-
-            if [[ "$skip_wizard" == false ]]; then
-                # Step 3: Smart Binary Check (REQUIRES_CMD)
-                echo -e "\n${C_BOLD}Step 3: Smart Binary Check (REQUIRES_CMD)${C_RESET}"
-                echo "Advance checks for this binary in PATH before running to verify the tool is installed."
-                if [[ -n "$auto_bin" ]]; then
-                    local path_status="not found in PATH"
-                    if command -v "$auto_bin" >/dev/null 2>&1; then
-                        path_status="found in PATH"
-                    fi
-                    echo -e "Inferred binary: ${C_GREEN}${auto_bin}${C_RESET} (${path_status})"
-                    echo -n "Enter required binary [Enter for '$auto_bin', 'none' to clear, 'skip' to skip to Review]: "
-                    read -r requires_cmd
-                    requires_cmd=$(trim "$requires_cmd")
-                    if [[ -z "$requires_cmd" ]]; then
-                        requires_cmd="$auto_bin"
-                    elif [[ "$requires_cmd" == "none" || "$requires_cmd" == "-" || "$requires_cmd" == "clear" ]]; then
-                        requires_cmd=""
-                    elif [[ "$requires_cmd" == "skip" || "$requires_cmd" == "s" ]]; then
-                        requires_cmd="$auto_bin"
-                        skip_wizard=true
-                    fi
-                else
-                    echo -n "Enter required binary (command in PATH, leave empty for none, 'skip' to skip to Review): "
-                    read -r requires_cmd
-                    requires_cmd=$(trim "$requires_cmd")
-                    if [[ "$requires_cmd" == "skip" || "$requires_cmd" == "s" ]]; then
-                        requires_cmd=""
-                        skip_wizard=true
-                    fi
-                fi
-            fi
-
-            if [[ "$skip_wizard" == false ]]; then
-                # Step 4: Group & Category Selection
-                local grp_opts=()
-                for g in "${groups[@]}"; do
-                    [[ -n "$g" ]] && grp_opts+=("$g")
-                done
-                grp_opts+=("(standalone — runs independently alongside all other managers)")
-                grp_opts+=("(new group — create a new mutually-exclusive category)")
-                grp_opts+=("$(e ⏭️)(skip — standalone & jump straight to Review & Save)")
-
-                echo -e "\n${C_BOLD}Step 4: Group & Category Selection${C_RESET}"
-                echo "Choose whether '$name' runs independently or belongs to a mutually-exclusive group."
-
-                local grp_choice
-                grp_choice=$(printf "%s\n" "${grp_opts[@]}" | fzf --height 14 --reverse \
-                    --header "Select Group / Category for '$name'" \
-                    --preview 'case "{}" in
-                        *skip*)
-                            echo -e "Skip to Review\n──────────────\nKeeps '$name' as standalone and skips remaining steps directly to Review & Save." ;;
-                        "(standalone"*)
-                            echo -e "Standalone Manager\n──────────────────\n• Runs independently alongside all other managers.\n• No mutual exclusion: Advance executes every enabled standalone manager during system update.\n• Recommended for standalone tools (e.g. Flatpak, Snap, Homebrew, pipx)." ;;
-                        "(new group"*)
-                            echo -e "Create New Category / Group\n───────────────────────────\n• Creates a new mutually-exclusive category.\n• Advance executes only the single highest-priority enabled manager in this group.\n• Use when you have multiple alternatives for the same role (e.g. pacman vs yay vs paru)." ;;
-                        *)
-                            echo -e "Existing Group: {}\n──────────────────\n• Belongs to the '\''{}'\'' mutually-exclusive category.\n• Advance executes only the single highest-priority manager in this group.\n• If this manager has higher priority than existing members, it will run instead of them." ;;
-                    esac' --preview-window=right:55%:wrap)
-
-                [[ -z "$grp_choice" ]] && { ui_info "Wizard cancelled."; continue; }
-
-                if [[ "$grp_choice" == *skip* ]]; then
-                    target_group=""
-                    skip_wizard=true
-                elif [[ "$grp_choice" == "(new group"* ]]; then
-                    echo -n "Enter new group name (e.g. rust, system, python): "
-                    read -r target_group
-                    target_group=$(trim "$target_group")
-                    [[ -z "$target_group" ]] && { ui_info "Wizard cancelled."; continue; }
-                    target_group="${target_group//[\/\\\:]/}"
-                    target_group=$(echo "$target_group" | tr '[:upper:]' '[:lower:]' | tr ' ' '_')
-                    [[ -z "$target_group" ]] && { ui_info "Wizard cancelled."; continue; }
-                elif [[ "$grp_choice" != "(standalone"* ]]; then
-                    target_group="$grp_choice"
-                fi
-            fi
-
-            if [[ "$skip_wizard" == false ]]; then
-                # Step 5: Check Updates Mode (Optional)
-                echo -e "\n${C_BOLD}Step 5: Check Updates Mode${C_RESET}"
-                echo "Choose how Advance detects whether '$name' has updates available before running."
-                if ! _select_check_mode "" "" ""; then
-                    ui_info "Wizard cancelled."
-                    continue
-                fi
-                check_cmd="$SEL_CHECK_CMD"
-                check_exit_code="$SEL_CHECK_EXIT_CODE"
-                check_filter="$SEL_CHECK_FILTER"
-
-                # Step 6: Confirmation Mode Preset
-                echo -e "\n${C_BOLD}Step 6: Confirmation Mode Preset${C_RESET}"
-                echo "Choose how '$name' handles confirmation prompts during automatic vs manual runs."
-                if ! _select_confirm_mode "" ""; then
-                    ui_info "Wizard cancelled."
-                    continue
-                fi
-                flags_auto_confirm="$SEL_AUTO_CONFIRM"
-                flags_interactive="$SEL_INTERACTIVE"
-                auto_confirm="$SEL_AUTO_CONFIRM_MODE"
-            fi
-
-            # Review & Save with Live Preview
-            local emoji="📦"
-            local priority
-            priority=$(_get_next_free_group_priority "$target_group" "highest")
-            local flags_override=""
-            local extra_flags=""
-            local color_flag=""
-            local exclude_flag=""
-            local exclude_join=","
-            local exclude_hold_cmd=""
-            local exclude_unhold_cmd=""
-            local check_timeout_fb=""
-            local post_update_msg_id=""
-            local post_update_msg=""
-            local check_dep_bin=""
-            local check_dep_cmd=""
-            local probe_cmd=""
-            local lock_file=""
-            local stall_timeout=""
-
-            while true; do
-                local cf_summary="${flags_auto_confirm:-(none)}"
-                [[ "$flags_auto_confirm" == "none" ]] && cf_summary="none (already non-interactive)"
-                [[ -n "$flags_interactive" ]] && cf_summary="interactive ($flags_interactive)"
-                [[ "$auto_confirm" == "false" && -z "$flags_interactive" ]] && cf_summary="manual prompt (always interactive)"
-
-                local chk_summary="${check_cmd:-(Always Runs)}"
-                [[ -n "$check_cmd" && -n "$check_exit_code" ]] && chk_summary="$check_cmd [exit:$check_exit_code]"
-
-                local rev_opts=(
-                    "$(e ✅)Save & Enable Manager"
-                    "$(e 🔍)Required Binary:          ${requires_cmd:-(none)}"
-                    "$(e 🚀)Update Command:           $update_cmd"
-                    "$(e 🔎)Check Updates & Survey:   $chk_summary"
-                    "$(e 📁)Group / Category:         ${target_group:-(standalone)}"
-                    "$(e 🤖)Confirmation Mode:        $cf_summary"
-                    "$(e 🎨)Emoji Icon:               $emoji"
-                    "$(e 🔢)Group Priority:           $priority"
-                    "$(e 🚩)Persistent Flags:         ${extra_flags:-(none)}"
-                    "$(e 🌈)Color Flag:               ${color_flag:-(none)}"
-                    "$(e 💥)File Conflict Override:   ${flags_override:-(none)}"
-                    "$(e 🚫)Package Exclude Flag:     ${exclude_flag:-(none)} [join: ${exclude_join:-,}]"
-                    "$(e ⚙️)Advanced Engine Settings... (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
-                    "---"
-                    "$(e ❌)Cancel"
-                )
-
-                local preview_text
-                preview_text=$(cat <<PREV_EOF
-=== $(e "$emoji") $name ===
-
-  Status:        Enabled
-  Required Cmd:  ${requires_cmd:-(none)}
-  Probe Cmd:     ${probe_cmd:-(none)}
-  Group:         ${target_group:-(standalone)}
-  Priority:      $priority
-
-── Commands & Survey ──
-  Update Cmd:    $update_cmd
-  Check Cmd:     ${check_cmd:-(always runs)}
-  Exit Code:     ${check_exit_code:-(standard)}
-  Noise Filter:  ${check_filter:-(none)}
-  Fallback Cmd:  ${check_timeout_fb:-(none)}
-  Dep Binary:    ${check_dep_bin:-(none)}
-
-── Confirmation & Flags ──
-  Confirm Mode:  $cf_summary
-  Auto-Confirm:  ${flags_auto_confirm:-(none)}
-  Interactive:   ${flags_interactive:-(none)}
-  Override Flag: ${flags_override:-(none)}
-  Color Flag:    ${color_flag:-(none)}
-  Extra Flags:   ${extra_flags:-(none)}
-
-── Exclusions & Engine ──
-  Lock File:     ${lock_file:-(none)}
-  Stall Timeout: ${stall_timeout:-(follow global)}
-  Exclude Flag:  ${exclude_flag:-(none)}
-  Join Mode:     ${exclude_join:-,}
-  Hold Cmd:      ${exclude_hold_cmd:-(none)}
-  Unhold Cmd:    ${exclude_unhold_cmd:-(none)}
-  Post-Msg:      ${post_update_msg:-(none)}
-PREV_EOF
-)
-                local rev_choice
-                rev_choice=$(export MGR_PREV="$preview_text"; printf "%s\n" "${rev_opts[@]}" | fzf --height 20 --reverse \
-                    --header "=== Review & Save Manager: $name ===" \
-                    --preview 'printf "%s\n" "$MGR_PREV"' --preview-window=right:55%:wrap)
-
-                [[ -z "$rev_choice" || "$rev_choice" == *Cancel* ]] && { unset MGR_PREV; ui_info "Wizard cancelled."; break; }
-
-                if [[ "$rev_choice" == *"Save & Enable"* ]]; then
-                    local target_dir="$CUSTOM_DIR"
-                    [[ -n "$target_group" ]] && target_dir="$CUSTOM_DIR/$target_group"
-                    local conf_file="$target_dir/${name// /_}.conf"
-
-                    save_custom_manager "$name" "$emoji" "$check_cmd" "$update_cmd" \
-                        "$flags_auto_confirm" "$flags_interactive" "$flags_override" "true" "$conf_file" \
-                        "$requires_cmd" "$priority" "$extra_flags" "$auto_confirm" "$color_flag" \
-                        "$exclude_flag" "$exclude_join" "$exclude_hold_cmd" "$exclude_unhold_cmd" \
-                        "$check_exit_code" "$check_filter" "$check_timeout_fb" \
-                        "$post_update_msg_id" "$post_update_msg" \
-                        "$check_dep_bin" "$check_dep_cmd" "$probe_cmd" "$lock_file" "$stall_timeout"
-
-                    load_custom_managers
-                    if [[ -n "$target_group" ]]; then
-                        local new_k
-                        for ((new_k=0; new_k<${#CUSTOM_FILES[@]}; new_k++)); do
-                            if [[ "${CUSTOM_FILES[$new_k]}" == "$conf_file" ]]; then
-                                _set_manager_priority_conflict_free "$new_k" "$priority"
-                                break
-                            fi
-                        done
-                    fi
-
-                    ui_ok "Package manager '$name' added and enabled successfully!"
-                    unset MGR_PREV
-                    target_meta="mgr:$name"
-                    break
-                elif [[ "$rev_choice" == *"Advanced Engine Settings"* ]]; then
-                    _edit_advanced_settings_menu "wizard"
-                elif [[ "$rev_choice" == *"Required Binary"* ]]; then
-                    echo -n "Enter required binary (command in PATH, 'none' to clear) [current: ${requires_cmd:-(none)}]: "
-                    read -r r_val
-                    r_val=$(trim "$r_val")
-                    [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && requires_cmd=""
-                    [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && requires_cmd="$r_val"
-                elif [[ "$rev_choice" == *"Update Command"* ]]; then
-                    echo -n "Enter update command [current: $update_cmd]: "
-                    read -r r_val
-                    r_val=$(trim "$r_val")
-                    [[ -n "$r_val" ]] && update_cmd="$r_val"
-                elif [[ "$rev_choice" == *"Group / Category"* ]]; then
-                    local mv_groups
-                    mapfile -t mv_groups < <(get_all_groups)
-                    local mv_opts=()
-                    for g in "${mv_groups[@]}"; do
-                        [[ -n "$g" ]] && mv_opts+=("$g")
-                    done
-                    mv_opts+=("(standalone — runs independently alongside all other managers)")
-                    mv_opts+=("(new group — create a new mutually-exclusive category)")
-                    local g_pick
-                    g_pick=$(printf "%s\n" "${mv_opts[@]}" | fzf --height 14 --reverse \
-                        --header "Select group for '$name'" \
-                        --preview 'case "{}" in
-                            "(standalone"*)
-                                echo -e "Standalone Manager\n──────────────────\n• Runs independently alongside all other managers.\n• No mutual exclusion: Advance executes every enabled standalone manager during system update." ;;
-                            "(new group"*)
-                                echo -e "Create New Category / Group\n───────────────────────────\n• Creates a new mutually-exclusive category.\n• Advance executes only the single highest-priority enabled manager in this group." ;;
-                            *)
-                                echo -e "Existing Group: {}\n──────────────────\n• Belongs to the '\''{}'\'' mutually-exclusive category.\n• Advance executes only the single highest-priority manager in this group." ;;
-                        esac' --preview-window=right:55%:wrap)
-                    if [[ "$g_pick" == "(new group"* ]]; then
-                        echo -n "Enter new group name: "
-                        read -r new_g
-                        new_g=$(trim "$new_g")
-                        if [[ -n "$new_g" ]]; then
-                            new_g="${new_g//[\/\\\:]/}"
-                            new_g=$(echo "$new_g" | tr '[:upper:]' '[:lower:]' | tr ' ' '_')
-                            if [[ -n "$new_g" ]]; then
-                                target_group="$new_g"
-                                priority=$(_get_next_free_group_priority "$target_group" "highest")
-                            fi
-                        fi
-                    elif [[ "$g_pick" == "(standalone"* ]]; then
-                        target_group=""
-                        priority="0"
-                    elif [[ -n "$g_pick" ]]; then
-                        target_group="$g_pick"
-                        priority=$(_get_next_free_group_priority "$target_group" "highest")
-                    fi
-                elif [[ "$rev_choice" == *"Confirmation Mode"* ]]; then
-                    if _select_confirm_mode "$flags_auto_confirm" "$flags_interactive"; then
-                        flags_auto_confirm="$SEL_AUTO_CONFIRM"
-                        flags_interactive="$SEL_INTERACTIVE"
-                        auto_confirm="$SEL_AUTO_CONFIRM_MODE"
-                    fi
-                elif [[ "$rev_choice" == *"Emoji Icon"* ]]; then
-                    echo -n "Enter emoji icon [current: $emoji]: "
-                    read -r r_val
-                    r_val=$(trim "$r_val")
-                    [[ -n "$r_val" ]] && emoji="$r_val"
-                elif [[ "$rev_choice" == *"Check Updates"* ]]; then
-                    _edit_check_settings_menu "wizard"
-                elif [[ "$rev_choice" == *"Group Priority"* ]]; then
-                    if [[ -n "$target_group" ]]; then
-                        local p_high p_low
-                        p_high=$(_get_next_free_group_priority "$target_group" "highest")
-                        p_low=$(_get_next_free_group_priority "$target_group" "lowest")
-                        local p_opts=(
-                            "$(e 🥇)Highest Priority (P:$p_high) — Run as ★ Active Winner in '$target_group'"
-                            "$(e ⬇️)Fallback Priority (P:$p_low) — Run as ↳ Standby if others are missing"
-                            "$(e 🔢)Custom Priority Number...    — Enter integer manually"
-                        )
-                        local g_prev
-                        g_prev=$(_format_group_order_preview "$target_group")
-                        local p_pick
-                        p_pick=$(export GRP_PREV="$g_prev"; printf "%s\n" "${p_opts[@]}" | fzf --height 12 --reverse \
-                            --header "--- Select Priority in Group '$target_group' ---" \
-                            --preview 'printf "%s\n" "$GRP_PREV"' --preview-window=right:55%:wrap)
-                        unset GRP_PREV
-                        if [[ "$p_pick" == *"Highest Priority"* ]]; then
-                            priority="$p_high"
-                        elif [[ "$p_pick" == *"Fallback Priority"* ]]; then
-                            priority="$p_low"
-                        elif [[ "$p_pick" == *"Custom Priority"* ]]; then
-                            echo -n "Enter priority within group (integer, higher = preferred) [current: $priority]: "
-                            read -r r_val
-                            r_val=$(trim "$r_val")
-                            [[ "$r_val" =~ ^-?[0-9]+$ ]] && priority="$r_val"
-                        fi
-                    else
-                        echo -n "Enter priority (integer, higher = preferred) [current: $priority]: "
-                        read -r r_val
-                        r_val=$(trim "$r_val")
-                        if [[ -z "$r_val" ]]; then
-                            : # Keep current priority
-                        elif [[ "$r_val" =~ ^-?[0-9]+$ ]]; then
-                            priority="$r_val"
-                        else
-                            ui_warn "Priority must be an integer."
-                        fi
-                    fi
-                elif [[ "$rev_choice" == *"Persistent Flags"* ]]; then
-                    echo -n "Enter persistent flags (e.g. --needed, 'none' to clear) [current: ${extra_flags:-(none)}]: "
-                    read -r r_val
-                    r_val=$(trim "$r_val")
-                    [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && extra_flags=""
-                    [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && extra_flags="$r_val"
-                elif [[ "$rev_choice" == *"Color Flag"* ]]; then
-                    echo -n "Enter color output flag (e.g. --color=always, 'none' to clear) [current: ${color_flag:-(none)}]: "
-                    read -r r_val
-                    r_val=$(trim "$r_val")
-                    [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && color_flag=""
-                    [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && color_flag="$r_val"
-                elif [[ "$rev_choice" == *"File Conflict Override"* ]]; then
-                    echo -n "Enter file conflict override flag (e.g. --overwrite '*', 'none' to clear) [current: ${flags_override:-(none)}]: "
-                    read -r r_val
-                    r_val=$(trim "$r_val")
-                    [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]] && flags_override=""
-                    [[ -n "$r_val" && "$r_val" != "none" && "$r_val" != "-" && "$r_val" != "clear" ]] && flags_override="$r_val"
-                elif [[ "$rev_choice" == *"Package Exclude Flag"* ]]; then
-                    echo -n "Enter package exclude flag (e.g. --ignore, 'none' to clear, press Enter to keep) [current: ${exclude_flag:-(none)}]: "
-                    read -r r_val
-                    r_val=$(trim "$r_val")
-                    if [[ "$r_val" == "none" || "$r_val" == "-" || "$r_val" == "clear" ]]; then
-                        exclude_flag=""
-                    else
-                        [[ -n "$r_val" ]] && exclude_flag="$r_val"
-                        if [[ -n "$exclude_flag" ]]; then
-                            echo -n "Enter join mode (comma, space, or repeat) [current: ${exclude_join:-,}]: "
-                            read -r r_join
-                            r_join=$(trim "$r_join")
-                            case "$r_join" in
-                                repeat|--repeat) exclude_join="repeat" ;;
-                                space|" ") exclude_join="space" ;;
-                                comma|",") exclude_join="," ;;
-                                *) [[ -n "$r_join" ]] && exclude_join="$r_join" ;;
-                            esac
-                        fi
-                    fi
-                fi
-            done
+            add_custom_manager_wizard "${groups[@]}"
             continue
         fi
 

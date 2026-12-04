@@ -66,7 +66,7 @@ advance schedule           # Set up automatic background updates (systemd timer)
 advance changelog          # Browse release notes interactively (short flag: -c)
 ```
 
-> **Note for Debian/Ubuntu (`apt`):** `advance --check` (`-ch`) displays **Always runs** because normal updates automatically refresh package lists before upgrading. The check-only package total counts only managers that report package lists.
+> **Note for `apt` and `pipx`:** `advance --check` (`-ch`) displays **Always runs** for `apt` and `pipx` because normal `apt` runs refresh package lists before upgrading and `pipx` has no outdated-only check command. The check-only package total counts only managers that report per-package update lists (such as `pacman`, `flatpak`, and `fwupdmgr`).
 
 ### Run or skip specific package managers
 ```bash
@@ -102,7 +102,7 @@ advance --only-post-snapshot             # Only create a post-update snapshot an
 
 - 🧩 **Works with any package manager:** Ships ready-to-use recipes for `pacman`, `yay`, `paru`, `apt`, `dnf`, `flatpak`, `snap`, `brew`, `npm`, `pnpm`, `cargo`, `pipx`, `fwupdmgr`, and more.
 - 🎯 **Smart priorities & automatic fallback:** When you have multiple tools for the same job (like `paru`, `yay`, and `pacman`), Advance runs only your highest-priority tool — and offers to fall back to the next one if it fails.
-- 🛡️ **Automatic backups with Checkpoint:** Takes linked before-and-after system snapshots (Snapper or Timeshift) so you can safely roll back a broken update.
+- 🛡️ **Automatic backups with Checkpoint:** Takes linked before-and-after system snapshots (Snapper or Timeshift) so you can safely roll back a broken update. If you activate a multi-target Checkpoint profile (`checkpoint profile`), Advance automatically coordinates `pre`/`post` snapshots across all targets in that profile.
 - 🔁 **Interactive error recovery:** If an update fails, Advance doesn't just crash. It pauses with clear options:
   - `[U]nlock` — Safely remove stale lock files (when no process is using them) and retry
   - `[R]etry` — Try the command again
@@ -115,7 +115,7 @@ advance --only-post-snapshot             # Only create a post-update snapshot an
 - ⏱️ **Freeze detection:** Watches command output and rings an alert + desktop notification if an update hangs silently (`[W]ait`, `[T]erminate & Recover`, `[A]bort`).
 - 🚫 **Easy package exclusions:** Hold back problematic packages on the command line (`-ex <pkg>`), in settings (`EXCLUDE_PACKAGES`), or in `~/.config/advance/excludes`.
 - 🌐 **Pre-flight connection check:** Checks network connectivity before starting so offline runs fail fast instead of hanging.
-- ⚙️ **Interactive hub & custom tools:** Use `advance config` to reorder priorities (`Alt+Up`/`Alt+Down`), tune flags without editing catalog files, browse official recipes (`advance catalog`), or add your own update commands with a guided wizard.
+- ⚙️ **Interactive hub & custom tools:** Use `advance config` to reorder priorities (`Alt+Up`/`Alt+Down`), tune flags without editing catalog files, browse official recipes (`advance catalog`), or add your own update commands with an **Express** (auto-inferred) or **Comprehensive** wizard featuring automatic partial-draft saving if you cancel early.
 
 ---
 
@@ -222,7 +222,7 @@ Groups run in order of group priority (set via `advance config` or `GROUP_PRIORI
 
 ### Creating Custom Package Manager Plugins
 
-You can add or edit managers visually in `advance config`, or create your own `.conf` file (drop-in overrides can also be placed in `~/.config/advance/overrides.d/<manager>.conf` without touching catalog defaults):
+You can add or edit managers visually in `advance config` (using **Express** setup to auto-infer binaries, confirmation flags, and catalog defaults from your update command, or **Comprehensive** walkthrough with plain-language guides and partial-draft recovery), or create your own `.conf` file (drop-in overrides can also be placed in `~/.config/advance/overrides.d/<manager>.conf` without touching catalog defaults):
 
 ```ini
 NAME=Yay
@@ -258,7 +258,7 @@ Advance follows the [XDG Base Directory specification](https://specifications.fr
 |---|---|---|
 | Configuration | `~/.config/advance/` | `XDG_CONFIG_HOME` / `ADVANCE_CONFIG_DIR` |
 | Catalog & libraries | `~/.local/share/advance/` | `XDG_DATA_HOME` / `ADVANCE_DATA_DIR` |
-| Persistent state (dismissed tips) | `~/.local/state/advance/` | `XDG_STATE_HOME` / `ADVANCE_STATE_DIR` |
+| Persistent state (dismissed tips & wizard drafts) | `~/.local/state/advance/` | `XDG_STATE_HOME` / `ADVANCE_STATE_DIR` |
 | Cache (update & probe cache) | `~/.cache/advance/` | `XDG_CACHE_HOME` / `ADVANCE_CACHE_DIR` |
 
 Set `NO_COLOR=1` to disable colored terminal output.

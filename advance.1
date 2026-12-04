@@ -37,7 +37,7 @@ Within each group, managers must have distinct priority values. Groups execute i
 .TP
 .BR \-ch ", " \-\-check
 Check for available updates across all active sources without installing them. Displays update counts and package totals. When combined with \fB\-v\fR/\fB\-\-verbose\fR, displays the list of upgradable packages for each source. Does not require sudo privileges.
-The default Apt recipe displays “Always runs”. A normal update refreshes the package lists before upgrading.
+The default Apt and Pipx recipes display "Always runs". For Apt, a normal update refreshes the package lists before upgrading.
 .SS Target Selection
 Specifying any target flag activates "only-mode", disabling all unselected managers and snapshot phases unless explicitly requested.
 .TP
@@ -177,6 +177,9 @@ Official upstream catalog recipes organized by category (\fBsystem\fR, \fBflatpa
 .TP
 .B $XDG_CONFIG_HOME/advance/managers.d/<group>/<manager>.conf
 Active enrolled manager configurations or symlinks pointing to official catalog recipes.
+.TP
+.B $XDG_STATE_HOME/advance/drafts/*.draft
+Saved partial custom\-manager wizard drafts (default \fB~/.local/state/advance/drafts/*.draft\fR). When adding a manager via \fBadvance config\fR, users can choose \fBExpress\fR setup (auto\-inferring required binary, confirmation flags, and catalog defaults from the update command) or \fBComprehensive\fR setup, and save or resume partial drafts on premature exit.
 .TP
 .B $XDG_CONFIG_HOME/advance/overrides.d/<manager>.conf
 Optional user drop-in override files. Values defined here take precedence over catalog files without modifying upstream recipes. Supported fields:

@@ -41,7 +41,7 @@ unset _p
 
 # Color Setup (with compatibility check)
 RED=""; GREEN=""; YELLOW=""; BLUE=""; BOLD=""; RESET=""
-if [ -t 1 ]; then
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
     ncolors=$(tput colors 2>/dev/null || echo 0)
     if [ -n "$ncolors" ] && [ "$ncolors" -ge 8 ]; then
         RED="$(tput setaf 1)"; GREEN="$(tput setaf 2)"; YELLOW="$(tput setaf 3)"

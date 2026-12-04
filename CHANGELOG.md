@@ -8,10 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned
-- **Express & Comprehensive Wizard Overhaul**: Two-tier wizard architecture (Express vs Comprehensive) with maximum field auto-inference, ultra-plain non-technical guidance for manual fields, and graceful premature exit protection (Save Partial Draft, Discard, or Continue).
 - **Full CLI Localization (i18n)**: Multi-language translation catalogs (`gettext`) for CLI output, prompts, and interactive menus.
 - **Desktop Companion GUI**: Standalone graphical interface for visual system updates, health status, and one-click snapshot rollbacks.
 - **Native Windows Port (Far Future)**: Support native Windows environments and package managers (Winget, Scoop, Chocolatey) alongside Linux/WSL.
+
+## [0.15.0] — 2026-12-04
+
+### Added
+- **Express & Comprehensive Custom Manager Wizard + Draft Recovery**: Rebuilt the Add Custom Package Manager wizard around an **Express** path (enter an update command and auto-infer the required binary, inline confirmation flags, and catalog recipe defaults) alongside a **Comprehensive** walkthrough with plain-language guides and copy-paste examples. Canceling or pressing Ctrl+C after making progress now offers `[C] Continue`, `[S] Save partial draft` (stored in `$XDG_STATE_HOME/advance/drafts/` to resume later), or `[D] Discard`.
+
+### Fixed
+- **Firmware & Pipx Update Check Counts**: Fixed `advance --check` reporting multi-line tree output as dozens of updates for Firmware (`fwupdmgr`) and reporting installed package counts as updates for Pipx (`pipx`). Firmware now runs non-interactively under `LC_ALL=C` and outputs one `<device> <current> -> <new>` line per available release; Pipx now reports **Always runs** (matching Apt) since `pipx` has no outdated-package check command.
+- **`NO_COLOR` Preference Preservation & Attention Banner**: Setting `NO_COLOR` now disables ANSI colors across Advance output, attention banners, changelog formatting, package manager color flags, and `install.sh` without overwriting saved `USE_COLOR` preferences.
 
 ## [0.14.1] — 2026-11-23
 

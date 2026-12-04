@@ -781,8 +781,8 @@ EOF
 
         local cmd="$update_cmd"
 
-        # 1. Color Flag Injection (based on USE_COLOR)
-        if [[ "$USE_COLOR" == true && -n "$color_flag" ]]; then
+        # 1. Color Flag Injection (based on USE_COLOR and NO_COLOR)
+        if [[ "$USE_COLOR" == true && -z "${NO_COLOR:-}" && -n "$color_flag" ]]; then
             cmd="$cmd $color_flag"
         fi
 
