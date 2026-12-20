@@ -8,9 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned
-- **Full CLI Localization (i18n)**: Multi-language translation catalogs (`gettext`) for CLI output, prompts, and interactive menus.
 - **Desktop Companion GUI**: Standalone graphical interface for visual system updates, health status, and one-click snapshot rollbacks.
 - **Native Windows Port (Far Future)**: Support native Windows environments and package managers (Winget, Scoop, Chocolatey) alongside Linux/WSL.
+
+## [0.16.0] — 2026-12-20
+
+### Added
+- **Full CLI Localization (`gettext`, English & Italian)**: Added GNU `gettext` localization across all CLI output, help text, prompts, and interactive FZF menus and wizards with graceful English fallback when `gettext` or a requested catalog is unavailable. Select a language temporarily with `-L, --lang <code|auto>` (or `ADVANCE_LANG`), persistently via `UI_LANG` in `config` or **Appearance → Language** in `advance config`, or automatically from the system locale. Ships with complete English (`en`) and Italian (`it`) catalogs.
+
+### Changed
+- **Faster Startup & Interactive Menu Performance**: Preloads compiled `.mo` translations into an in-memory cache (`$XDG_CACHE_HOME/advance/i18n/`) to eliminate per-string `gettext` subprocess overhead, defers manager catalog loading until needed for instant `--version`/`--help`/`changelog` startup, and caches manager probe states and preview panes in `advance config` for noticeably snappier FZF navigation.
+- **Refined Terminal Layout, Spacing & Copy**: Standardized section headings, visual dividers, and paragraph spacing across CLI output and interactive menus, and proofread English and Italian wording throughout for clearer, more natural descriptions and prompts.
+
+### Fixed
+- **FZF Menu Preview Descriptions**: Fixed quoted FZF placeholders in `advance config`, manager management, and catalog menus so right-hand preview panes reliably display descriptions, settings, and execution plans.
+- **Localized Formatting Safety**: Hardened localized `printf` formatting against leading dashes (`--`) in translated strings so banners and section headers render cleanly without option-parsing errors.
 
 ## [0.15.1] — 2026-12-04
 

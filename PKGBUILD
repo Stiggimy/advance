@@ -14,6 +14,7 @@ depends=('bash' 'coreutils' 'findutils' 'gawk' 'grep' 'sed' 'iproute2' 'sudo')
 makedepends=('git')
 optdepends=(
     'fzf: interactive configuration and scheduling menus'
+    'gettext: localized CLI messages and menus'
     'checkpoint: transactional pre/post update snapshots (https://github.com/Stiggimy/checkpoint)'
     'libnotify: desktop notifications for failures and background updates'
     'curl: import manager configurations from a URL'
@@ -44,6 +45,14 @@ package() {
     install -d "$pkgdir/usr/share/advance"
     cp -a "$pkgname/catalog" "$pkgdir/usr/share/advance/"
     install -Dm644 "$pkgname/CHANGELOG.md" "$pkgdir/usr/share/advance/CHANGELOG.md"
+
+    if [[ -d "$pkgname/locale" ]]; then
+        for _mo in "$pkgname"/locale/*/LC_MESSAGES/advance.mo; do
+            [[ -f "$_mo" ]] || continue
+            _lang="$(basename "$(dirname "$(dirname "$_mo")")")"
+            install -Dm644 "$_mo" "$pkgdir/usr/share/locale/$_lang/LC_MESSAGES/advance.mo"
+        done
+    fi
 
     install -Dm644 "$pkgname/README.md" "$pkgdir/usr/share/doc/advance/README.md"
     install -Dm644 "$pkgname/CHANGELOG.md" "$pkgdir/usr/share/doc/advance/CHANGELOG.md"

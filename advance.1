@@ -105,6 +105,9 @@ Watchdog inactivity timeout before triggering a stalled-command alert (e.g. \fB1
 Force manual confirmation mode for all managers. Strips auto-confirm flags (\fBFLAGS_AUTO_CONFIRM\fR) and appends \fBFLAGS_INTERACTIVE\fR when configured. Overrides per-manager and global auto-confirm settings.
 .SS General Options
 .TP
+.BR \-L ", " \-\-lang " \fICODE|auto\fR"
+Select interface language for this run (e.g. \fBen\fR, \fBit\fR, or \fBauto\fR to follow the system locale). Overrides \fBADVANCE_LANG\fR and \fBUI_LANG\fR.
+.TP
 .BR \-U ", " \-\-self\-update ", " \-\-selfupdate
 Update the Advance and Checkpoint tool suite and reinstall. Pass \fB\-r\fR or \fB\-\-repair\fR to force re\-running the per\-user installer.
 .TP
@@ -239,6 +242,16 @@ Optional user drop-in override files. Values defined here take precedence over c
 .IP \(bu 2
 \fBENABLED\fR: Set to \fBtrue\fR or \fBfalse\fR.
 .RE
+.SH ENVIRONMENT
+.TP
+.B ADVANCE_LANG
+Overrides the interface language (e.g. \fBen\fR, \fBit\fR, or \fBauto\fR). Takes precedence over \fBUI_LANG\fR in \fB$XDG_CONFIG_HOME/advance/config\fR; overridden by \fB\-L\fR/\fB\-\-lang\fR.
+.TP
+.B ADVANCE_LOCALE_DIR
+Overrides the directory containing compiled GNU \fBgettext\fR message catalogs (\fB<lang>/LC_MESSAGES/advance.mo\fR).
+.TP
+.B NO_COLOR
+Disables ANSI colors for the current session when set to a non\-empty value.
 .SH SEE ALSO
 .BR checkpoint (1),
 .BR snapper (8),

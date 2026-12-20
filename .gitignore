@@ -12,3 +12,8 @@ Thumbs.db
 pkg/
 src/
 *.pkg.tar.*
+
+# Python test cache artifacts
+__pycache__/
+*.pyc
+.pytest_cache/

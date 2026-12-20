@@ -150,6 +150,7 @@ EOF
     rm_target "$data_dir/lib" "libraries"
     rm_target "$legacy_lib_dir" "legacy library symlink"
     rm_target "$data_dir/catalog" "catalog"
+    rm_target "$data_dir/locale" "locale catalogs"
     rm_target "$data_dir/CHANGELOG.md" "changelog"
     rm_target "$data_dir/bootstrap.lock" "bootstrap lock"
     rm_target "$man_file" "manual page"

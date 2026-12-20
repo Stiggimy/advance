@@ -1,0 +1,5251 @@
+# Italian translation for advance.
+# Copyright (C) 2026 Stiggimy
+# This file is distributed under the same license as the advance package.
+msgid ""
+msgstr ""
+"Project-Id-Version: advance 0.15.1\n"
+"Report-Msgid-Bugs-To: https://github.com/Stiggimy/advance/issues\n"
+"POT-Creation-Date: 2026-12-20 02:14+0100\n"
+"PO-Revision-Date: 2026-12-20 01:21+0100\n"
+"Last-Translator: Stiggimy <https://github.com/Stiggimy>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/config.sh:112
+msgid "(Press D to dismiss permanently, Enter to continue)"
+msgstr "(Premi D per nascondere definitivamente, Invio per continuare)"
+
+#: lib/config.sh:119
+msgid "Tip dismissed permanently."
+msgstr "Suggerimento nascosto definitivamente."
+
+#: lib/core.sh:399 lib/core.sh:421
+msgid "Changelog not found."
+msgstr "Changelog non trovato."
+
+#: lib/core.sh:411
+#, sh-printf-format
+msgid "Version '%s' not found in changelog."
+msgstr "Versione '%s' non trovata nel changelog."
+
+#: lib/core.sh:433
+msgid "upcoming"
+msgstr "in arrivo"
+
+#: lib/core.sh:434
+msgid "in development"
+msgstr "in sviluppo"
+
+#: lib/core.sh:436
+msgid "latest"
+msgstr "ultima"
+
+#: lib/core.sh:444
+msgid "No version sections found in changelog."
+msgstr "Nessuna sezione di versione trovata nel changelog."
+
+#: lib/core.sh:452
+msgid "--- Advance Release Notes Browser (Enter to view, ESC to exit) ---"
+msgstr ""
+"--- Esplora note di rilascio Advance (Invio per aprire, ESC per uscire) ---"
+
+#: lib/core.sh:507 lib/update.sh:379
+msgid "Usage:"
+msgstr "Uso:"
+
+#: lib/core.sh:510
+msgid "Display release notes and version history."
+msgstr "Mostra le note di rilascio e la cronologia delle versioni."
+
+#: lib/core.sh:512
+msgid "Arguments:"
+msgstr "Argomenti:"
+
+#: lib/core.sh:513
+msgid "Display release notes for a specific version (e.g., 0.14.0)."
+msgstr "Mostra le note di rilascio per una versione specifica (es. 0.14.0)."
+
+#: lib/core.sh:514
+msgid "Display release notes for the latest release."
+msgstr "Mostra le note di rilascio dell'ultima versione."
+
+#: lib/core.sh:515
+msgid "Display release notes for the currently running version."
+msgstr "Mostra le note di rilascio della versione attualmente in esecuzione."
+
+#: lib/core.sh:516
+msgid "Display upcoming features currently in development."
+msgstr "Mostra le funzionalità in arrivo attualmente in sviluppo."
+
+#: lib/core.sh:517
+msgid "Display complete formatted changelog history."
+msgstr "Mostra la cronologia completa formattata del changelog."
+
+#: lib/core.sh:518
+msgid "Display this help message."
+msgstr "Mostra questo messaggio di aiuto."
+
+#: lib/core.sh:519
+msgid "Display version information."
+msgstr "Mostra le informazioni sulla versione."
+
+#: lib/core.sh:521
+msgid ""
+"When run in an interactive terminal with 'fzf' available and no version "
+"specified,"
+msgstr ""
+"Se eseguito in un terminale interattivo con 'fzf' disponibile e senza "
+"specificare una versione,"
+
+#: lib/core.sh:522
+msgid "an interactive version browser will open with real-time preview."
+msgstr ""
+"verrà aperto un selettore interattivo delle versioni con anteprima in tempo "
+"reale."
+
+#: lib/core.sh:559
+msgid "fzf is required for interactive menus. Installing automatically..."
+msgstr ""
+"fzf è necessario per i menu interattivi. Installazione automatica in corso..."
+
+#: lib/core.sh:589
+#, sh-printf-format
+msgid "Installing fzf via %s (%s fzf)..."
+msgstr "Installazione di fzf tramite %s (%s fzf)..."
+
+#: lib/core.sh:602
+msgid "Attempting user-level fzf installation via official repository..."
+msgstr ""
+"Tentativo di installazione utente di fzf tramite repository ufficiale..."
+
+#: lib/core.sh:618
+msgid "fzf installed successfully!"
+msgstr "fzf installato con successo!"
+
+#: lib/core.sh:621
+msgid "Failed to install fzf automatically. Please install fzf manually."
+msgstr "Impossibile installare fzf automaticamente. Installalo manualmente."
+
+#: lib/core.sh:678
+#, sh-printf-format
+msgid "Download failed: file not found (%s)."
+msgstr "Download non riuscito: file non trovato (%s)."
+
+#: lib/core.sh:685 lib/menu.sh:3594
+msgid "Self-update requires either curl or wget."
+msgstr "L'auto-aggiornamento richiede curl o wget."
+
+#: lib/core.sh:690 lib/core.sh:945
+msgid "Self-update cancelled."
+msgstr "Auto-aggiornamento annullato."
+
+#: lib/core.sh:696
+#, sh-printf-format
+msgid "Download timed out after %ss (%s). Retry with SELF_UPDATE_TIMEOUT=120s."
+msgstr "Download scaduto dopo %ss (%s). Riprova con SELF_UPDATE_TIMEOUT=120s."
+
+#: lib/core.sh:698
+#, sh-printf-format
+msgid "Download failed (exit %s) for %s."
+msgstr "Download non riuscito (uscita %s) per %s."
+
+#: lib/core.sh:847
+#, sh-printf-format
+msgid "build %s"
+msgstr "build %s"
+
+#: lib/core.sh:849
+#, sh-printf-format
+msgid "%d commit ahead"
+msgid_plural "%d commits ahead"
+msgstr[0] "%d commit avanti"
+msgstr[1] "%d commit avanti"
+
+#: lib/core.sh:852
+#, sh-printf-format
+msgid "New version of Advance available (%s)!"
+msgstr "Nuova versione di Advance disponibile (%s)!"
+
+#: lib/core.sh:852
+#, sh-printf-format
+msgid "Run '%s' to update."
+msgstr "Esegui '%s' per aggiornare."
+
+#: lib/core.sh:854
+#, sh-printf-format
+msgid "New version of Advance available (%s). Auto-updating..."
+msgstr ""
+"Nuova versione di Advance disponibile (%s). Auto-aggiornamento in corso..."
+
+#: lib/core.sh:863
+msgid "A new version of Advance is available!"
+msgstr "È disponibile una nuova versione di Advance!"
+
+#: lib/core.sh:864
+msgid "Update now"
+msgstr "Aggiorna ora"
+
+#: lib/core.sh:864
+msgid "Skip this version"
+msgstr "Salta questa versione"
+
+#: lib/core.sh:864
+msgid "Always auto-update"
+msgstr "Aggiorna sempre automaticamente"
+
+#: lib/core.sh:864
+msgid "Disable checks"
+msgstr "Disattiva controlli"
+
+#: lib/core.sh:865
+msgid "Choice [Y/n/a/d]:"
+msgstr "Scelta [Y/n/a/d]:"
+
+#: lib/core.sh:881
+msgid "Self-update mode set to: Auto-Update."
+msgstr "Modalità di auto-aggiornamento impostata su: Auto-Update."
+
+#: lib/core.sh:892
+msgid ""
+"Automatic update checks disabled. Re-enable anytime in 'advance config'."
+msgstr ""
+"Controlli automatici degli aggiornamenti disattivati. Riattivali in "
+"qualsiasi momento in 'advance config'."
+
+#: lib/core.sh:906
+msgid "Skipping update for now."
+msgstr "Aggiornamento saltato per ora."
+
+#: lib/core.sh:919
+msgid "Self-update requires git."
+msgstr "L'auto-aggiornamento richiede git."
+
+#: lib/core.sh:923
+msgid "Self-update requires the coreutils timeout command."
+msgstr "L'auto-aggiornamento richiede il comando timeout di coreutils."
+
+#: lib/core.sh:950
+#, sh-printf-format
+msgid ""
+"Self-update Git operation timed out after %s. The remote connection or a "
+"credential helper may be stalled. Check Git access to this repository, then "
+"retry."
+msgstr ""
+"Operazione Git di auto-aggiornamento scaduta dopo %s. La connessione remota "
+"o un helper delle credenziali potrebbe essere bloccato. Verifica l'accesso "
+"Git a questo repository, poi riprova."
+
+#: lib/core.sh:951
+msgid ""
+"For slower connections, retry with: SELF_UPDATE_TIMEOUT=120s advance self-"
+"update"
+msgstr ""
+"Per connessioni più lente, riprova con: SELF_UPDATE_TIMEOUT=120s advance "
+"self-update"
+
+#: lib/core.sh:956
+msgid ""
+"Hint: GitHub CLI ('gh') is configured as a credential helper and may be "
+"stalled. Check 'gh auth status' or switch to SSH / a public checkout."
+msgstr ""
+"Suggerimento: GitHub CLI ('gh') è configurato come helper delle credenziali "
+"e potrebbe essere bloccato. Controlla 'gh auth status' o passa a SSH / un "
+"checkout pubblico."
+
+#: lib/core.sh:960
+#, sh-printf-format
+msgid "Self-update Git operation failed (exit %s). See Git output above."
+msgstr ""
+"Operazione Git di auto-aggiornamento non riuscita (uscita %s). Vedi l'output "
+"di Git sopra."
+
+#: lib/core.sh:961
+msgid ""
+"For authentication errors, check the configured HTTPS credentials or SSH "
+"access. Public repositories do not require GitHub CLI or login."
+msgstr ""
+"Per errori di autenticazione, verifica le credenziali HTTPS configurate o "
+"l'accesso SSH. I repository pubblici non richiedono GitHub CLI né accesso."
+
+#: lib/groups.sh:56
+#, sh-printf-format
+msgid "Priority conflict in group '%s': '%s' and '%s' both have priority %s."
+msgstr ""
+"Conflitto di priorità nel gruppo '%s': '%s' e '%s' hanno entrambi priorità "
+"%s."
+
+#: lib/groups.sh:57
+#, sh-printf-format
+msgid "Fix this in %s/%s/ before running."
+msgstr "Correggi questo in %s/%s/ prima di eseguire."
+
+#: lib/menu.sh:23
+msgid "No package managers configured to export."
+msgstr "Nessun gestore pacchetti configurato da esportare."
+
+#: lib/menu.sh:26
+msgid "Package Managers available for export:"
+msgstr "Gestori pacchetti disponibili per l'esportazione:"
+
+#: lib/menu.sh:34
+#, sh-printf-format
+msgid "(group: %s)"
+msgstr "(gruppo: %s)"
+
+#: lib/menu.sh:38
+msgid ""
+"Run 'advance config export [name]' to print a manager config.\\n   Run "
+"'advance config export -a|--all' to bundle all managers."
+msgstr ""
+"Esegui 'advance config export [name]' per mostrare la configurazione di un "
+"gestore.\\n   Esegui 'advance config export -a|--all' per raggruppare tutti "
+"i gestori."
+
+#: lib/menu.sh:44
+msgid "No package managers configured."
+msgstr "Nessun gestore pacchetti configurato."
+
+#: lib/menu.sh:49
+#, sh-printf-format
+msgid "All package managers exported to %s"
+msgstr "Tutti i gestori pacchetti esportati in %s"
+
+#: lib/menu.sh:62
+#, sh-printf-format
+msgid "Package manager '%s' not found."
+msgstr "Gestore pacchetti '%s' non trovato."
+
+#: lib/menu.sh:73
+msgid "Please specify a file path or URL to import."
+msgstr "Specifica un percorso file o un URL da importare."
+
+#: lib/menu.sh:88
+msgid "curl is required to download configs from URLs."
+msgstr "curl è necessario per scaricare configurazioni da URL."
+
+#: lib/menu.sh:92
+msgid "Downloading configuration..."
+msgstr "Download della configurazione in corso..."
+
+#: lib/menu.sh:95
+#, sh-printf-format
+msgid "Failed to download from URL: %s"
+msgstr "Download non riuscito dall'URL: %s"
+
+#: lib/menu.sh:103
+#, sh-printf-format
+msgid "Source file does not exist: %s"
+msgstr "Il file sorgente non esiste: %s"
+
+#: lib/menu.sh:109
+msgid "Extracting package managers bundle..."
+msgstr "Estrazione del pacchetto di gestori pacchetti..."
+
+#: lib/menu.sh:177
+#, sh-printf-format
+msgid "Skipping %s: UPDATE_CMD is missing."
+msgstr "%s saltato: UPDATE_CMD mancante."
+
+#: lib/menu.sh:200 lib/menu.sh:269 lib/menu.sh:1925 lib/menu.sh:2246
+#: lib/menu.sh:2607
+msgid "(standalone)"
+msgstr "(indipendente)"
+
+#: lib/menu.sh:201
+msgid "(cancel)"
+msgstr "(annulla)"
+
+#: lib/menu.sh:202
+#, sh-printf-format
+msgid "Which group should '%s' be placed in?"
+msgstr "In quale gruppo inserire '%s'?"
+
+#: lib/menu.sh:204 lib/menu.sh:2043
+#, sh-printf-format
+msgid "Select group for '%s'"
+msgstr "Seleziona il gruppo per '%s'"
+
+#: lib/menu.sh:206 lib/menu.sh:294
+msgid "Cancelled."
+msgstr "Annullato."
+
+#: lib/menu.sh:219
+#, sh-printf-format
+msgid "Manager '%s' is already installed and matches this config. Skipping."
+msgstr ""
+"Il gestore '%s' è già installato e corrisponde a questa configurazione. "
+"Saltato."
+
+#: lib/menu.sh:223
+#, sh-printf-format
+msgid ""
+"Conflict: Package manager '%s' already exists but has different settings."
+msgstr ""
+"Conflitto: il gestore pacchetti '%s' esiste già ma con impostazioni diverse."
+
+#: lib/menu.sh:224 lib/retry.sh:310 lib/retry.sh:463
+msgid "What would you like to do?"
+msgstr "Cosa vuoi fare?"
+
+#: lib/menu.sh:225
+msgid "Overwrite the existing config"
+msgstr "Sovrascrivi la configurazione esistente"
+
+#: lib/menu.sh:226
+msgid "Keep both (rename the imported manager)"
+msgstr "Mantieni entrambi (rinomina il gestore importato)"
+
+#: lib/menu.sh:227
+msgid "Skip/Cancel import"
+msgstr "Salta/Annulla importazione"
+
+#: lib/menu.sh:228
+msgid "Choice [3]: "
+msgstr "Scelta [3]: "
+
+#: lib/menu.sh:231
+#, sh-printf-format
+msgid "Overwriting '%s' config."
+msgstr "Sovrascrittura della configurazione di '%s'."
+
+#: lib/menu.sh:235
+#, sh-printf-format
+msgid "Enter new name for the imported manager (e.g. %s-custom): "
+msgstr "Inserisci un nuovo nome per il gestore importato (es. %s-custom): "
+
+#: lib/menu.sh:248
+#, sh-printf-format
+msgid "Manager '%s' also exists. Try another name."
+msgstr "Anche il gestore '%s' esiste già. Prova un altro nome."
+
+#: lib/menu.sh:252
+msgid ""
+"Note: Renaming the manager creates a separate entry, which might cause "
+"duplicates if they manage the same packages."
+msgstr ""
+"Nota: rinominare il gestore crea una voce separata, il che potrebbe causare "
+"duplicati se gestiscono gli stessi pacchetti."
+
+#: lib/menu.sh:256
+#, sh-printf-format
+msgid "Skipping '%s' import."
+msgstr "Importazione di '%s' saltata."
+
+#: lib/menu.sh:263
+msgid "Follow global"
+msgstr "Segui globale"
+
+#: lib/menu.sh:264 lib/menu.sh:2301 lib/menu.sh:2574
+msgid "ON unless forced"
+msgstr "ATTIVO se non forzato"
+
+#: lib/menu.sh:265 lib/menu.sh:2302 lib/menu.sh:2576
+msgid "OFF unless forced"
+msgstr "DISATTIVO se non forzato"
+
+#: lib/menu.sh:267 lib/menu.sh:636 lib/menu.sh:689 lib/menu.sh:805
+#: lib/menu.sh:962 lib/menu.sh:1788 lib/menu.sh:1924 lib/menu.sh:2298
+#: lib/menu.sh:2606 lib/menu.sh:3414
+msgid "(none)"
+msgstr "(nessuno)"
+
+#: lib/menu.sh:271
+msgid "(none - always runs)"
+msgstr "(nessuno - esegue sempre)"
+
+#: lib/menu.sh:273
+msgid "Importing package manager:"
+msgstr "Importazione gestore pacchetti:"
+
+#: lib/menu.sh:274
+msgid "Name:"
+msgstr "Nome:"
+
+#: lib/menu.sh:275
+msgid "Emoji:"
+msgstr "Emoji:"
+
+#: lib/menu.sh:276 lib/menu.sh:2635
+msgid "Requires:"
+msgstr "Richiede:"
+
+#: lib/menu.sh:277 lib/menu.sh:1964 lib/menu.sh:2637
+msgid "Priority:"
+msgstr "Priorità:"
+
+#: lib/menu.sh:278 lib/menu.sh:1963 lib/menu.sh:2638
+msgid "Group:"
+msgstr "Gruppo:"
+
+#: lib/menu.sh:279 lib/menu.sh:2641
+msgid "Check:"
+msgstr "Controllo:"
+
+#: lib/menu.sh:280 lib/menu.sh:2645
+msgid "Update:"
+msgstr "Aggiornamento:"
+
+#: lib/menu.sh:281
+msgid "Flags:"
+msgstr "Flag:"
+
+#: lib/menu.sh:282 lib/menu.sh:1976 lib/menu.sh:2649
+msgid "Auto-Confirm:"
+msgstr "Conferma automatica:"
+
+#: lib/menu.sh:284 lib/menu.sh:2629 lib/menu.sh:2830
+msgid "none (non-interactive)"
+msgstr "nessuno (non interattivo)"
+
+#: lib/menu.sh:285 lib/menu.sh:2650
+msgid "Confirm Flag:"
+msgstr "Flag di conferma:"
+
+#: lib/menu.sh:286 lib/menu.sh:1977 lib/menu.sh:2651
+msgid "Interactive:"
+msgstr "Interattivo:"
+
+#: lib/menu.sh:287 lib/menu.sh:2652
+msgid "Override:"
+msgstr "Sovrascrittura:"
+
+#: lib/menu.sh:288 lib/menu.sh:1979
+msgid "Color Flag:"
+msgstr "Flag colore:"
+
+#: lib/menu.sh:289 lib/menu.sh:1985
+msgid "Exclude Flag:"
+msgstr "Flag esclusione:"
+
+#: lib/menu.sh:292
+msgid "Install this manager? [Y/n]: "
+msgstr "Installare questo gestore? [Y/n]: "
+
+#: lib/menu.sh:308
+#, sh-printf-format
+msgid "Package manager '%s' imported successfully!"
+msgstr "Gestore pacchetti '%s' importato con successo!"
+
+#: lib/menu.sh:343
+msgid "[Group Disabled]"
+msgstr "[Gruppo disabilitato]"
+
+#: lib/menu.sh:349
+#, sh-printf-format
+msgid "(standby: %s)"
+msgstr "(in attesa: %s)"
+
+#: lib/menu.sh:353
+msgid "[No available manager]"
+msgstr "[Nessun gestore disponibile]"
+
+#: lib/menu.sh:368
+msgid "[standalone]"
+msgstr "[indipendente]"
+
+#: lib/menu.sh:377 lib/update.sh:76
+msgid "Catalog directory not found."
+msgstr "Directory del catalogo non trovata."
+
+#: lib/menu.sh:404
+msgid "[Not installed]"
+msgstr "[Non installato]"
+
+#: lib/menu.sh:410
+msgid "[Active - Enrolled]"
+msgstr "[Attivo - Registrato]"
+
+#: lib/menu.sh:412
+msgid "[Active - Custom]"
+msgstr "[Attivo - Personalizzato]"
+
+#: lib/menu.sh:416
+msgid "[Available on system]"
+msgstr "[Disponibile sul sistema]"
+
+#: lib/menu.sh:424 lib/menu.sh:461 lib/menu.sh:471 lib/menu.sh:825
+#: lib/menu.sh:985 lib/menu.sh:2268 lib/menu.sh:2296 lib/menu.sh:2429
+#: lib/menu.sh:2716 lib/menu.sh:3952
+msgid "Back"
+msgstr "Indietro"
+
+#: lib/menu.sh:428
+msgid "Return to previous menu."
+msgstr "Torna al menu precedente."
+
+#: lib/menu.sh:429
+msgid "Select a recipe above."
+msgstr "Seleziona una ricetta sopra."
+
+#: lib/menu.sh:430
+msgid "Recipe Details:"
+msgstr "Dettagli ricetta:"
+
+#: lib/menu.sh:433
+msgid "--- Official Manager Catalog ---"
+msgstr "--- Catalogo ufficiale gestori ---"
+
+#: lib/menu.sh:460
+msgid "Remove / Un-enroll from Advance"
+msgstr "Rimuovi / Annulla registrazione da Advance"
+
+#: lib/menu.sh:462
+#, sh-printf-format
+msgid "Manager '%s' is currently active"
+msgstr "Il gestore '%s' è attualmente attivo"
+
+#: lib/menu.sh:465
+#, sh-printf-format
+msgid "Un-enrolled %s."
+msgstr "Registrazione di %s annullata."
+
+#: lib/menu.sh:470
+msgid "Enroll into Advance (symlink to catalog)"
+msgstr "Registra in Advance (collegamento simbolico al catalogo)"
+
+#: lib/menu.sh:472
+#, sh-printf-format
+msgid "Catalog Manager: %s"
+msgstr "Gestore del catalogo: %s"
+
+#: lib/menu.sh:476
+#, sh-printf-format
+msgid "Enrolled %s successfully!"
+msgstr "%s registrato con successo!"
+
+#: lib/menu.sh:546 lib/menu.sh:3121
+msgid "none"
+msgstr "nessuno"
+
+#: lib/menu.sh:548 lib/menu.sh:1931
+msgid "none (already non-interactive)"
+msgstr "nessuno (già non interattivo)"
+
+#: lib/menu.sh:552 lib/menu.sh:1932
+#, sh-printf-format
+msgid "interactive (%s)"
+msgstr "interattivo (%s)"
+
+#: lib/menu.sh:556
+msgid ""
+"-y                                    — Standard yes flag (apt, dnf, flatpak)"
+msgstr ""
+"-y                                    — Flag yes standard (apt, dnf, flatpak)"
+
+#: lib/menu.sh:557
+msgid ""
+"--yes                                 — Long-form yes flag (conda, etc.)"
+msgstr "--yes                                 — Flag yes esteso (conda, ecc.)"
+
+#: lib/menu.sh:558
+msgid ""
+"--noconfirm                           — Arch Linux flag (pacman, yay, paru)"
+msgstr ""
+"--noconfirm                           — Flag Arch Linux (pacman, yay, paru)"
+
+#: lib/menu.sh:559
+msgid ""
+"yes |                                 — Pipe 'yes' to stdin (tools without "
+"CLI flag)"
+msgstr ""
+"yes |                                 — Invia 'yes' su stdin (strumenti "
+"senza flag CLI)"
+
+#: lib/menu.sh:560
+msgid ""
+"Already non-interactive (no flag)    — Tool never prompts (brew, snap, cargo)"
+msgstr ""
+"Già non interattivo (nessun flag)    — Lo strumento non chiede conferma "
+"(brew, snap, cargo)"
+
+#: lib/menu.sh:561
+msgid ""
+"Custom auto-confirm flag...           — Enter a custom confirmation flag"
+msgstr ""
+"Flag di conferma automatica personalizzato... — Inserisci un flag "
+"personalizzato"
+
+#: lib/menu.sh:562
+msgid ""
+"Always interactive / manual prompt    — Never auto-confirm, always prompt "
+"user"
+msgstr ""
+"Sempre interattivo / richiesta manuale — Non confermare mai automaticamente"
+
+#: lib/menu.sh:563
+msgid ""
+"Clear confirmation setting           — No flag configured (warns during run)"
+msgstr ""
+"Azzera impostazione di conferma      — Nessun flag configurato (avviso in "
+"esecuzione)"
+
+#: lib/menu.sh:568
+msgid "Auto-Confirm Flag: -y"
+msgstr "Flag di conferma automatica: -y"
+
+#: lib/menu.sh:568
+msgid ""
+"Used by apt, dnf, flatpak, and many other tools.\\nAdvance appends '-y' to "
+"automatically accept update prompts during unattended or automatic runs."
+msgstr ""
+"Usato da apt, dnf, flatpak e molti altri strumenti.\\nAdvance aggiunge '-y' "
+"per accettare automaticamente le conferme di aggiornamento durante le "
+"esecuzioni automatiche o non presidiate."
+
+#: lib/menu.sh:569
+msgid "Auto-Confirm Flag: --yes"
+msgstr "Flag di conferma automatica: --yes"
+
+#: lib/menu.sh:569
+msgid ""
+"Used by tools that accept long-form confirmation (e.g. conda, certain CLI "
+"utilities).\\nAdvance appends '--yes' during automatic runs."
+msgstr ""
+"Usato da strumenti che accettano la conferma in forma estesa (es. conda, "
+"alcune utility CLI).\\nAdvance aggiunge '--yes' durante le esecuzioni "
+"automatiche."
+
+#: lib/menu.sh:570
+msgid "Auto-Confirm Flag: --noconfirm"
+msgstr "Flag di conferma automatica: --noconfirm"
+
+#: lib/menu.sh:570
+msgid ""
+"Standard for Arch Linux package managers (pacman, yay, paru).\\nAdvance "
+"appends '--noconfirm' during automatic runs."
+msgstr ""
+"Standard per i gestori pacchetti Arch Linux (pacman, yay, paru).\\nAdvance "
+"aggiunge '--noconfirm' durante le esecuzioni automatiche."
+
+#: lib/menu.sh:571
+msgid "Pipe Confirmation: yes |"
+msgstr "Conferma via pipe: yes |"
+
+#: lib/menu.sh:571
+msgid ""
+"Pipes 'yes' into standard input for tools that do not support a CLI "
+"confirmation flag.\\nAdvance executes: yes | <update_cmd>."
+msgstr ""
+"Invia 'yes' allo standard input per gli strumenti che non supportano un flag "
+"di conferma CLI.\\nAdvance esegue: yes | <update_cmd>."
+
+#: lib/menu.sh:572
+msgid "Non-Interactive: none"
+msgstr "Non interattivo: none"
+
+#: lib/menu.sh:572
+msgid ""
+"For tools that run without prompting for confirmation (e.g. Homebrew, Snap, "
+"Cargo).\\nAdvance will not append any confirmation flag and will not warn "
+"about missing flags."
+msgstr ""
+"Per strumenti che operano senza chiedere conferma (es. Homebrew, Snap, "
+"Cargo).\\nAdvance non aggiungerà alcun flag di conferma e non avviserà della "
+"sua assenza."
+
+#: lib/menu.sh:573
+msgid "Custom Confirmation Flag"
+msgstr "Flag di conferma personalizzato"
+
+#: lib/menu.sh:573
+msgid ""
+"Specify any other auto-confirm flag or prefix required by your package "
+"manager."
+msgstr ""
+"Specifica qualsiasi altro flag o prefisso di conferma automatica richiesto "
+"dal gestore pacchetti."
+
+#: lib/menu.sh:574
+msgid "Interactive / Manual Confirmation"
+msgstr "Conferma interattiva / manuale"
+
+#: lib/menu.sh:574
+msgid ""
+"Disables auto-confirm for this manager so you are always prompted manually "
+"before packages are installed.\\nOptionally sets an interactive flag (e.g. --"
+"interactive) for manual mode."
+msgstr ""
+"Disattiva la conferma automatica per questo gestore così da richiedere "
+"sempre conferma manuale prima di installare i pacchetti.\\nFacoltativamente "
+"imposta un flag interattivo (es. --interactive) per la modalità manuale."
+
+#: lib/menu.sh:575
+msgid "Clear Confirmation Setting"
+msgstr "Azzera impostazione di conferma"
+
+#: lib/menu.sh:575
+msgid ""
+"Removes any auto-confirm or interactive flag.\\nAdvance will warn that no "
+"auto-confirm flag is configured during automatic runs."
+msgstr ""
+"Rimuove qualsiasi flag di conferma automatica o interattivo.\\nAdvance "
+"avviserà che non è configurato alcun flag di conferma automatica durante le "
+"esecuzioni automatiche."
+
+#: lib/menu.sh:577
+#, sh-printf-format
+msgid "--- Confirmation Mode (Current: %s) ---"
+msgstr "--- Modalità di conferma (Attuale: %s) ---"
+
+#: lib/menu.sh:613
+msgid "Enter custom auto-confirm flag or prefix: "
+msgstr "Inserisci il flag o prefisso di conferma automatica personalizzato: "
+
+#: lib/menu.sh:637
+#, sh-printf-format
+msgid ""
+"Enter manual interactive flag (leave empty if tool prompts by default, "
+"'none' to clear) [current: %s]: "
+msgstr ""
+"Inserisci il flag interattivo manuale (lascia vuoto se lo strumento chiede "
+"conferma per impostazione predefinita, 'none' per azzerare) [attuale: %s]: "
+
+#: lib/menu.sh:668
+msgid ""
+"⚡ Always Run (No Check Command)    — Always execute update command directly"
+msgstr ""
+"⚡ Esegui sempre (nessun controllo)  — Esegue sempre direttamente il comando "
+"di aggiornamento"
+
+#: lib/menu.sh:669
+msgid ""
+"📋 Output-Based Check Command       — Updates available when command prints "
+"output lines"
+msgstr ""
+"📋 Controllo basato su output        — Aggiornamenti disponibili quando "
+"stampa righe in output"
+
+#: lib/menu.sh:670
+msgid ""
+"🔢 Exit-Code Check Command          — Updates available when command returns "
+"a specific exit code (e.g. 100)"
+msgstr ""
+"🔢 Controllo basato su codice uscita — Aggiornamenti disponibili con un "
+"codice di uscita specifico (es. 100)"
+
+#: lib/menu.sh:675
+msgid "Mode: Always Run (No Pre-Check)"
+msgstr "Modalità: Esegui sempre (nessun controllo)"
+
+#: lib/menu.sh:675
+msgid ""
+"• Advance skips the pre-update check for this manager and always executes "
+"its Update Command.\\n• Best for: self-updating binaries (e.g. rustup "
+"update), custom git-pull scripts, or fast idempotent commands.\\n• Saves: "
+"CHECK_CMD=(empty)"
+msgstr ""
+"• Advance salta il controllo preliminare per questo gestore ed esegue sempre "
+"il comando di aggiornamento.\\n• Ideale per: binari auto-aggiornanti (es. "
+"rustup update), script git-pull personalizzati o comandi idempotenti veloci."
+"\\n• Salva: CHECK_CMD=(vuoto)"
+
+#: lib/menu.sh:676
+msgid "Mode: Output-Based Check Command"
+msgstr "Modalità: Controllo basato su output"
+
+#: lib/menu.sh:676
+msgid ""
+"• Advance runs the Check Command with a 15s timeout before updating.\\n• If "
+"the command prints any lines to stdout (after optional noise filtering), "
+"updates are marked as available.\\n• If stdout is empty, the manager is "
+"skipped as Up to Date.\\n\\nCommon Examples:\\n  • Arch / Pacman:   "
+"checkupdates\\n  • Flatpak:         flatpak remote-ls --updates\\n  • "
+"NPM:             npm outdated -g\\n  • Homebrew:        brew outdated\\n  • "
+"Snap:            snap refresh --list"
+msgstr ""
+"• Advance esegue il comando di controllo con timeout di 15s prima "
+"dell'aggiornamento.\\n• Se il comando stampa righe su stdout (dopo "
+"l'eventuale filtro rumore), gli aggiornamenti vengono segnati come "
+"disponibili.\\n• Se stdout è vuoto, il gestore viene saltato come Aggiornato."
+"\\n\\nEsempi comuni:\\n  • Arch / Pacman:   checkupdates\\n  • "
+"Flatpak:         flatpak remote-ls --updates\\n  • NPM:             npm "
+"outdated -g\\n  • Homebrew:        brew outdated\\n  • Snap:            snap "
+"refresh --list"
+
+#: lib/menu.sh:677
+msgid "Mode: Exit-Code Check Command"
+msgstr "Modalità: Controllo basato su codice di uscita"
+
+#: lib/menu.sh:677
+msgid ""
+"• Some package managers signal available updates via a specific non-zero "
+"exit code (such as 100 in DNF).\\n• Advance runs the Check Command and "
+"treats either that exit code or non-empty output as updates available."
+"\\n\\nCommon Example:\\n  • Fedora DNF:      dnf check-update  (Exit Code: "
+"100)"
+msgstr ""
+"• Alcuni gestori pacchetti segnalano gli aggiornamenti disponibili tramite "
+"uno specifico codice di uscita diverso da zero (come 100 in DNF).\\n• "
+"Advance esegue il comando di controllo e tratta tale codice di uscita o un "
+"output non vuoto come aggiornamenti disponibili.\\n\\nEsempio comune:\\n  • "
+"Fedora DNF:      dnf check-update  (Codice uscita: 100)"
+
+#: lib/menu.sh:679
+msgid "--- Select Update Check Mode ---"
+msgstr "--- Seleziona modalità controllo aggiornamenti ---"
+
+#: lib/menu.sh:696
+msgid ""
+"Enter command that lists available updates to stdout (e.g. 'flatpak remote-"
+"ls --updates', 'npm outdated -g'):"
+msgstr ""
+"Inserisci il comando che elenca gli aggiornamenti disponibili su stdout (es. "
+"'flatpak remote-ls --updates', 'npm outdated -g'):"
+
+#: lib/menu.sh:697 lib/menu.sh:712 lib/menu.sh:869
+#, sh-printf-format
+msgid "Check Command [current: %s]: "
+msgstr "Comando di controllo [attuale: %s]: "
+
+#: lib/menu.sh:711
+msgid "Enter check command (e.g. 'dnf check-update'):"
+msgstr "Inserisci il comando di controllo (es. 'dnf check-update'):"
+
+#: lib/menu.sh:721
+#, sh-printf-format
+msgid "Enter exit code that signals updates are available [default: %s]: "
+msgstr ""
+"Inserisci il codice di uscita che segnala aggiornamenti disponibili "
+"[predefinito: %s]: "
+
+#: lib/menu.sh:730
+msgid "Invalid exit code; using 100."
+msgstr "Codice di uscita non valido; uso 100."
+
+#: lib/menu.sh:748
+#, sh-printf-format
+msgid "=== Testing Check Command for '%s' ==="
+msgstr "=== Test del comando di controllo per '%s' ==="
+
+#: lib/menu.sh:750
+msgid "Mode is set to 'Always Run' (no check command configured)."
+msgstr ""
+"La modalità è impostata su 'Esegui sempre' (nessun comando di controllo "
+"configurato)."
+
+#: lib/menu.sh:751
+msgid "Verdict: Manager will always execute during updates."
+msgstr "Esito: il gestore verrà sempre eseguito durante gli aggiornamenti."
+
+#: lib/menu.sh:752 lib/menu.sh:795
+msgid "Press Enter to return..."
+msgstr "Premi Invio per tornare..."
+
+#: lib/menu.sh:757 lib/retry.sh:309
+msgid "Command:"
+msgstr "Comando:"
+
+#: lib/menu.sh:758
+msgid "Updates Code:"
+msgstr "Codice aggiornamenti:"
+
+#: lib/menu.sh:759 lib/menu.sh:1970 lib/menu.sh:2643
+msgid "Noise Filter:"
+msgstr "Filtro rumore:"
+
+#: lib/menu.sh:760
+msgid "Running check (15s timeout)..."
+msgstr "Esecuzione del controllo (timeout 15s)..."
+
+#: lib/menu.sh:765
+msgid "Raw Exit Code:"
+msgstr "Codice di uscita grezzo:"
+
+#: lib/menu.sh:768
+#, sh-printf-format
+msgid "updates available (matched exit code %s)"
+msgstr "aggiornamenti disponibili (codice di uscita %s corrispondente)"
+
+#: lib/menu.sh:777
+msgid "Check command timed out after 15s."
+msgstr "Comando di controllo scaduto dopo 15s."
+
+#: lib/menu.sh:780
+msgid "Running Fallback:"
+msgstr "Esecuzione alternativa (fallback):"
+
+#: lib/menu.sh:789
+#, sh-printf-format
+msgid "Verdict: Update available (%s line(s) detected)"
+msgstr "Esito: aggiornamento disponibile (%s riga/e rilevata/e)"
+
+#: lib/menu.sh:790
+msgid "── Filtered Output Preview (up to 10 lines) ──"
+msgstr "── Anteprima output filtrato (fino a 10 righe) ──"
+
+#: lib/menu.sh:793
+msgid "Verdict: Up to date (no updates detected)"
+msgstr "Esito: aggiornato (nessun aggiornamento rilevato)"
+
+#: lib/menu.sh:806
+msgid "(Always Runs — no check command)"
+msgstr "(Esegue sempre — nessun comando di controllo)"
+
+#: lib/menu.sh:807
+msgid "(standard: non-empty output)"
+msgstr "(standard: output non vuoto)"
+
+#: lib/menu.sh:817
+msgid "Select Check Mode Preset      (Guided Wizard)"
+msgstr "Seleziona preset modalità controllo (Procedura guidata)"
+
+#: lib/menu.sh:818
+#, sh-printf-format
+msgid "Check Updates Command         (Currently: %s)"
+msgstr "Comando controllo aggiornamenti     (Attuale: %s)"
+
+#: lib/menu.sh:819
+#, sh-printf-format
+msgid "Updates Exit Code Quirk       (Currently: %s)"
+msgstr "Codice uscita aggiornamenti         (Attuale: %s)"
+
+#: lib/menu.sh:820
+#, sh-printf-format
+msgid "Output Noise Filter Regex     (Currently: %s)"
+msgstr "Regex filtro rumore output          (Attuale: %s)"
+
+#: lib/menu.sh:821
+#, sh-printf-format
+msgid "Timeout Fallback Command      (Currently: %s)"
+msgstr "Comando alternativo su timeout      (Attuale: %s)"
+
+#: lib/menu.sh:822
+#, sh-printf-format
+msgid "Helper Dependency Binary      (Currently: %s)"
+msgstr "Binario dipendenza helper           (Attuale: %s)"
+
+#: lib/menu.sh:823
+msgid "Test Check Command Now        (Run live & preview result)"
+msgstr "Testa comando di controllo ora      (Esegui e vedi anteprima)"
+
+#: lib/menu.sh:830
+msgid "Select Check Mode Preset"
+msgstr "Seleziona preset modalità controllo"
+
+#: lib/menu.sh:830
+msgid ""
+"Choose between:\\n• Always Run (no check command)\\n• Output-Based Check "
+"Command (e.g. checkupdates, flatpak remote-ls --updates)\\n• Exit-Code Check "
+"Command (e.g. dnf check-update with exit code 100)"
+msgstr ""
+"Scegli tra:\\n• Esegui sempre (nessun comando di controllo)\\n• Controllo "
+"basato su output (es. checkupdates, flatpak remote-ls --updates)\\n• "
+"Controllo basato su codice di uscita (es. dnf check-update con codice 100)"
+
+#: lib/menu.sh:831
+msgid "Check Updates Command (CHECK_CMD)"
+msgstr "Comando controllo aggiornamenti (CHECK_CMD)"
+
+#: lib/menu.sh:831
+msgid ""
+"Command executed during the survey phase (advance --check or before updates)."
+"\\n\\n• If empty, Advance always runs the update command.\\n• If set, "
+"Advance runs this command (15s timeout) and checks whether it produces "
+"output."
+msgstr ""
+"Comando eseguito durante la fase di rilevamento (advance --check o prima "
+"degli aggiornamenti).\\n\\n• Se vuoto, Advance esegue sempre il comando di "
+"aggiornamento.\\n• Se impostato, Advance esegue questo comando (timeout 15s) "
+"e verifica se produce output."
+
+#: lib/menu.sh:832
+msgid "Updates Exit Code Quirk (CHECK_UPDATES_EXIT_CODE)"
+msgstr "Codice uscita aggiornamenti (CHECK_UPDATES_EXIT_CODE)"
+
+#: lib/menu.sh:832
+msgid ""
+"Optional non-zero exit code that signals updates are available even if "
+"output is empty.\\n\\n• Example: DNF returns exit code 100 when updates are "
+"available."
+msgstr ""
+"Codice di uscita facoltativo diverso da zero che segnala aggiornamenti "
+"disponibili anche se l'output è vuoto.\\n\\n• Esempio: DNF restituisce il "
+"codice 100 quando sono disponibili aggiornamenti."
+
+#: lib/menu.sh:833
+msgid "Output Noise Filter Regex (CHECK_FILTER_PATTERN)"
+msgstr "Regex filtro rumore output (CHECK_FILTER_PATTERN)"
+
+#: lib/menu.sh:833
+msgid ""
+"Extended regular expression (grep -vE) used to strip header lines or status "
+"banners from CHECK_CMD output so they are not mistaken for available package "
+"updates.\\n\\n• Example (APT): ^Listing\\n• Example (Cargo): Polling "
+"registry|^Package|^[[:space:]]*$|[[:space:]]No[[:space:]]*$"
+msgstr ""
+"Espressione regolare estesa (grep -vE) usata per rimuovere intestazioni o "
+"banner di stato dall'output di CHECK_CMD affinché non vengano scambiati per "
+"aggiornamenti disponibili.\\n\\n• Esempio (APT): ^Listing\\n• Esempio "
+"(Cargo): Polling registry|^Package|^[[:space:]]*$|[[:space:]]No[[:space:]]*$"
+
+#: lib/menu.sh:834
+msgid "Timeout Fallback Command (CHECK_TIMEOUT_FALLBACK)"
+msgstr "Comando alternativo su timeout (CHECK_TIMEOUT_FALLBACK)"
+
+#: lib/menu.sh:834
+#, sh-format
+msgid ""
+"Optional fast offline fallback command executed if CHECK_CMD times out after "
+"15 seconds.\\n\\n• Example (Arch): $REQUIRES_CMD -Qu"
+msgstr ""
+"Comando alternativo (fallback) offline veloce eseguito se CHECK_CMD supera "
+"il timeout di 15 secondi.\\n\\n• Esempio (Arch): $REQUIRES_CMD -Qu"
+
+#: lib/menu.sh:835
+msgid "Helper Dependency (CHECK_DEP_BIN / CHECK_DEP_INSTALL_CMD)"
+msgstr "Dipendenza helper (CHECK_DEP_BIN / CHECK_DEP_INSTALL_CMD)"
+
+#: lib/menu.sh:835
+msgid ""
+"Optional helper binary required by CHECK_CMD (e.g. checkupdates from pacman-"
+"contrib) and the command to auto-install it if missing."
+msgstr ""
+"Binario helper facoltativo richiesto da CHECK_CMD (es. checkupdates da "
+"pacman-contrib) e comando per installarlo automaticamente se mancante."
+
+#: lib/menu.sh:836
+msgid "Test Check Command Now"
+msgstr "Testa comando di controllo ora"
+
+#: lib/menu.sh:836
+msgid ""
+"Executes your configured Check Command right now with a 15s timeout, applies "
+"your Exit Code and Noise Filter settings, and shows whether Advance detects "
+"available updates."
+msgstr ""
+"Esegue subito il comando di controllo configurato con un timeout di 15s, "
+"applica le impostazioni di codice uscita e filtro rumore e mostra se Advance "
+"rileva aggiornamenti disponibili."
+
+#: lib/menu.sh:837
+msgid "Select an option to configure how Advance checks for updates."
+msgstr ""
+"Seleziona un'opzione per configurare come Advance controlla gli "
+"aggiornamenti."
+
+#: lib/menu.sh:839
+#, sh-printf-format
+msgid "--- Check Updates & Survey Settings: %s ---"
+msgstr "--- Impostazioni controllo e rilevamento aggiornamenti: %s ---"
+
+#: lib/menu.sh:863
+msgid "Check mode updated."
+msgstr "Modalità di controllo aggiornata."
+
+#: lib/menu.sh:867 lib/menu.sh:1703 lib/menu.sh:2299
+msgid "(always runs)"
+msgstr "(esegue sempre)"
+
+#: lib/menu.sh:868
+msgid ""
+"Enter check command to detect available updates ('none' or 'clear' for "
+"Always Run, press Enter to keep):"
+msgstr ""
+"Inserisci il comando di controllo per rilevare gli aggiornamenti disponibili "
+"('none' o 'clear' per Esegui sempre, Invio per mantenere):"
+
+#: lib/menu.sh:876
+msgid "Check command cleared (manager will always run)."
+msgstr "Comando di controllo azzerato (il gestore verrà eseguito sempre)."
+
+#: lib/menu.sh:880
+msgid "Check command updated."
+msgstr "Comando di controllo aggiornato."
+
+#: lib/menu.sh:883
+msgid ""
+"Enter exit code that indicates updates are available (e.g. 100 for DNF, "
+"'none' to clear):"
+msgstr ""
+"Inserisci il codice di uscita che indica aggiornamenti disponibili (es. 100 "
+"per DNF, 'none' per azzerare):"
+
+#: lib/menu.sh:884
+#, sh-printf-format
+msgid "Updates Exit Code [current: %s]: "
+msgstr "Codice uscita aggiornamenti [attuale: %s]: "
+
+#: lib/menu.sh:891
+msgid "Updates exit code cleared."
+msgstr "Codice di uscita aggiornamenti azzerato."
+
+#: lib/menu.sh:895
+#, sh-printf-format
+msgid "Updates exit code set to %s."
+msgstr "Codice di uscita aggiornamenti impostato su %s."
+
+#: lib/menu.sh:897
+msgid "Exit code must be a non-negative integer."
+msgstr "Il codice di uscita deve essere un intero non negativo."
+
+#: lib/menu.sh:900
+msgid ""
+"Enter extended regex of lines to ignore in check output (e.g. '^Listing', "
+"'none' to clear):"
+msgstr ""
+"Inserisci la regex estesa delle righe da ignorare nell'output del controllo "
+"(es. '^Listing', 'none' per azzerare):"
+
+#: lib/menu.sh:901
+#, sh-printf-format
+msgid "Filter Regex [current: %s]: "
+msgstr "Regex filtro [attuale: %s]: "
+
+#: lib/menu.sh:908
+msgid "Output noise filter cleared."
+msgstr "Filtro rumore output azzerato."
+
+#: lib/menu.sh:912
+msgid "Output noise filter updated."
+msgstr "Filtro rumore output aggiornato."
+
+#: lib/menu.sh:915
+#, sh-format
+msgid ""
+"Enter fallback command if check exceeds 15s (e.g. '$REQUIRES_CMD -Qu', "
+"'none' to clear):"
+msgstr ""
+"Inserisci il comando alternativo (fallback) se il controllo supera 15s (es. "
+"'$REQUIRES_CMD -Qu', 'none' per azzerare):"
+
+#: lib/menu.sh:916
+#, sh-printf-format
+msgid "Timeout Fallback [current: %s]: "
+msgstr "Alternativa su timeout [attuale: %s]: "
+
+#: lib/menu.sh:923
+msgid "Timeout fallback cleared."
+msgstr "Alternativa su timeout azzerata."
+
+#: lib/menu.sh:927
+msgid "Timeout fallback updated."
+msgstr "Alternativa su timeout aggiornata."
+
+#: lib/menu.sh:930
+msgid ""
+"Enter helper binary required by check command (e.g. 'checkupdates', 'none' "
+"to clear):"
+msgstr ""
+"Inserisci il binario helper richiesto dal comando di controllo (es. "
+"'checkupdates', 'none' per azzerare):"
+
+#: lib/menu.sh:931
+#, sh-printf-format
+msgid "Helper Binary [current: %s]: "
+msgstr "Binario helper [attuale: %s]: "
+
+#: lib/menu.sh:939
+msgid "Helper dependency cleared."
+msgstr "Dipendenza helper azzerata."
+
+#: lib/menu.sh:942
+#, sh-printf-format
+msgid "Enter install command for '%s' [current: %s]: "
+msgstr "Inserisci il comando di installazione per '%s' [attuale: %s]: "
+
+#: lib/menu.sh:948
+msgid "Helper dependency updated."
+msgstr "Dipendenza helper aggiornata."
+
+#: lib/menu.sh:963 lib/menu.sh:1928 lib/menu.sh:2300 lib/menu.sh:2610
+msgid "(follow global)"
+msgstr "(segui globale)"
+
+#: lib/menu.sh:964
+msgid "0s (disabled)"
+msgstr "0s (disabilitato)"
+
+#: lib/menu.sh:977
+#, sh-printf-format
+msgid "Runtime Service / Daemon Probe  (Currently: %s)"
+msgstr "Verifica servizio / demone runtime (Attuale: %s)"
+
+#: lib/menu.sh:978
+#, sh-printf-format
+msgid "Orphaned Lock File Path         (Currently: %s)"
+msgstr "Percorso file di lock orfano       (Attuale: %s)"
+
+#: lib/menu.sh:979
+#, sh-printf-format
+msgid "Stalled-Command Timeout         (Currently: %s)"
+msgstr "Timeout comando bloccato           (Attuale: %s)"
+
+#: lib/menu.sh:980
+#, sh-printf-format
+msgid "Package Hold Command            (Currently: %s)"
+msgstr "Comando blocco pacchetti           (Attuale: %s)"
+
+#: lib/menu.sh:981
+#, sh-printf-format
+msgid "Package Unhold Command          (Currently: %s)"
+msgstr "Comando sblocco pacchetti          (Attuale: %s)"
+
+#: lib/menu.sh:982
+#, sh-printf-format
+msgid "Post-Update Notification Msg    (Currently: %s)"
+msgstr "Messaggio notifica post-aggiorn.   (Attuale: %s)"
+
+#: lib/menu.sh:983
+#, sh-printf-format
+msgid "Post-Update Message ID          (Currently: %s)"
+msgstr "ID messaggio post-aggiornamento    (Attuale: %s)"
+
+#: lib/menu.sh:990
+msgid "Runtime Daemon / Service Probe (PROBE_ACTIVE_CMD)"
+msgstr "Verifica servizio / demone runtime (PROBE_ACTIVE_CMD)"
+
+#: lib/menu.sh:990
+msgid ""
+"Command executed by Advance before checking or scheduling updates to verify "
+"that a background service or daemon is running.\\n\\n• If exit code is 0, "
+"Advance proceeds with the manager.\\n• If non-zero, Advance considers the "
+"manager inactive and skips it.\\n• Examples:\\n    systemctl is-active --"
+"quiet docker\\n    pgrep -x snapd\\n    docker info"
+msgstr ""
+"Comando eseguito da Advance prima di controllare o pianificare gli "
+"aggiornamenti per verificare che un servizio o demone in background sia in "
+"esecuzione.\\n\\n• Se il codice di uscita è 0, Advance procede con il "
+"gestore.\\n• Se diverso da zero, Advance considera il gestore inattivo e lo "
+"salta.\\n• Esempi:\\n    systemctl is-active --quiet docker\\n    pgrep -x "
+"snapd\\n    docker info"
+
+#: lib/menu.sh:991
+msgid "Orphaned Lock File Path (LOCK_FILE)"
+msgstr "Percorso file di lock orfano (LOCK_FILE)"
+
+#: lib/menu.sh:991
+msgid ""
+"Optional path to an existence-based lock file used by this package manager."
+"\\n\\n• If an update fails and this file exists, Advance verifies via fuser, "
+"lsof, and pgrep whether any process is actively using it.\\n• If verified as "
+"a stale/orphaned lock (e.g. after a crash or power cut), Advance offers a "
+"safe [U] Unlock option in the error recovery menu to remove it and retry."
+"\\n• Example:\\n    /var/lib/pacman/db.lck"
+msgstr ""
+"Percorso facoltativo a un file di lock basato su esistenza usato da questo "
+"gestore pacchetti.\\n\\n• Se un aggiornamento fallisce e questo file esiste, "
+"Advance verifica tramite fuser, lsof e pgrep se qualche processo lo sta "
+"usando attivamente.\\n• Se risulta un lock obsoleto/orfano (es. dopo un "
+"crash o un'interruzione di corrente), Advance offre un'opzione sicura [U] "
+"Unlock nel menu di ripristino errori per rimuoverlo e riprovare.\\n• Esempio:"
+"\\n    /var/lib/pacman/db.lck"
+
+#: lib/menu.sh:992
+msgid "Stalled-Command Inactivity Timeout (STALL_TIMEOUT)"
+msgstr "Timeout di inattività comando bloccato (STALL_TIMEOUT)"
+
+#: lib/menu.sh:992
+msgid ""
+"Time in seconds of absolute command inactivity (no output produced) before "
+"Advance triggers a stall alert.\\n\\n• If output stops streaming for this "
+"duration, Advance alerts you with an audible bell, desktop notification, and "
+"an interactive prompt:\\n    [W] Wait (extend time) | [T] Terminate & "
+"Escalate | [A] Abort\\n• Helps recover automatically or interactively from "
+"hung mirrors, stuck downloads, or frozen transactions.\\n• Values:\\n    • "
+"Number in seconds (e.g. 180, 300) or duration (e.g. 3m, 5m)\\n    • 0 to "
+"disable watchdog for this manager\\n    • 'none' or 'clear' to follow global "
+"setting\\n• Example:\\n    180"
+msgstr ""
+"Tempo in secondi di inattività assoluta del comando (nessun output prodotto) "
+"prima che Advance attivi un avviso di blocco.\\n\\n• Se l'output si "
+"interrompe per questa durata, Advance avvisa con un segnale acustico, una "
+"notifica desktop e un prompt interattivo:\\n    [W] Attendi (estendi tempo) "
+"| [T] Termina e scala | [A] Interrompi\\n• Aiuta a recuperare "
+"automaticamente o manualmente da mirror bloccati, download fermi o "
+"transazioni congelate.\\n• Valori:\\n    • Numero in secondi (es. 180, 300) "
+"o durata (es. 3m, 5m)\\n    • 0 per disattivare il watchdog per questo "
+"gestore\\n    • 'none' o 'clear' per seguire l'impostazione globale\\n• "
+"Esempio:\\n    180"
+
+#: lib/menu.sh:993
+msgid "Package Hold Command (EXCLUDE_HOLD_CMD)"
+msgstr "Comando blocco pacchetti (EXCLUDE_HOLD_CMD)"
+
+#: lib/menu.sh:993
+msgid ""
+"Command template used to temporarily lock or hold packages from updates."
+"\\n\\n• Package name is appended to the command.\\n• Examples:\\n    sudo "
+"apt-mark hold\\n    pacman -D --asdeps"
+msgstr ""
+"Modello di comando usato per bloccare temporaneamente i pacchetti dagli "
+"aggiornamenti.\\n\\n• Il nome del pacchetto viene aggiunto alla fine del "
+"comando.\\n• Esempi:\\n    sudo apt-mark hold\\n    pacman -D --asdeps"
+
+#: lib/menu.sh:994
+msgid "Package Unhold Command (EXCLUDE_UNHOLD_CMD)"
+msgstr "Comando sblocco pacchetti (EXCLUDE_UNHOLD_CMD)"
+
+#: lib/menu.sh:994
+msgid ""
+"Command template used to release previously held packages.\\n\\n• Package "
+"name is appended to the command.\\n• Examples:\\n    sudo apt-mark "
+"unhold\\n    pacman -D --asexplicit"
+msgstr ""
+"Modello di comando usato per sbloccare i pacchetti precedentemente bloccati."
+"\\n\\n• Il nome del pacchetto viene aggiunto alla fine del comando.\\n• "
+"Esempi:\\n    sudo apt-mark unhold\\n    pacman -D --asexplicit"
+
+#: lib/menu.sh:995
+msgid "Post-Update Notification Message (POST_UPDATE_MSG)"
+msgstr "Messaggio di notifica post-aggiornamento (POST_UPDATE_MSG)"
+
+#: lib/menu.sh:995
+msgid ""
+"Notice displayed to the user after this package manager completes an update."
+"\\n\\n• Useful to advise restarting a service, logging out, or rebooting."
+"\\n• Example: A new kernel or display driver was updated; reboot recommended."
+msgstr ""
+"Avviso mostrato all'utente dopo che questo gestore pacchetti completa un "
+"aggiornamento.\\n\\n• Utile per consigliare il riavvio di un servizio, la "
+"disconnessione o il riavvio del sistema.\\n• Esempio: È stato aggiornato un "
+"nuovo kernel o driver video; riavvio consigliato."
+
+#: lib/menu.sh:996
+msgid "Post-Update Message ID (POST_UPDATE_MSG_ID)"
+msgstr "ID messaggio post-aggiornamento (POST_UPDATE_MSG_ID)"
+
+#: lib/menu.sh:996
+msgid ""
+"Unique identifier for this post-update notification message to allow "
+"dismissing or tracking."
+msgstr ""
+"Identificatore univoco per questo messaggio di notifica post-aggiornamento, "
+"utile per nasconderlo o tracciarlo."
+
+#: lib/menu.sh:997
+msgid "Select an advanced setting to configure."
+msgstr "Seleziona un'impostazione avanzata da configurare."
+
+#: lib/menu.sh:999
+#, sh-printf-format
+msgid "--- Advanced Engine Settings: %s ---"
+msgstr "--- Impostazioni avanzate motore: %s ---"
+
+#: lib/menu.sh:1015
+msgid ""
+"Enter daemon / service check command (e.g. 'systemctl is-active --quiet "
+"docker', 'none' to clear):"
+msgstr ""
+"Inserisci il comando di verifica demone / servizio (es. 'systemctl is-active "
+"--quiet docker', 'none' per cancellare):"
+
+#: lib/menu.sh:1016
+#, sh-printf-format
+msgid "Probe Command [current: %s]: "
+msgstr "Comando probe [attuale: %s]: "
+
+#: lib/menu.sh:1023
+msgid "Service probe command cleared."
+msgstr "Comando di verifica servizio rimosso."
+
+#: lib/menu.sh:1027
+msgid "Service probe command updated."
+msgstr "Comando di verifica servizio aggiornato."
+
+#: lib/menu.sh:1030
+msgid ""
+"Enter existence-based lock file path (e.g. '/var/lib/pacman/db.lck', 'none' "
+"to clear):"
+msgstr ""
+"Inserisci il percorso del file di lock basato su esistenza (es. '/var/lib/"
+"pacman/db.lck', 'none' per cancellare):"
+
+#: lib/menu.sh:1031
+#, sh-printf-format
+msgid "Lock File [current: %s]: "
+msgstr "File di lock [attuale: %s]: "
+
+#: lib/menu.sh:1038
+msgid "Orphaned lock file path cleared."
+msgstr "Percorso del file di lock orfano rimosso."
+
+#: lib/menu.sh:1042
+msgid "Orphaned lock file path updated."
+msgstr "Percorso del file di lock orfano aggiornato."
+
+#: lib/menu.sh:1045
+msgid ""
+"Enter inactivity timeout in seconds (e.g. '180', '3m', '0' to disable, "
+"'none' to follow global):"
+msgstr ""
+"Inserisci il timeout di inattività in secondi (es. '180', '3m', '0' per "
+"disattivare, 'none' per seguire globale):"
+
+#: lib/menu.sh:1046
+#, sh-printf-format
+msgid "Stalled Timeout [current: %s]: "
+msgstr "Timeout di stallo [attuale: %s]: "
+
+#: lib/menu.sh:1053
+msgid "Stalled timeout reset to follow global setting."
+msgstr "Timeout di stallo reimpostato per seguire l'impostazione globale."
+
+#: lib/menu.sh:1057
+msgid "Stalled timeout disabled (0s) for this manager."
+msgstr "Timeout di stallo disattivato (0s) per questo gestore."
+
+#: lib/menu.sh:1064
+#, sh-printf-format
+msgid "Stalled timeout updated to %ss."
+msgstr "Timeout di stallo aggiornato a %ss."
+
+#: lib/menu.sh:1066 lib/menu.sh:3280
+msgid "Invalid duration format. Example: 180s, 3m, 300."
+msgstr "Formato durata non valido. Esempio: 180s, 3m, 300."
+
+#: lib/menu.sh:1070
+msgid ""
+"Enter package hold command (e.g. 'sudo apt-mark hold', 'none' to clear):"
+msgstr ""
+"Inserisci il comando di blocco pacchetto (es. 'sudo apt-mark hold', 'none' "
+"per cancellare):"
+
+#: lib/menu.sh:1071
+#, sh-printf-format
+msgid "Hold Command [current: %s]: "
+msgstr "Comando hold [attuale: %s]: "
+
+#: lib/menu.sh:1078
+msgid "Package hold command cleared."
+msgstr "Comando di blocco pacchetto rimosso."
+
+#: lib/menu.sh:1082
+msgid "Package hold command updated."
+msgstr "Comando di blocco pacchetto aggiornato."
+
+#: lib/menu.sh:1085
+msgid ""
+"Enter package unhold command (e.g. 'sudo apt-mark unhold', 'none' to clear):"
+msgstr ""
+"Inserisci il comando di sblocco pacchetto (es. 'sudo apt-mark unhold', "
+"'none' per cancellare):"
+
+#: lib/menu.sh:1086
+#, sh-printf-format
+msgid "Unhold Command [current: %s]: "
+msgstr "Comando unhold [attuale: %s]: "
+
+#: lib/menu.sh:1093
+msgid "Package unhold command cleared."
+msgstr "Comando di sblocco pacchetto rimosso."
+
+#: lib/menu.sh:1097
+msgid "Package unhold command updated."
+msgstr "Comando di sblocco pacchetto aggiornato."
+
+#: lib/menu.sh:1100
+msgid "Enter message displayed after updates run ('none' to clear):"
+msgstr ""
+"Inserisci il messaggio mostrato dopo gli aggiornamenti ('none' per "
+"cancellare):"
+
+#: lib/menu.sh:1101
+#, sh-printf-format
+msgid "Post-Update Message [current: %s]: "
+msgstr "Messaggio post-aggiornamento [attuale: %s]: "
+
+#: lib/menu.sh:1108
+msgid "Post-update message cleared."
+msgstr "Messaggio post-aggiornamento rimosso."
+
+#: lib/menu.sh:1115
+msgid "Post-update message updated."
+msgstr "Messaggio post-aggiornamento aggiornato."
+
+#: lib/menu.sh:1118
+msgid ""
+"Enter message ID string (e.g. 'docker_restart_notice', 'none' to clear):"
+msgstr ""
+"Inserisci la stringa ID messaggio (es. 'docker_restart_notice', 'none' per "
+"cancellare):"
+
+#: lib/menu.sh:1119
+#, sh-printf-format
+msgid "Message ID [current: %s]: "
+msgstr "ID messaggio [attuale: %s]: "
+
+#: lib/menu.sh:1126
+msgid "Post-update message ID cleared."
+msgstr "ID messaggio post-aggiornamento rimosso."
+
+#: lib/menu.sh:1130
+msgid "Post-update message ID updated."
+msgstr "ID messaggio post-aggiornamento aggiornato."
+
+#: lib/menu.sh:1436
+#, sh-printf-format
+msgid "Group: %s  (Execution Priority: %s)"
+msgstr "Gruppo: %s  (Priorità di esecuzione: %s)"
+
+#: lib/menu.sh:1447 lib/menu.sh:2216 lib/menu.sh:2255
+msgid "[○ Disabled]"
+msgstr "[○ Disattivato]"
+
+#: lib/menu.sh:1447 lib/menu.sh:2216 lib/menu.sh:2255
+msgid "[OFF Disabled]"
+msgstr "[OFF Disattivato]"
+
+#: lib/menu.sh:1449
+msgid "[✖ Missing Binary]"
+msgstr "[✖ Binario mancante]"
+
+#: lib/menu.sh:1449
+msgid "[x Missing Binary]"
+msgstr "[x Binario mancante]"
+
+#: lib/menu.sh:1451
+msgid "[⏸ Group Disabled]"
+msgstr "[⏸ Gruppo disattivato]"
+
+#: lib/menu.sh:1451
+msgid "[-- Group Disabled]"
+msgstr "[-- Gruppo disattivato]"
+
+#: lib/menu.sh:1454 lib/menu.sh:2223
+msgid "[★ Active Winner]"
+msgstr "[★ Vincitore attivo]"
+
+#: lib/menu.sh:1454 lib/menu.sh:2223
+msgid "[* Active Winner]"
+msgstr "[* Vincitore attivo]"
+
+#: lib/menu.sh:1457 lib/menu.sh:2226
+#, sh-printf-format
+msgid "[↳ Standby #%s]"
+msgstr "[↳ Standby #%s]"
+
+#: lib/menu.sh:1457 lib/menu.sh:2226
+#, sh-printf-format
+msgid "[> Standby #%s]"
+msgstr "[> Standby #%s]"
+
+#: lib/menu.sh:1549
+#, sh-printf-format
+msgid "Package manager '%s' added and enabled successfully!"
+msgstr "Gestore pacchetti '%s' aggiunto e attivato con successo!"
+
+#: lib/menu.sh:1591
+#, sh-printf-format
+msgid "Resume Draft: %s — %s (saved %s)"
+msgstr "Riprendi bozza: %s — %s (salvata il %s)"
+
+#: lib/menu.sh:1593
+msgid "Start Fresh (New Package Manager)"
+msgstr "Ricomincia da capo (nuovo gestore pacchetti)"
+
+#: lib/menu.sh:1594
+msgid "Delete All Saved Drafts"
+msgstr "Elimina tutte le bozze salvate"
+
+#: lib/menu.sh:1595
+msgid "Cancel"
+msgstr "Annulla"
+
+#: lib/menu.sh:1599
+msgid "Saved Partial Drafts Found"
+msgstr "Trovate bozze parziali salvate"
+
+#: lib/menu.sh:1603 lib/menu.sh:1650 lib/menu.sh:1685
+msgid "Wizard cancelled."
+msgstr "Procedura guidata annullata."
+
+#: lib/menu.sh:1610
+msgid "Cleared saved drafts."
+msgstr "Bozze salvate eliminate."
+
+#: lib/menu.sh:1617
+msgid "unnamed"
+msgstr "senza nome"
+
+#: lib/menu.sh:1618
+#, sh-printf-format
+msgid "Resumed draft '%s'."
+msgstr "Bozza '%s' ripresa."
+
+#: lib/menu.sh:1623
+msgid "Add New Package Manager Wizard"
+msgstr "Procedura guidata nuovo gestore pacchetti"
+
+#: lib/menu.sh:1624
+msgid ""
+"Type your update command and Advance will auto-detect everything it can."
+msgstr ""
+"Digita il comando di aggiornamento e Advance rileverà automaticamente tutto "
+"il possibile."
+
+#: lib/menu.sh:1628
+msgid ""
+"Express Setup (Recommended)    — Enter your update command; auto-infers "
+"defaults in 1–2 steps"
+msgstr ""
+"Configurazione rapida (Consigliata) — Inserisci il comando di aggiornamento; "
+"deduce i valori predefiniti in 1–2 passaggi"
+
+#: lib/menu.sh:1629
+msgid ""
+"Comprehensive Walkthrough      — Step-by-step setup with plain-language "
+"guides & examples"
+msgstr ""
+"Guida completa                      — Configurazione passo-passo con "
+"spiegazioni chiare ed esempi"
+
+#: lib/menu.sh:1633
+msgid "Express Setup (Fastest)"
+msgstr "Configurazione rapida (più veloce)"
+
+#: lib/menu.sh:1633
+msgid ""
+"1. Paste or type the command you run to update packages.\\n2. Advance "
+"automatically extracts the tool name, any confirmation flag (-y, --"
+"noconfirm, etc.), and matching catalog defaults.\\n3. Confirm the display "
+"name and save in one click (or inspect/tweak any field first)."
+msgstr ""
+"1. Incolla o digita il comando che usi per aggiornare i pacchetti.\\n2. "
+"Advance estrae automaticamente il nome dello strumento, eventuali flag di "
+"conferma (-y, --noconfirm, ecc.) e i valori predefiniti dal catalogo.\\n3. "
+"Conferma il nome visualizzato e salva con un clic (oppure controlla/modifica "
+"prima ogni campo)."
+
+#: lib/menu.sh:1634
+msgid "Comprehensive Walkthrough"
+msgstr "Guida completa"
+
+#: lib/menu.sh:1634
+msgid ""
+"Step-by-step setup with plain-language explanations and copy-paste examples "
+"for every option:\\n• Update command & auto-detected binary\\n• Category / "
+"priority group (standalone vs alternative)\\n• Update check detection "
+"mode\\n• Confirmation prompt behavior\\n• Full Review & Save screen\\n\\nYou "
+"can save a partial draft if you exit early."
+msgstr ""
+"Configurazione passo-passo con spiegazioni chiare ed esempi copia-incolla "
+"per ogni opzione:\\n• Comando di aggiornamento e binario rilevato "
+"automaticamente\\n• Categoria / gruppo di priorità (autonomo o alternativo)"
+"\\n• Modalità di verifica aggiornamenti\\n• Comportamento dei prompt di "
+"conferma\\n• Schermata completa di revisione e salvataggio\\n\\nPuoi salvare "
+"una bozza parziale se esci prima."
+
+#: lib/menu.sh:1636
+msgid "Select Setup Mode"
+msgstr "Seleziona modalità di configurazione"
+
+#: lib/menu.sh:1660
+msgid "Step 1: Update Command"
+msgstr "Passaggio 1: Comando di aggiornamento"
+
+#: lib/menu.sh:1661
+msgid ""
+"What command do you normally run in a terminal to update these packages?"
+msgstr ""
+"Quale comando esegui normalmente nel terminale per aggiornare questi "
+"pacchetti?"
+
+#: lib/menu.sh:1662
+msgid ""
+"Copy-paste examples:  my-tool update   |   sudo pkgmgr upgrade -y   |   tool "
+"self-update"
+msgstr ""
+"Esempi copia-incolla:  my-tool update   |   sudo pkgmgr upgrade -y   |   "
+"tool self-update"
+
+#: lib/menu.sh:1664
+msgid "Update Command"
+msgstr "Comando di aggiornamento"
+
+#: lib/menu.sh:1665
+#, sh-printf-format
+msgid "[Enter to keep: %s]"
+msgstr "[Invio per mantenere: %s]"
+
+#: lib/menu.sh:1700
+msgid "(none detected)"
+msgstr "(nessuno rilevato)"
+
+#: lib/menu.sh:1701
+msgid "(none — follows global settings)"
+msgstr "(nessuno — segue le impostazioni globali)"
+
+#: lib/menu.sh:1702
+msgid "(standalone — runs alongside all others)"
+msgstr "(autonomo — eseguito insieme a tutti gli altri)"
+
+#: lib/menu.sh:1704
+msgid "Auto-Detected Settings:"
+msgstr "Impostazioni rilevate automaticamente:"
+
+#: lib/menu.sh:1705
+msgid "Command to run:"
+msgstr "Comando da eseguire:"
+
+#: lib/menu.sh:1706
+msgid "Required tool:"
+msgstr "Strumento richiesto:"
+
+#: lib/menu.sh:1707
+msgid "Auto-confirm flag:"
+msgstr "Flag di conferma automatica:"
+
+#: lib/menu.sh:1708
+msgid "Category / group:"
+msgstr "Categoria / gruppo:"
+
+#: lib/menu.sh:1709
+msgid "Update check:"
+msgstr "Verifica aggiornamenti:"
+
+#: lib/menu.sh:1718
+msgid "Custom Manager"
+msgstr "Gestore personalizzato"
+
+#: lib/menu.sh:1721
+msgid "Step 2: Display Name"
+msgstr "Passaggio 2: Nome visualizzato"
+
+#: lib/menu.sh:1722
+msgid "Pick a short friendly name shown in Advance status lists and summaries."
+msgstr ""
+"Scegli un nome breve e chiaro mostrato negli elenchi di stato e nei "
+"riepiloghi di Advance."
+
+#: lib/menu.sh:1723
+#, sh-printf-format
+msgid "Display Name [Enter for '%s']: "
+msgstr "Nome visualizzato [Invio per '%s']: "
+
+#: lib/menu.sh:1737 lib/menu.sh:2992
+msgid "Manager name cannot contain slashes or colons. Choose another name."
+msgstr ""
+"Il nome del gestore non può contenere barre o due punti. Scegli un altro "
+"nome."
+
+#: lib/menu.sh:1749 lib/menu.sh:3006
+#, sh-printf-format
+msgid "Manager name '%s' already exists. Choose another name."
+msgstr "Il nome del gestore '%s' esiste già. Scegli un altro nome."
+
+#: lib/menu.sh:1761
+#, sh-printf-format
+msgid ""
+"Save & Enable '%s' Now       — Finish immediately with auto-detected defaults"
+msgstr ""
+"Salva e attiva '%s' ora          — Termina subito con i valori rilevati "
+"automaticamente"
+
+#: lib/menu.sh:1762
+msgid ""
+"Review / Customize Any Field     — Inspect or edit flags, check command, "
+"group, or timeouts"
+msgstr ""
+"Rivedi / personalizza ogni campo — Controlla o modifica flag, comando di "
+"verifica, gruppo o timeout"
+
+#: lib/menu.sh:1763
+msgid "Exit Wizard                      — Save a partial draft or discard"
+msgstr "Esci dalla procedura guidata     — Salva una bozza parziale o scarta"
+
+#: lib/menu.sh:1767
+#, sh-printf-format
+msgid "Express Summary for '%s' (%s)"
+msgstr "Riepilogo rapido per '%s' (%s)"
+
+#: lib/menu.sh:1791
+msgid "Step 3: Installed Program Check (REQUIRES_CMD)"
+msgstr "Passaggio 3: Verifica programma installato (REQUIRES_CMD)"
+
+#: lib/menu.sh:1792
+msgid ""
+"Advance checks if this program exists on your computer before running it."
+msgstr ""
+"Advance controlla se questo programma esiste sul computer prima di eseguirlo."
+
+#: lib/menu.sh:1793
+#, sh-printf-format
+msgid "Tip: Press Enter to keep '%s', or type 'none' to skip this check."
+msgstr ""
+"Suggerimento: premi Invio per mantenere '%s', oppure digita 'none' per "
+"saltare questo controllo."
+
+#: lib/menu.sh:1794
+#, sh-printf-format
+msgid "Program command [Enter to keep '%s']: "
+msgstr "Comando programma [Invio per mantenere '%s']: "
+
+#: lib/menu.sh:1821 lib/menu.sh:2033
+msgid "(standalone — runs independently alongside all other managers)"
+msgstr ""
+"(autonomo — eseguito in modo indipendente insieme a tutti gli altri gestori)"
+
+#: lib/menu.sh:1822 lib/menu.sh:2034
+msgid "(new group — create a new mutually-exclusive category)"
+msgstr "(nuovo gruppo — crea una nuova categoria mutuamente esclusiva)"
+
+#: lib/menu.sh:1823
+msgid "(skip to Review & Save)"
+msgstr "(salta a Revisione e salvataggio)"
+
+#: lib/menu.sh:1825
+msgid "Step 4: Category / Group"
+msgstr "Passaggio 4: Categoria / Gruppo"
+
+#: lib/menu.sh:1826
+msgid ""
+"Standalone tools always run; grouped tools compete so only your top-priority "
+"choice runs."
+msgstr ""
+"Gli strumenti autonomi vengono sempre eseguiti; quelli in gruppo competono "
+"così da eseguire solo la scelta con priorità più alta."
+
+#: lib/menu.sh:1829 lib/update.sh:114
+msgid "standalone"
+msgstr "autonomo"
+
+#: lib/menu.sh:1831
+msgid "Skip to Review"
+msgstr "Salta alla revisione"
+
+#: lib/menu.sh:1831
+msgid "Keeps current group setting and jumps straight to Review & Save."
+msgstr ""
+"Mantiene l'impostazione di gruppo attuale e passa direttamente a Revisione e "
+"salvataggio."
+
+#: lib/menu.sh:1832 lib/menu.sh:2037
+msgid "Standalone Manager"
+msgstr "Gestore autonomo"
+
+#: lib/menu.sh:1832
+msgid ""
+"• Runs independently alongside all other managers.\\n• Best for tools with "
+"no alternatives on your system."
+msgstr ""
+"• Viene eseguito indipendentemente insieme a tutti gli altri gestori.\\n• "
+"Ideale per strumenti senza alternative sul sistema."
+
+#: lib/menu.sh:1833 lib/menu.sh:2038
+msgid "Create New Category / Group"
+msgstr "Crea nuova categoria / gruppo"
+
+#: lib/menu.sh:1833
+msgid ""
+"• Only the highest-priority available tool in a group runs (others act as "
+"fallbacks)."
+msgstr ""
+"• Viene eseguito solo lo strumento disponibile con la priorità più alta nel "
+"gruppo (gli altri fungono da fallback)."
+
+#: lib/menu.sh:1834 lib/menu.sh:2039
+msgid "Existing Group:"
+msgstr "Gruppo esistente:"
+
+#: lib/menu.sh:1836
+msgid "Only the highest-priority available tool in this group runs."
+msgstr ""
+"Viene eseguito solo lo strumento disponibile con la priorità più alta in "
+"questo gruppo."
+
+#: lib/menu.sh:1838
+#, sh-printf-format
+msgid "Select Group for '%s' (Current: %s)"
+msgstr "Seleziona gruppo per '%s' (Attuale: %s)"
+
+#: lib/menu.sh:1860
+msgid "Enter new group name (e.g. tools, lang, apps): "
+msgstr "Inserisci nome del nuovo gruppo (es. tools, lang, apps): "
+
+#: lib/menu.sh:1882
+msgid "Always Run"
+msgstr "Esegui sempre"
+
+#: lib/menu.sh:1883
+msgid "global default"
+msgstr "predefinito globale"
+
+#: lib/menu.sh:1885
+msgid "Step 5: Check Updates Mode"
+msgstr "Passaggio 5: Modalità di verifica aggiornamenti"
+
+#: lib/menu.sh:1886
+#, sh-printf-format
+msgid ""
+"Choose how Advance checks whether '%s' has pending updates (current: %s)."
+msgstr ""
+"Scegli come Advance verifica se '%s' ha aggiornamenti in sospeso (attuale: "
+"%s)."
+
+#: lib/menu.sh:1903
+msgid "Step 6: Confirmation Prompts"
+msgstr "Passaggio 6: Prompt di conferma"
+
+#: lib/menu.sh:1904
+#, sh-printf-format
+msgid "Choose how '%s' handles [Y/n] prompts (current auto-confirm: %s)."
+msgstr ""
+"Scegli come '%s' gestisce i prompt [Y/n] (conferma automatica attuale: %s)."
+
+#: lib/menu.sh:1926 lib/menu.sh:2608
+msgid "(Always Runs)"
+msgstr "(Sempre eseguito)"
+
+#: lib/menu.sh:1927 lib/menu.sh:2609
+msgid "(standard)"
+msgstr "(standard)"
+
+#: lib/menu.sh:1933
+msgid "manual prompt (always interactive)"
+msgstr "prompt manuale (sempre interattivo)"
+
+#: lib/menu.sh:1939
+msgid "Save & Enable Manager"
+msgstr "Salva e attiva gestore"
+
+#: lib/menu.sh:1940
+#, sh-printf-format
+msgid "Required Binary:          %s"
+msgstr "Binario richiesto:         %s"
+
+#: lib/menu.sh:1941
+#, sh-printf-format
+msgid "Update Command:           %s"
+msgstr "Comando di aggiornamento:  %s"
+
+#: lib/menu.sh:1942
+#, sh-printf-format
+msgid "Check Updates & Survey:   %s"
+msgstr "Verifica e analisi agg.:   %s"
+
+#: lib/menu.sh:1943
+#, sh-printf-format
+msgid "Group / Category:         %s"
+msgstr "Gruppo / Categoria:        %s"
+
+#: lib/menu.sh:1944
+#, sh-printf-format
+msgid "Confirmation Mode:        %s"
+msgstr "Modalità conferma:         %s"
+
+#: lib/menu.sh:1945
+#, sh-printf-format
+msgid "Emoji Icon:               %s"
+msgstr "Icona emoji:               %s"
+
+#: lib/menu.sh:1946
+#, sh-printf-format
+msgid "Group Priority:           %s"
+msgstr "Priorità nel gruppo:       %s"
+
+#: lib/menu.sh:1947
+#, sh-printf-format
+msgid "Persistent Flags:         %s"
+msgstr "Flag persistenti:          %s"
+
+#: lib/menu.sh:1948
+#, sh-printf-format
+msgid "Color Flag:               %s"
+msgstr "Flag colore:               %s"
+
+#: lib/menu.sh:1949
+#, sh-printf-format
+msgid "File Conflict Override:   %s"
+msgstr "Sovrascrittura conflitti:  %s"
+
+#: lib/menu.sh:1950
+#, sh-printf-format
+msgid "Package Exclude Flag:     %s [join: %s]"
+msgstr "Flag esclusione pacchetti: %s [join: %s]"
+
+#: lib/menu.sh:1951
+msgid ""
+"Advanced Engine Settings... (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
+msgstr ""
+"Impostazioni avanzate motore... (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
+
+#: lib/menu.sh:1953
+msgid "Cancel / Save Draft"
+msgstr "Annulla / Salva bozza"
+
+#: lib/menu.sh:1960 lib/menu.sh:2634
+msgid "Status:"
+msgstr "Stato:"
+
+#: lib/menu.sh:1960 lib/menu.sh:2187 lib/menu.sh:2416 lib/menu.sh:2566
+msgid "Enabled"
+msgstr "Attivato"
+
+#: lib/menu.sh:1961
+msgid "Required Cmd:"
+msgstr "Comando richiesto:"
+
+#: lib/menu.sh:1962 lib/menu.sh:2636
+msgid "Probe Cmd:"
+msgstr "Comando probe:"
+
+#: lib/menu.sh:1966 lib/menu.sh:2640
+msgid "── Commands & Survey ──"
+msgstr "── Comandi e analisi ──"
+
+#: lib/menu.sh:1967
+msgid "Update Cmd:"
+msgstr "Comando agg.:"
+
+#: lib/menu.sh:1968
+msgid "Check Cmd:"
+msgstr "Comando ver.:"
+
+#: lib/menu.sh:1969 lib/menu.sh:2642
+msgid "Exit Code:"
+msgstr "Codice uscita:"
+
+#: lib/menu.sh:1971 lib/menu.sh:2644
+msgid "Fallback Cmd:"
+msgstr "Comando fallback:"
+
+#: lib/menu.sh:1972
+msgid "Dep Binary:"
+msgstr "Binario dip.:"
+
+#: lib/menu.sh:1974
+msgid "── Confirmation & Flags ──"
+msgstr "── Conferma e flag ──"
+
+#: lib/menu.sh:1975
+msgid "Confirm Mode:"
+msgstr "Modo conferma:"
+
+#: lib/menu.sh:1978
+msgid "Override Flag:"
+msgstr "Flag sovrascr.:"
+
+#: lib/menu.sh:1980
+msgid "Extra Flags:"
+msgstr "Flag extra:"
+
+#: lib/menu.sh:1982 lib/menu.sh:2655
+msgid "── Exclusions & Engine ──"
+msgstr "── Esclusioni e motore ──"
+
+#: lib/menu.sh:1983 lib/menu.sh:2656
+msgid "Lock File:"
+msgstr "File di lock:"
+
+#: lib/menu.sh:1984 lib/menu.sh:2657
+msgid "Stall Timeout:"
+msgstr "Timeout stallo:"
+
+#: lib/menu.sh:1986
+msgid "Join Mode:"
+msgstr "Modo join:"
+
+#: lib/menu.sh:1987 lib/menu.sh:2660
+msgid "Hold Cmd:"
+msgstr "Comando hold:"
+
+#: lib/menu.sh:1988 lib/menu.sh:2661
+msgid "Unhold Cmd:"
+msgstr "Comando unhold:"
+
+#: lib/menu.sh:1989 lib/menu.sh:2662
+msgid "Post-Msg:"
+msgstr "Post-Msg:"
+
+#: lib/menu.sh:1994
+#, sh-printf-format
+msgid "=== Review & Save Manager: %s ==="
+msgstr "=== Revisione e salvataggio gestore: %s ==="
+
+#: lib/menu.sh:2016
+#, sh-printf-format
+msgid ""
+"Enter required binary (command in PATH, 'none' to clear) [current: %s]: "
+msgstr ""
+"Inserisci il binario richiesto (comando in PATH, 'none' per cancellare) "
+"[attuale: %s]: "
+
+#: lib/menu.sh:2022
+#, sh-printf-format
+msgid "Enter update command [current: %s]: "
+msgstr "Inserisci il comando di aggiornamento [attuale: %s]: "
+
+#: lib/menu.sh:2037
+msgid "• Runs independently alongside all other managers."
+msgstr "• Viene eseguito indipendentemente insieme a tutti gli altri gestori."
+
+#: lib/menu.sh:2038
+msgid "• Creates a new mutually-exclusive category."
+msgstr "• Crea una nuova categoria mutuamente esclusiva."
+
+#: lib/menu.sh:2041
+msgid "Belongs to this mutually-exclusive category."
+msgstr "Appartiene a questa categoria mutuamente esclusiva."
+
+#: lib/menu.sh:2051 lib/menu.sh:3043
+msgid "Enter new group name: "
+msgstr "Inserisci nome del nuovo gruppo: "
+
+#: lib/menu.sh:2076
+#, sh-printf-format
+msgid "Enter emoji icon [current: %s]: "
+msgstr "Inserisci icona emoji [attuale: %s]: "
+
+#: lib/menu.sh:2088
+#, sh-printf-format
+msgid "Highest Priority (P:%s) — Run as ★ Active Winner in '%s'"
+msgstr "Priorità massima (P:%s) — Esegui come ★ Vincitore attivo in '%s'"
+
+#: lib/menu.sh:2089
+#, sh-printf-format
+msgid "Fallback Priority (P:%s) — Run as ↳ Standby if others are missing"
+msgstr "Priorità fallback (P:%s) — Esegui come ↳ Standby se altri mancano"
+
+#: lib/menu.sh:2090
+msgid "Custom Priority Number...    — Enter integer manually"
+msgstr "Numero di priorità personalizzato... — Inserisci intero manualmente"
+
+#: lib/menu.sh:2096
+#, sh-printf-format
+msgid "--- Select Priority in Group '%s' ---"
+msgstr "--- Seleziona priorità nel gruppo '%s' ---"
+
+#: lib/menu.sh:2105
+#, sh-printf-format
+msgid ""
+"Enter priority within group (integer, higher = preferred) [current: %s]: "
+msgstr ""
+"Inserisci priorità nel gruppo (intero, più alto = preferito) [attuale: %s]: "
+
+#: lib/menu.sh:2111
+#, sh-printf-format
+msgid "Enter priority (integer, higher = preferred) [current: %s]: "
+msgstr "Inserisci priorità (intero, più alto = preferito) [attuale: %s]: "
+
+#: lib/menu.sh:2117
+msgid "Priority must be an integer."
+msgstr "La priorità deve essere un numero intero."
+
+#: lib/menu.sh:2121
+#, sh-printf-format
+msgid "Enter persistent flags (e.g. --needed, 'none' to clear) [current: %s]: "
+msgstr ""
+"Inserisci flag persistenti (es. --needed, 'none' per cancellare) [attuale: "
+"%s]: "
+
+#: lib/menu.sh:2127
+#, sh-printf-format
+msgid ""
+"Enter color output flag (e.g. --color=always, 'none' to clear) [current: "
+"%s]: "
+msgstr ""
+"Inserisci flag output a colori (es. --color=always, 'none' per cancellare) "
+"[attuale: %s]: "
+
+#: lib/menu.sh:2133
+#, sh-printf-format
+msgid ""
+"Enter file conflict override flag (e.g. --overwrite '*', 'none' to clear) "
+"[current: %s]: "
+msgstr ""
+"Inserisci flag sovrascrittura conflitti file (es. --overwrite '*', 'none' "
+"per cancellare) [attuale: %s]: "
+
+#: lib/menu.sh:2139
+#, sh-printf-format
+msgid ""
+"Enter package exclude flag (e.g. --ignore, 'none' to clear, press Enter to "
+"keep) [current: %s]: "
+msgstr ""
+"Inserisci flag esclusione pacchetti (es. --ignore, 'none' per cancellare, "
+"Invio per mantenere) [attuale: %s]: "
+
+#: lib/menu.sh:2147
+#, sh-printf-format
+msgid "Enter join mode (comma, space, or repeat) [current: %s]: "
+msgstr "Inserisci modalità join (comma, space o repeat) [attuale: %s]: "
+
+#: lib/menu.sh:2175
+msgid "--- ACTIONS ---"
+msgstr "--- AZIONI ---"
+
+#: lib/menu.sh:2177
+msgid "Scan System for Tools (Auto-Enroll)"
+msgstr "Scansiona sistema per strumenti (iscrizione automatica)"
+
+#: lib/menu.sh:2179
+msgid "Browse Official Catalog..."
+msgstr "Sfoglia catalogo ufficiale..."
+
+#: lib/menu.sh:2181
+msgid "Add Custom Package Manager..."
+msgstr "Aggiungi gestore pacchetti personalizzato..."
+
+#: lib/menu.sh:2188 lib/menu.sh:2417 lib/menu.sh:2567
+msgid "Disabled"
+msgstr "Disattivato"
+
+#: lib/menu.sh:2202
+#, sh-printf-format
+msgid "--- [#%s] %s (%s) [Order P:%s] ---"
+msgstr "--- [#%s] %s (%s) [Ordine P:%s] ---"
+
+#: lib/menu.sh:2218 lib/menu.sh:2257
+msgid "[✖ Missing]"
+msgstr "[✖ Mancante]"
+
+#: lib/menu.sh:2218 lib/menu.sh:2257
+msgid "[x Missing]"
+msgstr "[x Mancante]"
+
+#: lib/menu.sh:2220
+msgid "[⏸ Group Off]"
+msgstr "[⏸ Gruppo Off]"
+
+#: lib/menu.sh:2220
+msgid "[-- Group Off]"
+msgstr "[-- Gruppo Off]"
+
+#: lib/menu.sh:2243
+msgid "--- standalone (run independently) ---"
+msgstr "--- autonomo (eseguito indipendentemente) ---"
+
+#: lib/menu.sh:2253
+msgid "[★ Active]"
+msgstr "[★ Attivo]"
+
+#: lib/menu.sh:2253
+msgid "[* Active]"
+msgstr "[* Attivo]"
+
+#: lib/menu.sh:2290
+msgid "Scan System for Tools"
+msgstr "Scansiona sistema per strumenti"
+
+#: lib/menu.sh:2290
+msgid ""
+"Probes your system and automatically enrolls any installed package managers "
+"from the official catalog into Advance as clean symlinks."
+msgstr ""
+"Ispeziona il sistema e iscrive automaticamente in Advance i gestori "
+"pacchetti installati dal catalogo ufficiale come symlink puliti."
+
+#: lib/menu.sh:2291
+msgid "Browse Official Catalog"
+msgstr "Sfoglia catalogo ufficiale"
+
+#: lib/menu.sh:2291
+msgid ""
+"View all official recipes (system, containers, language runtimes, firmware) "
+"and easily enroll or un-enroll them."
+msgstr ""
+"Visualizza tutte le ricette ufficiali (sistema, container, runtime "
+"linguaggi, firmware) e iscrivile o rimuovile facilmente."
+
+#: lib/menu.sh:2292
+msgid "Add Package Manager"
+msgstr "Aggiungi gestore pacchetti"
+
+#: lib/menu.sh:2292
+msgid ""
+"Register a new package manager or custom update script.\\n\\nYou can "
+"configure custom update commands, group priorities, auto-confirm flags, and "
+"required binaries."
+msgstr ""
+"Registra un nuovo gestore pacchetti o uno script di aggiornamento "
+"personalizzato.\\n\\nPuoi configurare comandi di aggiornamento, priorità di "
+"gruppo, flag di conferma automatica e binari richiesti."
+
+#: lib/menu.sh:2293
+msgid "Standalone Managers"
+msgstr "Gestori autonomi"
+
+#: lib/menu.sh:2293
+msgid "These managers run independently and do not compete with any group."
+msgstr ""
+"Questi gestori vengono eseguiti indipendentemente e non competono con nessun "
+"gruppo."
+
+#: lib/menu.sh:2294
+msgid "Actions"
+msgstr "Azioni"
+
+#: lib/menu.sh:2294
+msgid "Common management options."
+msgstr "Opzioni di gestione comuni."
+
+#: lib/menu.sh:2295
+msgid "Group Execution Header"
+msgstr "Intestazione esecuzione gruppo"
+
+#: lib/menu.sh:2295
+msgid ""
+"• Press Enter to toggle this group ON/OFF or adjust its execution order.\\n• "
+"Press Alt+Up / Alt+Down directly in the list to move this group earlier or "
+"later!\\n\\nPriority Rule:\\n• Groups run in descending order (#1 runs "
+"first, #2 second, etc.).\\n• Inside each group, only the ★ Active Winner "
+"runs; ↳ Standby managers act as automatic fallbacks."
+msgstr ""
+"• Premi Invio per attivare/disattivare questo gruppo o regolarne l'ordine di "
+"esecuzione.\\n• Premi Alt+Su / Alt+Giù direttamente nell'elenco per spostare "
+"questo gruppo prima o dopo!\\n\\nRegola di priorità:\\n• I gruppi vengono "
+"eseguiti in ordine decrescente (#1 prima, #2 secondo, ecc.).\\n• All'interno "
+"di ogni gruppo, solo il ★ Vincitore attivo viene eseguito; i gestori in ↳ "
+"Standby fungono da fallback automatici."
+
+#: lib/menu.sh:2296
+msgid "Return to the configuration menu."
+msgstr "Torna al menu di configurazione."
+
+#: lib/menu.sh:2297
+msgid "Select a manager to inspect its configuration."
+msgstr "Seleziona un gestore per ispezionarne la configurazione."
+
+#: lib/menu.sh:2306
+msgid ""
+"Package Managers & Execution Order\n"
+"Alt+Up/Down: Reorder | Enter: Configure"
+msgstr ""
+"Gestori pacchetti e ordine di esecuzione\n"
+"Alt+Su/Giù: Riordina | Invio: Configura"
+
+#: lib/menu.sh:2413
+msgid "Disable Group"
+msgstr "Disattiva gruppo"
+
+#: lib/menu.sh:2414
+msgid "Enable Group"
+msgstr "Attiva gruppo"
+
+#: lib/menu.sh:2423
+#, sh-printf-format
+msgid "%s (currently: %s)"
+msgstr "%s (attualmente: %s)"
+
+#: lib/menu.sh:2424
+msgid "Promote Group to #1 (Run First)"
+msgstr "Promuovi gruppo al #1 (esegui per primo)"
+
+#: lib/menu.sh:2425
+msgid "Move Group Up (Run Earlier)"
+msgstr "Sposta gruppo in alto (esegui prima)"
+
+#: lib/menu.sh:2426
+msgid "Move Group Down (Run Later)"
+msgstr "Sposta gruppo in basso (esegui dopo)"
+
+#: lib/menu.sh:2427
+#, sh-printf-format
+msgid "Auto-Renumber Managers in '%s' (Clean 10, 20, 30...)"
+msgstr "Rinumera automaticamente gestori in '%s' (10, 20, 30...)"
+
+#: lib/menu.sh:2428
+#, sh-printf-format
+msgid "Set Custom Group Priority Number... (currently: %s)"
+msgstr "Imposta numero priorità gruppo personalizzato... (attualmente: %s)"
+
+#: lib/menu.sh:2433
+#, sh-printf-format
+msgid "--- Group: %s ---"
+msgstr "--- Gruppo: %s ---"
+
+#: lib/menu.sh:2448
+#, sh-printf-format
+msgid "Group '%s' promoted to #1 execution priority."
+msgstr "Gruppo '%s' promosso alla priorità di esecuzione #1."
+
+#: lib/menu.sh:2452
+#, sh-printf-format
+msgid "Moved group '%s' earlier in execution order."
+msgstr "Gruppo '%s' spostato prima nell'ordine di esecuzione."
+
+#: lib/menu.sh:2456
+#, sh-printf-format
+msgid "Moved group '%s' later in execution order."
+msgstr "Gruppo '%s' spostato dopo nell'ordine di esecuzione."
+
+#: lib/menu.sh:2463
+#, sh-printf-format
+msgid "Renumbered managers in '%s' cleanly without conflicts."
+msgstr "Gestori in '%s' rinumerati in modo pulito senza conflitti."
+
+#: lib/menu.sh:2466
+#, sh-printf-format
+msgid ""
+"Enter new execution priority for group '%s' (integer, higher runs first, "
+"currently %s): "
+msgstr ""
+"Inserisci nuova priorità di esecuzione per il gruppo '%s' (intero, più alto "
+"esegue prima, attualmente %s): "
+
+#: lib/menu.sh:2473
+#, sh-printf-format
+msgid "Group '%s' priority set to %s."
+msgstr "Priorità del gruppo '%s' impostata a %s."
+
+#: lib/menu.sh:2475
+msgid "Invalid priority. Must be an integer."
+msgstr "Priorità non valida. Deve essere un numero intero."
+
+#: lib/menu.sh:2486
+msgid "Probing system for installed catalog managers..."
+msgstr "Verifica del sistema per gestori del catalogo installati..."
+
+#: lib/menu.sh:2489
+msgid "Press Enter to continue..."
+msgstr "Premi Invio per continuare..."
+
+#: lib/menu.sh:2528
+msgid "Manager not found."
+msgstr "Gestore non trovato."
+
+#: lib/menu.sh:2571
+msgid "ON"
+msgstr "ON"
+
+#: lib/menu.sh:2572
+msgid "OFF"
+msgstr "OFF"
+
+#: lib/menu.sh:2578
+#, sh-printf-format
+msgid "Follow global (%s)"
+msgstr "Segui globale (%s)"
+
+#: lib/menu.sh:2613
+#, sh-printf-format
+msgid "Toggle Status (Currently: %s)"
+msgstr "Attiva/Disattiva stato (Attualmente: %s)"
+
+#: lib/menu.sh:2614
+#, sh-printf-format
+msgid "Auto-Confirm (Currently: %s)"
+msgstr "Conferma automatica (Attualmente: %s)"
+
+#: lib/menu.sh:2615
+#, sh-printf-format
+msgid "Set Priority / Order (Currently: P:%s)"
+msgstr "Imposta priorità / ordine (Attualmente: P:%s)"
+
+#: lib/menu.sh:2616
+#, sh-printf-format
+msgid "Move to Group (Currently: %s)"
+msgstr "Sposta nel gruppo (Attualmente: %s)"
+
+#: lib/menu.sh:2617
+#, sh-printf-format
+msgid "Set Emoji (Currently: %s)"
+msgstr "Imposta emoji (Attualmente: %s)"
+
+#: lib/menu.sh:2618
+#, sh-printf-format
+msgid "Set Required Binary (Currently: %s)"
+msgstr "Imposta binario richiesto (Attualmente: %s)"
+
+#: lib/menu.sh:2619
+#, sh-printf-format
+msgid "Configure Check Updates (Currently: %s)"
+msgstr "Configura verifica aggiornamenti (Attualmente: %s)"
+
+#: lib/menu.sh:2620
+msgid "Set Update Command"
+msgstr "Imposta comando di aggiornamento"
+
+#: lib/menu.sh:2621
+msgid "Set Flags & Extras"
+msgstr "Imposta flag ed extra"
+
+#: lib/menu.sh:2622
+msgid "Advanced Engine Settings (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
+msgstr ""
+"Impostazioni avanzate motore (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
+
+#: lib/menu.sh:2623
+msgid "Rename Manager"
+msgstr "Rinomina gestore"
+
+#: lib/menu.sh:2624
+msgid "Delete Manager"
+msgstr "Elimina gestore"
+
+#: lib/menu.sh:2626
+msgid "Back to Manager List"
+msgstr "Torna all'elenco gestori"
+
+#: lib/menu.sh:2647
+msgid "── Flags ──"
+msgstr "── Flag ──"
+
+#: lib/menu.sh:2648
+msgid "Persistent:"
+msgstr "Persistenti:"
+
+#: lib/menu.sh:2653
+msgid "Color:"
+msgstr "Colore:"
+
+#: lib/menu.sh:2658
+msgid "Flag:"
+msgstr "Flag:"
+
+#: lib/menu.sh:2659
+msgid "Join:"
+msgstr "Join:"
+
+#: lib/menu.sh:2667
+#, sh-printf-format
+msgid "--- Manager: %s ---"
+msgstr "--- Gestore: %s ---"
+
+#: lib/menu.sh:2681
+#, sh-printf-format
+msgid "Follow global     — Inherit global setting (currently: %s)"
+msgstr "Segui globale     — Eredita impostazione globale (attualmente: %s)"
+
+#: lib/menu.sh:2682
+msgid "ON unless forced  — Always auto-confirm with FLAGS_AUTO_CONFIRM"
+msgstr ""
+"ON se non forzato — Conferma sempre automaticamente con FLAGS_AUTO_CONFIRM"
+
+#: lib/menu.sh:2683
+msgid "OFF unless forced — Always prompt for manual confirmation"
+msgstr "OFF se non forzato — Chiedi sempre conferma manuale"
+
+#: lib/menu.sh:2687
+#, sh-printf-format
+msgid "--- Select Auto-Confirm Mode for %s ---"
+msgstr "--- Seleziona modalità conferma automatica per %s ---"
+
+#: lib/menu.sh:2693
+msgid "Auto-confirm mode set to: Follow global."
+msgstr "Modalità conferma automatica impostata su: Segui globale."
+
+#: lib/menu.sh:2698
+msgid "Auto-confirm mode set to: ON unless forced."
+msgstr "Modalità conferma automatica impostata su: ON salvo forzatura."
+
+#: lib/menu.sh:2703
+msgid "Auto-confirm mode set to: OFF unless forced."
+msgstr "Modalità conferma automatica impostata su: OFF salvo forzatura."
+
+#: lib/menu.sh:2711
+#, sh-printf-format
+msgid "Promote to Active Winner (Top of '%s')"
+msgstr "Promuovi a Vincitore attivo (cima di '%s')"
+
+#: lib/menu.sh:2712
+msgid "Move Up One Position (Higher Priority)"
+msgstr "Sposta su di una posizione (priorità più alta)"
+
+#: lib/menu.sh:2713
+msgid "Move Down One Position (Lower Priority)"
+msgstr "Sposta in basso di una posizione (priorità inferiore)"
+
+#: lib/menu.sh:2714
+#, sh-printf-format
+msgid "Demote to Last Fallback (Bottom of '%s')"
+msgstr "Declassa a ultimo fallback (fondo di '%s')"
+
+#: lib/menu.sh:2715
+msgid "Enter Custom Priority Number... (auto-resolves conflicts)"
+msgstr "Inserisci numero di priorità personalizzato... (risolve i conflitti)"
+
+#: lib/menu.sh:2720
+#, sh-printf-format
+msgid "--- Priority & Execution Order for %s (Group: %s) ---"
+msgstr "--- Priorità e ordine di esecuzione per %s (gruppo: %s) ---"
+
+#: lib/menu.sh:2729
+#, sh-printf-format
+msgid "Promoted '%s' to top of group '%s' (P:%s)."
+msgstr "'%s' promosso in cima al gruppo '%s' (P:%s)."
+
+#: lib/menu.sh:2735
+#, sh-printf-format
+msgid "Moved '%s' up in group '%s' (P:%s)."
+msgstr "'%s' spostato in alto nel gruppo '%s' (P:%s)."
+
+#: lib/menu.sh:2741
+#, sh-printf-format
+msgid "Moved '%s' down in group '%s' (P:%s)."
+msgstr "'%s' spostato in basso nel gruppo '%s' (P:%s)."
+
+#: lib/menu.sh:2747
+#, sh-printf-format
+msgid "Moved '%s' to bottom of group '%s' (P:%s)."
+msgstr "'%s' spostato in fondo al gruppo '%s' (P:%s)."
+
+#: lib/menu.sh:2750
+#, sh-printf-format
+msgid ""
+"Enter priority within group '%s' (integer, higher = preferred, current: %s): "
+msgstr ""
+"Inserisci la priorità nel gruppo '%s' (intero, più alto = preferito, "
+"attuale: %s): "
+
+#: lib/menu.sh:2759
+#, sh-printf-format
+msgid "Priority updated to %s (group order kept conflict-free)."
+msgstr "Priorità aggiornata a %s (ordine del gruppo privo di conflitti)."
+
+#: lib/menu.sh:2761 lib/menu.sh:2778
+msgid "Invalid priority number."
+msgstr "Numero di priorità non valido."
+
+#: lib/menu.sh:2767
+#, sh-printf-format
+msgid "Enter priority (integer, current: %s): "
+msgstr "Inserisci la priorità (intero, attuale: %s): "
+
+#: lib/menu.sh:2776
+#, sh-printf-format
+msgid "Priority updated to %s."
+msgstr "Priorità aggiornata a %s."
+
+#: lib/menu.sh:2783
+#, sh-printf-format
+msgid "Enter emoji icon (current: %s): "
+msgstr "Inserisci l'icona emoji (attuale: %s): "
+
+#: lib/menu.sh:2790
+msgid "Emoji updated."
+msgstr "Emoji aggiornata."
+
+#: lib/menu.sh:2794
+msgid ""
+"Enter binary name that must exist in PATH ('none' or 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+"Inserisci il nome dell'eseguibile che deve esistere in PATH ('none' o "
+"'clear' per rimuovere, premi Invio per mantenere):"
+
+#: lib/menu.sh:2795
+#, sh-printf-format
+msgid "Required Binary [current: %s]: "
+msgstr "Eseguibile richiesto [attuale: %s]: "
+
+#: lib/menu.sh:2802
+msgid "Required binary check cleared."
+msgstr "Controllo eseguibile richiesto rimosso."
+
+#: lib/menu.sh:2807
+#, sh-printf-format
+msgid "Required binary check updated to: %s."
+msgstr "Controllo eseguibile richiesto aggiornato a: %s."
+
+#: lib/menu.sh:2814
+msgid "Enter command to apply package updates (mandatory):"
+msgstr ""
+"Inserisci il comando per applicare gli aggiornamenti dei pacchetti "
+"(obbligatorio):"
+
+#: lib/menu.sh:2815
+#, sh-printf-format
+msgid "Update Command (current: %s): "
+msgstr "Comando di aggiornamento (attuale: %s): "
+
+#: lib/menu.sh:2822
+msgid "Update command updated."
+msgstr "Comando di aggiornamento aggiornato."
+
+#: lib/menu.sh:2824
+msgid "Update command cannot be empty."
+msgstr "Il comando di aggiornamento non può essere vuoto."
+
+#: lib/menu.sh:2836
+#, sh-printf-format
+msgid "%s [join: %s]"
+msgstr "%s [unione: %s]"
+
+#: lib/menu.sh:2839
+#, sh-printf-format
+msgid "Auto-Confirm Flag / Preset    (Currently: %s)"
+msgstr "Flag di conferma automatica / Preset (Attuale: %s)"
+
+#: lib/menu.sh:2840
+#, sh-printf-format
+msgid "Manual Interactive Flag      (Currently: %s)"
+msgstr "Flag interattivo manuale             (Attuale: %s)"
+
+#: lib/menu.sh:2841
+#, sh-printf-format
+msgid "File Conflict Override Flag  (Currently: %s)"
+msgstr "Flag sovrascrittura conflitti file   (Attuale: %s)"
+
+#: lib/menu.sh:2842
+#, sh-printf-format
+msgid "Persistent Extra Flags       (Currently: %s)"
+msgstr "Flag extra persistenti               (Attuale: %s)"
+
+#: lib/menu.sh:2843
+#, sh-printf-format
+msgid "Color Output Flag            (Currently: %s)"
+msgstr "Flag output a colori                 (Attuale: %s)"
+
+#: lib/menu.sh:2844
+#, sh-printf-format
+msgid "Package Exclude Flag & Join  (Currently: %s)"
+msgstr "Flag esclusione pacchetti e unione   (Attuale: %s)"
+
+#: lib/menu.sh:2846
+msgid "Back to Manager Menu"
+msgstr "Torna al menu del gestore"
+
+#: lib/menu.sh:2851
+msgid "Auto-Confirm Flag / Preset"
+msgstr "Flag di conferma automatica / Preset"
+
+#: lib/menu.sh:2851
+msgid ""
+"Flag passed during automatic/unattended runs (e.g. -y, --noconfirm, none, or "
+"yes |).\\nMutually exclusive with Manual Interactive Flag."
+msgstr ""
+"Flag passato durante le esecuzioni automatiche/non presidiate (es. -y, --"
+"noconfirm, none, o yes |).\\nMutualmente esclusivo con il flag interattivo "
+"manuale."
+
+#: lib/menu.sh:2852
+msgid "Manual Interactive Flag"
+msgstr "Flag interattivo manuale"
+
+#: lib/menu.sh:2852
+msgid ""
+"Flag passed during manual runs when interactive confirmation is requested "
+"(e.g. --interactive).\\nMutually exclusive with Auto-Confirm Flag."
+msgstr ""
+"Flag passato durante le esecuzioni manuali quando è richiesta la conferma "
+"interattiva (es. --interactive).\\nMutualmente esclusivo con il flag di "
+"conferma automatica."
+
+#: lib/menu.sh:2853
+msgid "File Conflict Override Flag"
+msgstr "Flag sovrascrittura conflitti file"
+
+#: lib/menu.sh:2853
+msgid ""
+"Flag used during automatic retry when a file conflict is detected (e.g. --"
+"overwrite \"*\", --force-overwrite)."
+msgstr ""
+"Flag usato durante il tentativo automatico quando viene rilevato un "
+"conflitto di file (es. --overwrite \"*\", --force-overwrite)."
+
+#: lib/menu.sh:2854
+msgid "Persistent Extra Flags"
+msgstr "Flag extra persistenti"
+
+#: lib/menu.sh:2854
+msgid ""
+"Flags always passed to the update command on every run (e.g. --needed --"
+"devel)."
+msgstr ""
+"Flag passati sempre al comando di aggiornamento a ogni esecuzione (es. --"
+"needed --devel)."
+
+#: lib/menu.sh:2855
+msgid "Color Output Flag"
+msgstr "Flag output a colori"
+
+#: lib/menu.sh:2855
+msgid ""
+"Flag to force colored output when Advance color output is enabled (e.g. --"
+"color=always)."
+msgstr ""
+"Flag per forzare l'output a colori quando i colori di Advance sono abilitati "
+"(es. --color=always)."
+
+#: lib/menu.sh:2856
+msgid "Package Exclude Flag & Join"
+msgstr "Flag esclusione pacchetti e unione"
+
+#: lib/menu.sh:2856
+msgid ""
+"Flag to exclude packages held from updates (e.g. --ignore, --exclude=)."
+"\\nJoin mode specifies how multiple packages are joined (comma, space, or "
+"repeat)."
+msgstr ""
+"Flag per escludere i pacchetti bloccati dagli aggiornamenti (es. --ignore, --"
+"exclude=).\\nLa modalità di unione indica come combinare più pacchetti "
+"(comma, space o repeat)."
+
+#: lib/menu.sh:2857
+msgid "Select a flag to edit."
+msgstr "Seleziona un flag da modificare."
+
+#: lib/menu.sh:2859
+#, sh-printf-format
+msgid "--- Flags & Extras for %s ---"
+msgstr "--- Flag ed extra per %s ---"
+
+#: lib/menu.sh:2880
+msgid "Auto-confirm flag updated."
+msgstr "Flag di conferma automatica aggiornato."
+
+#: lib/menu.sh:2883
+msgid ""
+"Enter manual interactive flag (e.g. --interactive, 'clear' to remove, press "
+"Enter to keep):"
+msgstr ""
+"Inserisci il flag interattivo manuale (es. --interactive, 'clear' per "
+"rimuovere, premi Invio per mantenere):"
+
+#: lib/menu.sh:2884
+#, sh-printf-format
+msgid "Interactive Flag [current: %s]: "
+msgstr "Flag interattivo [attuale: %s]: "
+
+#: lib/menu.sh:2892
+msgid "Manual interactive flag cleared."
+msgstr "Flag interattivo manuale rimosso."
+
+#: lib/menu.sh:2899
+msgid "Manual interactive flag set (auto-confirm flag cleared)."
+msgstr ""
+"Flag interattivo manuale impostato (flag di conferma automatica rimosso)."
+
+#: lib/menu.sh:2902
+msgid ""
+"Enter file conflict override flag (e.g. --overwrite '*', 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+"Inserisci il flag di sovrascrittura per conflitti file (es. --overwrite '*', "
+"'clear' per rimuovere, premi Invio per mantenere):"
+
+#: lib/menu.sh:2903
+#, sh-printf-format
+msgid "Override Flag [current: %s]: "
+msgstr "Flag di sovrascrittura [attuale: %s]: "
+
+#: lib/menu.sh:2910
+msgid "Override flag cleared."
+msgstr "Flag di sovrascrittura rimosso."
+
+#: lib/menu.sh:2915
+msgid "File conflict override flag updated."
+msgstr "Flag di sovrascrittura conflitti file aggiornato."
+
+#: lib/menu.sh:2918
+msgid ""
+"Enter persistent extra flags (e.g. --needed --devel, 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+"Inserisci i flag extra persistenti (es. --needed --devel, 'clear' per "
+"rimuovere, premi Invio per mantenere):"
+
+#: lib/menu.sh:2919
+#, sh-printf-format
+msgid "Persistent Flags [current: %s]: "
+msgstr "Flag persistenti [attuale: %s]: "
+
+#: lib/menu.sh:2926
+msgid "Persistent flags cleared."
+msgstr "Flag persistenti rimossi."
+
+#: lib/menu.sh:2931
+msgid "Persistent flags updated."
+msgstr "Flag persistenti aggiornati."
+
+#: lib/menu.sh:2934
+msgid ""
+"Enter color output flag (e.g. --color=always, 'clear' to remove, press Enter "
+"to keep):"
+msgstr ""
+"Inserisci il flag per l'output a colori (es. --color=always, 'clear' per "
+"rimuovere, premi Invio per mantenere):"
+
+#: lib/menu.sh:2935
+#, sh-printf-format
+msgid "Color Flag [current: %s]: "
+msgstr "Flag colori [attuale: %s]: "
+
+#: lib/menu.sh:2942
+msgid "Color flag cleared."
+msgstr "Flag colori rimosso."
+
+#: lib/menu.sh:2947
+msgid "Color output flag updated."
+msgstr "Flag output a colori aggiornato."
+
+#: lib/menu.sh:2950
+msgid ""
+"Enter package exclude flag (e.g. --ignore, --exclude=, 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+"Inserisci il flag di esclusione pacchetti (es. --ignore, --exclude=, 'clear' "
+"per rimuovere, premi Invio per mantenere):"
+
+#: lib/menu.sh:2951
+#, sh-printf-format
+msgid "Exclude Flag [current: %s]: "
+msgstr "Flag esclusione [attuale: %s]: "
+
+#: lib/menu.sh:2958
+msgid "Package exclude flag cleared."
+msgstr "Flag esclusione pacchetti rimosso."
+
+#: lib/menu.sh:2964
+#, sh-printf-format
+msgid "Enter exclude join mode (comma, space, or repeat) [current: %s]: "
+msgstr ""
+"Inserisci la modalità di unione esclusioni (comma, space o repeat) [attuale: "
+"%s]: "
+
+#: lib/menu.sh:2976
+msgid "Package exclude configuration updated."
+msgstr "Configurazione esclusione pacchetti aggiornata."
+
+#: lib/menu.sh:2986
+msgid "Enter new name: "
+msgstr "Inserisci il nuovo nome: "
+
+#: lib/menu.sh:3019
+#, sh-printf-format
+msgid "Renamed manager to '%s'."
+msgstr "Gestore rinominato in '%s'."
+
+#: lib/menu.sh:3035
+msgid "(new group)"
+msgstr "(nuovo gruppo)"
+
+#: lib/menu.sh:3037
+#, sh-printf-format
+msgid "Move '%s' to which group?"
+msgstr "In quale gruppo spostare '%s'?"
+
+#: lib/menu.sh:3054
+#, sh-printf-format
+msgid "Manager '%s' is already in %s."
+msgstr "Il gestore '%s' è già in %s."
+
+#: lib/menu.sh:3072
+#, sh-printf-format
+msgid ""
+"Auto-assigned conflict-free priority P:%s in group '%s' (avoiding '%s')."
+msgstr ""
+"Priorità priva di conflitti P:%s assegnata automaticamente nel gruppo '%s' "
+"(evitando '%s')."
+
+#: lib/menu.sh:3090
+#, sh-printf-format
+msgid "Moved '%s' to %s."
+msgstr "'%s' spostato in %s."
+
+#: lib/menu.sh:3095
+#, sh-printf-format
+msgid "Are you sure you want to delete manager '%s'? [y/N]: "
+msgstr "Sei sicuro di voler eliminare il gestore '%s'? [y/N]: "
+
+#: lib/menu.sh:3101
+#, sh-printf-format
+msgid "Deleted manager '%s'."
+msgstr "Gestore '%s' eliminato."
+
+#: lib/menu.sh:3129
+msgid "requires Checkpoint"
+msgstr "richiede Checkpoint"
+
+#: lib/menu.sh:3133
+#, sh-printf-format
+msgid "Pre-Update Snapshot        %s%s"
+msgstr "Snapshot pre-aggiornamento  %s%s"
+
+#: lib/menu.sh:3134
+#, sh-printf-format
+msgid "Post-Update Snapshot       %s%s"
+msgstr "Snapshot post-aggiornamento %s%s"
+
+#: lib/menu.sh:3135
+#, sh-printf-format
+msgid "Mark Pre-Snap as [KEEP]    %s%s"
+msgstr "Marca pre-snap come [KEEP]  %s%s"
+
+#: lib/menu.sh:3136
+#, sh-printf-format
+msgid "Mark Post-Snap as [KEEP]   %s%s"
+msgstr "Marca post-snap come [KEEP] %s%s"
+
+#: lib/menu.sh:3137
+#, sh-printf-format
+msgid "Auto-Cleanup Old Snaps     %s%s"
+msgstr "Pulizia auto vecchi snap    %s%s"
+
+#: lib/menu.sh:3138
+#, sh-printf-format
+msgid "Snapshot Minimum Age       %s%s"
+msgstr "Età minima snapshot         %s%s"
+
+#: lib/menu.sh:3145
+#, sh-printf-format
+msgid "Skip Checkpoint Warning    %s"
+msgstr "Salta avviso Checkpoint     %s"
+
+#: lib/menu.sh:3151 lib/menu.sh:3223 lib/menu.sh:3325
+msgid "Back to Main Menu"
+msgstr "Torna al menu principale"
+
+#: lib/menu.sh:3159
+msgid "Pre-Update Snapshot"
+msgstr "Snapshot pre-aggiornamento"
+
+#: lib/menu.sh:3159
+msgid ""
+"Creates an automatic system backup right BEFORE any packages are downloaded "
+"or updated.\\n\\nWhy use this?\\nIf an update fails halfway or corrupts your "
+"display drivers, you can revert back to your exact previous state in seconds."
+"\\n\\nExample:\\nA kernel update causes a black screen on boot. Reboot into "
+"your GRUB or systemd-boot menu, select the pre-update snapshot, and your "
+"computer works again.\\n\\nDefault: true"
+msgstr ""
+"Crea un backup automatico di sistema subito PRIMA che i pacchetti vengano "
+"scaricati o aggiornati.\\n\\nPerché usarlo?\\nSe un aggiornamento fallisce a "
+"metà o corrompe i driver video, puoi tornare esattamente allo stato "
+"precedente in pochi secondi.\\n\\nEsempio:\\nUn aggiornamento del kernel "
+"causa una schermata nera all'avvio. Riavvia nel menu GRUB o systemd-boot, "
+"seleziona lo snapshot pre-aggiornamento e il computer torna a funzionare."
+"\\n\\nPredefinito: true"
+
+#: lib/menu.sh:3160
+msgid "Post-Update Snapshot"
+msgstr "Snapshot post-aggiornamento"
+
+#: lib/menu.sh:3160
+msgid ""
+"Creates an automatic system backup immediately AFTER all updates finish "
+"successfully.\\n\\nWhy use this?\\nMarks a verified \"known-good\" "
+"checkpoint with all your newest package updates in place.\\n\\nDefault: true"
+msgstr ""
+"Crea un backup automatico di sistema subito DOPO il completamento riuscito "
+"di tutti gli aggiornamenti.\\n\\nPerché usarlo?\\nSegna un punto di "
+"ripristino verificato e funzionante con tutti i pacchetti più recenti "
+"installati.\\n\\nPredefinito: true"
+
+#: lib/menu.sh:3161
+msgid "Protect Pre-Snap [KEEP]"
+msgstr "Proteggi pre-snap [KEEP]"
+
+#: lib/menu.sh:3161
+msgid ""
+"Locks pre-update backups so automated cleanup tools will NEVER delete them."
+"\\n\\nWhy use this?\\nNormal snapshots are deleted when the snapshot limit "
+"is reached. A [KEEP] snapshot is permanent until you manually delete it."
+"\\n\\nExample:\\nBefore doing a massive distribution upgrade, keeping the "
+"backup guarantees you can restore it weeks later.\\n\\nDefault: false"
+msgstr ""
+"Blocca i backup pre-aggiornamento affinché gli strumenti di pulizia "
+"automatica non li eliminino MAI.\\n\\nPerché usarlo?\\nGli snapshot normali "
+"vengono eliminati al raggiungimento del limite. Uno snapshot [KEEP] è "
+"permanente finché non lo elimini manualmente.\\n\\nEsempio:\\nPrima di un "
+"grande avanzamento di distribuzione, proteggere il backup garantisce di "
+"poterlo ripristinare anche settimane dopo.\\n\\nPredefinito: false"
+
+#: lib/menu.sh:3162
+msgid "Protect Post-Snap [KEEP]"
+msgstr "Proteggi post-snap [KEEP]"
+
+#: lib/menu.sh:3162
+msgid ""
+"Locks post-update backups with the [KEEP] tag so they are never deleted by "
+"auto-cleanup.\\n\\nDefault: false"
+msgstr ""
+"Blocca i backup post-aggiornamento con il tag [KEEP] affinché non vengano "
+"mai eliminati dalla pulizia automatica.\\n\\nPredefinito: false"
+
+#: lib/menu.sh:3163
+msgid "Auto-Cleanup Old Snapshots"
+msgstr "Pulizia automatica vecchi snapshot"
+
+#: lib/menu.sh:3163
+msgid ""
+"Automatically prunes older unkept backups when you exceed the retention "
+"limit configured in Checkpoint (default: 6).\\n\\nWhy use this?\\nPrevents "
+"your hard drive or SSD from filling up with old backups over time. Protected "
+"[KEEP] backups are never deleted.\\n\\nDefault: true"
+msgstr ""
+"Rimuove automaticamente i backup meno recenti non protetti quando superi il "
+"limite di conservazione configurato in Checkpoint (predefinito: 6)."
+"\\n\\nPerché usarlo?\\nEvita che disco rigido o SSD si riempiano nel tempo "
+"con vecchi backup. I backup protetti con [KEEP] non vengono mai eliminati."
+"\\n\\nPredefinito: true"
+
+#: lib/menu.sh:3164
+msgid "Snapshot Minimum Age"
+msgstr "Età minima snapshot"
+
+#: lib/menu.sh:3164
+msgid ""
+"Skips creating a new pre-snapshot if a recent backup was already created "
+"within this time window.\\n\\nWhy use this?\\nIf you run Advance multiple "
+"times in a row, this prevents wasting disk space on redundant snapshots."
+"\\n\\nSupported Formats:\\n  • 30s (30 seconds)\\n  • 10m (10 minutes)\\n  • "
+"2h  (2 hours)\\n  • 1d  (1 day)\\n\\nLeave empty to always create snapshots."
+msgstr ""
+"Salta la creazione di un nuovo pre-snapshot se è già stato creato un backup "
+"recente in questa finestra di tempo.\\n\\nPerché usarlo?\\nSe esegui Advance "
+"più volte di seguito, evita di sprecare spazio su disco con snapshot "
+"ridondanti.\\n\\nFormati supportati:\\n  • 30s (30 secondi)\\n  • 10m (10 "
+"minuti)\\n  • 2h  (2 ore)\\n  • 1d  (1 giorno)\\n\\nLascia vuoto per creare "
+"sempre gli snapshot."
+
+#: lib/menu.sh:3165
+msgid "Skip Checkpoint Warning"
+msgstr "Salta avviso Checkpoint"
+
+#: lib/menu.sh:3165
+msgid ""
+"When Checkpoint is not installed, Advance asks whether to proceed without "
+"snapshots.\\n\\nTurning this ON permanently suppresses the prompt and always "
+"proceeds directly with snapshots disabled, showing a reminder instead."
+"\\n\\nDefault: false"
+msgstr ""
+"Quando Checkpoint non è installato, Advance chiede se procedere senza "
+"snapshot.\\n\\nAttivando questa opzione la richiesta viene nascosta "
+"permanentemente e Advance procede sempre con gli snapshot disabilitati, "
+"mostrando solo un promemoria.\\n\\nPredefinito: false"
+
+#: lib/menu.sh:3166 lib/menu.sh:3236 lib/menu.sh:3337
+msgid "Select an option to view details and examples."
+msgstr "Seleziona un'opzione per vedere dettagli ed esempi."
+
+#: lib/menu.sh:3168
+msgid "--- Snapshots & Safety Settings ---"
+msgstr "--- Impostazioni snapshot e sicurezza ---"
+
+#: lib/menu.sh:3198
+#, sh-printf-format
+msgid "Enter minimum age (e.g. 10m, 2h, 1d, current: %s): "
+msgstr "Inserisci l'età minima (es. 10m, 2h, 1d, attuale: %s): "
+
+#: lib/menu.sh:3217
+#, sh-printf-format
+msgid "Global Auto-Confirm        %s"
+msgstr "Conferma auto globale      %s"
+
+#: lib/menu.sh:3218
+#, sh-printf-format
+msgid "Stalled-Command Watchdog   %s"
+msgstr "Watchdog comando in stallo %s"
+
+#: lib/menu.sh:3219
+#, sh-printf-format
+msgid "Auto-Retries Limit         %s"
+msgstr "Limite tentativi auto      %s"
+
+#: lib/menu.sh:3220
+#, sh-printf-format
+msgid "Infinite Retries Mode      %s"
+msgstr "Modalità tentativi infiniti %s"
+
+#: lib/menu.sh:3221
+#, sh-printf-format
+msgid "Self-Update Check          %s"
+msgstr "Controllo auto-aggiorn.    %s"
+
+#: lib/menu.sh:3231
+msgid "Global Auto-Confirm"
+msgstr "Conferma automatica globale"
+
+#: lib/menu.sh:3231
+msgid ""
+"When enabled, Advance automatically appends auto-confirm flags (e.g. --"
+"noconfirm, -y) to update commands for all managers set to \"Follow global\"."
+"\\n\\nWhen disabled, managers will prompt you interactively unless their per-"
+"manager setting is \"ON unless forced\".\\n\\nDefault: true (seamless "
+"updates)"
+msgstr ""
+"Se abilitata, Advance aggiunge automaticamente i flag di conferma automatica "
+"(es. --noconfirm, -y) ai comandi di aggiornamento di tutti i gestori "
+"impostati su \"Segui globale\".\\n\\nSe disabilitata, i gestori chiederanno "
+"conferma in modo interattivo, a meno che l'impostazione del singolo gestore "
+"sia \"ON salvo forzatura\".\\n\\nPredefinito: true (aggiornamenti senza "
+"interruzioni)"
+
+#: lib/menu.sh:3232
+msgid "Stalled-Command Inactivity Watchdog"
+msgstr "Watchdog inattività comandi in stallo"
+
+#: lib/menu.sh:3232
+msgid ""
+"Monitors running update commands for output activity and triggers a stall "
+"alert if no output is produced for this timeframe.\\n\\nWhy use this?\\nIf a "
+"package manager freezes due to an unreachable mirror, hung TCP connection, "
+"or silent prompt, Advance will detect the stall and alert you with an "
+"audible bell and desktop notification, offering to Wait, Terminate & "
+"Escalate, or Abort.\\n\\nValues:\\n• 0 or off: Disabled by default (commands "
+"run indefinitely until completion or Ctrl+C)\\n• Duration: 180s, 3m, 300s "
+"(alerts if no output is produced for this duration)\\n\\nNote: Individual "
+"managers can override this in their Advanced Engine Settings.\\n\\nDefault: "
+"0 (disabled)"
+msgstr ""
+"Monitora l'output dei comandi di aggiornamento in esecuzione e attiva un "
+"avviso di stallo se non viene prodotto alcun output per questo intervallo."
+"\\n\\nPerché usarlo?\\nSe un gestore pacchetti si blocca per un mirror "
+"irraggiungibile, una connessione TCP appesa o un prompt silenzioso, Advance "
+"rileva lo stallo e ti avvisa con segnale acustico e notifica desktop, "
+"offrendo di attendere, terminare e passare oltre o interrompere.\\n\\nValori:"
+"\\n• 0 o off: disabilitato per impostazione predefinita (i comandi "
+"continuano fino al termine o a Ctrl+C)\\n• Durata: 180s, 3m, 300s (avvisa se "
+"non c'è output per questa durata)\\n\\nNota: i singoli gestori possono "
+"sovrascrivere questo valore nelle impostazioni avanzate del motore."
+"\\n\\nPredefinito: 0 (disabilitato)"
+
+#: lib/menu.sh:3233
+msgid "Auto-Retries Limit"
+msgstr "Limite tentativi automatici"
+
+#: lib/menu.sh:3233
+msgid ""
+"How many times Advance silently retries a failed command before stopping to "
+"ask you what to do.\\n\\nWhy use this?\\nGreat for handling brief network "
+"glitches or mirror timeouts during package downloads without stopping."
+"\\n\\nValues:\\n• 0: Stop and ask immediately on error\\n• 1, 2, 3...: Retry "
+"up to N times before asking\\n\\nDefault: 1"
+msgstr ""
+"Quante volte Advance ritenta silenziosamente un comando fallito prima di "
+"fermarsi e chiederti cosa fare.\\n\\nPerché usarlo?\\nUtile per gestire "
+"brevi interruzioni di rete o timeout dei mirror durante il download dei "
+"pacchetti senza fermarsi.\\n\\nValori:\\n• 0: fermati e chiedi subito in "
+"caso di errore\\n• 1, 2, 3...: ritenta fino a N volte prima di "
+"chiedere\\n\\nPredefinito: 1"
+
+#: lib/menu.sh:3234
+msgid "Infinite Retries Mode"
+msgstr "Modalità tentativi infiniti"
+
+#: lib/menu.sh:3234
+msgid ""
+"Continuously retries failed commands until they succeed.\\n\\nWhy use this?"
+"\\nIdeal for unattended background updates or very flaky, slow, or rural "
+"internet connections.\\n\\nCaution:\\nIf a package has a broken dependency "
+"or conflict, this will loop until manually cancelled with Ctrl+C."
+"\\n\\nDefault: false"
+msgstr ""
+"Ritenta continuamente i comandi falliti finché non vanno a buon fine."
+"\\n\\nPerché usarla?\\nIdeale per aggiornamenti automatici in background o "
+"connessioni internet molto instabili o lente.\\n\\nAttenzione:\\nSe un "
+"pacchetto ha una dipendenza danneggiata o un conflitto, il ciclo continuerà "
+"finché non viene interrotto manualmente con Ctrl+C.\\n\\nPredefinito: false"
+
+#: lib/menu.sh:3235
+msgid "Self-Update Check"
+msgstr "Controllo auto-aggiornamento"
+
+#: lib/menu.sh:3235
+msgid ""
+"Controls how Advance checks for new versions and commits from GitHub."
+"\\n\\nModes:\\n• prompt: Interactive banner asking [Y/n/a/d] when updates "
+"are found (Default)\\n• notify: Non-intrusive notification banner only "
+"(never pauses CLI)\\n• auto: Silently and automatically update Advance "
+"before running tasks\\n• off: Disable automatic update checks "
+"entirely\\n\\nDefault: prompt"
+msgstr ""
+"Controlla come Advance verifica la presenza di nuove versioni e commit su "
+"GitHub.\\n\\nModalità:\\n• prompt: banner interattivo con richiesta [Y/n/a/"
+"d] quando sono disponibili aggiornamenti (predefinito)\\n• notify: solo "
+"banner di notifica non invasivo (non mette mai in pausa la CLI)\\n• auto: "
+"aggiorna Advance automaticamente e in silenzio prima di eseguire le "
+"attività\\n• off: disabilita del tutto i controlli automatici di "
+"aggiornamento\\n\\nPredefinito: prompt"
+
+#: lib/menu.sh:3238
+msgid "--- Execution & Error Handling ---"
+msgstr "--- Esecuzione e gestione errori ---"
+
+#: lib/menu.sh:3262
+msgid "0 (disabled)"
+msgstr "0 (disabilitato)"
+
+#: lib/menu.sh:3264
+#, sh-printf-format
+msgid ""
+"Enter default inactivity timeout (e.g. 180s, 3m, 0 to disable) [current: %s]:"
+msgstr ""
+"Inserisci il timeout di inattività predefinito (es. 180s, 3m, 0 per "
+"disabilitare) [attuale: %s]:"
+
+#: lib/menu.sh:3271
+msgid "Default stalled-command watchdog disabled."
+msgstr "Watchdog predefinito per comandi in stallo disabilitato."
+
+#: lib/menu.sh:3278
+#, sh-printf-format
+msgid "Default stalled-command watchdog set to %ss."
+msgstr "Watchdog predefinito per comandi in stallo impostato a %ss."
+
+#: lib/menu.sh:3286
+#, sh-printf-format
+msgid "Enter retry limit (0 for always ask, current: %s): "
+msgstr ""
+"Inserisci il limite di tentativi (0 per chiedere sempre, attuale: %s): "
+
+#: lib/menu.sh:3293
+msgid ""
+"prompt  — Interactive banner: ask [Y/n/a/d] when update is available "
+"(Default)"
+msgstr ""
+"prompt  — Banner interattivo: chiede [Y/n/a/d] quando c'è un aggiornamento "
+"(Predefinito)"
+
+#: lib/menu.sh:3294
+msgid "notify  — Notification banner only (never pauses execution)"
+msgstr ""
+"notify  — Solo banner di notifica (non mette mai in pausa l'esecuzione)"
+
+#: lib/menu.sh:3295
+msgid "auto    — Automatically update before running tasks"
+msgstr "auto    — Aggiorna automaticamente prima di eseguire le attività"
+
+#: lib/menu.sh:3296
+msgid "off     — Disable automatic self-update checks"
+msgstr "off     — Disabilita i controlli automatici di auto-aggiornamento"
+
+#: lib/menu.sh:3300
+#, sh-printf-format
+msgid "Select Self-Update Check Mode (Current: %s)"
+msgstr "Seleziona modalità controllo auto-aggiornamento (Attuale: %s)"
+
+#: lib/menu.sh:3320
+#, sh-printf-format
+msgid "Terminal Icons / Emojis    %s"
+msgstr "Icone / Emoji terminale    %s"
+
+#: lib/menu.sh:3321
+#, sh-printf-format
+msgid "ANSI Syntax Colors         %s"
+msgstr "Colori sintassi ANSI       %s"
+
+#: lib/menu.sh:3322
+#, sh-printf-format
+msgid "Language                   %s"
+msgstr "Lingua                     %s"
+
+#: lib/menu.sh:3323 lib/menu.sh:3336
+msgid "Reset Dismissed Messages"
+msgstr "Ripristina messaggi nascosti"
+
+#: lib/menu.sh:3333
+msgid "Terminal Icons / Emojis"
+msgstr "Icone / Emoji terminale"
+
+#: lib/menu.sh:3333
+msgid ""
+"Displays friendly graphical icons (📦, 🖥️, ✅, ⚠️, ❌) next to tasks and "
+"headers.\\n\\nWhen to turn off:\\nIf your terminal font does not support "
+"emojis and shows them as empty rectangles [▯] or question marks [?]."
+"\\n\\nDefault: true"
+msgstr ""
+"Mostra icone grafiche (📦, 🖥️, ✅, ⚠️, ❌) accanto ad attività e intestazioni."
+"\\n\\nQuando disabilitarle:\\nSe il font del terminale non supporta le emoji "
+"e le mostra come rettangoli vuoti [▯] o punti interrogativi [?]."
+"\\n\\nPredefinito: true"
+
+#: lib/menu.sh:3334
+msgid "ANSI Syntax Colors"
+msgstr "Colori sintassi ANSI"
+
+#: lib/menu.sh:3334
+msgid ""
+"Color-codes commands, statuses, and headers (green for success, red for "
+"errors, cyan for info).\\n\\nWhen to turn off:\\nIf using a monochrome "
+"terminal or piping output to plain text files.\\n\\nDefault: true"
+msgstr ""
+"Colora comandi, stati e intestazioni (verde per successo, rosso per errori, "
+"ciano per informazioni).\\n\\nQuando disabilitarli:\\nSe usi un terminale "
+"monocromatico o reindirizzi l'output su file di testo semplice."
+"\\n\\nPredefinito: true"
+
+#: lib/menu.sh:3335
+msgid "Interface Language"
+msgstr "Lingua interfaccia"
+
+#: lib/menu.sh:3335
+msgid ""
+"Select the display language for Advance menus and messages.\\n\\n• auto: "
+"Follow your system locale (LC_ALL / LANG)\\n• en:   English\\n• Other "
+"installed locales (e.g. it)\\n\\nDefault: auto"
+msgstr ""
+"Seleziona la lingua di visualizzazione per menu e messaggi di Advance."
+"\\n\\n• auto: segui la lingua di sistema (LC_ALL / LANG)\\n• en:   "
+"English\\n• Altre localizzazioni installate (es. it)\\n\\nPredefinito: auto"
+
+#: lib/menu.sh:3336
+msgid ""
+"Advance displays helpful tips and suggestions that can be permanently "
+"dismissed by pressing 'D'.\\n\\nSelecting this option clears the list of "
+"dismissed messages so they can appear again if triggered."
+msgstr ""
+"Advance mostra consigli e suggerimenti utili che possono essere nascosti "
+"definitivamente premendo 'D'.\\n\\nSelezionando questa opzione si azzera "
+"l'elenco dei messaggi nascosti in modo che possano ricomparire quando "
+"attivati."
+
+#: lib/menu.sh:3339
+msgid "--- Interface & Appearance ---"
+msgstr "--- Interfaccia e aspetto ---"
+
+#: lib/menu.sh:3366
+msgid "auto — Follow system locale"
+msgstr "auto — Segui la lingua di sistema"
+
+#: lib/menu.sh:3367
+msgid "en   — English"
+msgstr "en   — English"
+
+#: lib/menu.sh:3368
+msgid "it   — Italiano"
+msgstr "it   — Italiano"
+
+#: lib/menu.sh:3374
+#, sh-printf-format
+msgid "Select Interface Language (Current: %s)"
+msgstr "Seleziona la lingua dell'interfaccia (Attuale: %s)"
+
+#: lib/menu.sh:3385
+msgid "Dismissed messages have been reset."
+msgstr "I messaggi nascosti sono stati ripristinati."
+
+#: lib/menu.sh:3387
+msgid "No dismissed messages to reset."
+msgstr "Nessun messaggio nascosto da ripristinare."
+
+#: lib/menu.sh:3419 lib/menu.sh:3451
+msgid "View Changelog / What's New"
+msgstr "Visualizza changelog / Novità"
+
+#: lib/menu.sh:3420
+msgid "Browse version release notes and update history."
+msgstr ""
+"Sfoglia le note di rilascio delle versioni e la cronologia degli "
+"aggiornamenti."
+
+#: lib/menu.sh:3422
+msgid "Select this item to open the interactive version browser."
+msgstr ""
+"Seleziona questa voce per aprire il browser interattivo delle versioni."
+
+#: lib/menu.sh:3428
+msgid "Features in Development (Upcoming)"
+msgstr "Funzionalità in sviluppo (prossime)"
+
+#: lib/menu.sh:3429
+msgid "Upcoming user-facing features planned for future releases."
+msgstr "Prossime funzionalità pianificate per i rilasci futuri."
+
+#: lib/menu.sh:3435 lib/menu.sh:3454
+msgid "Save and Return"
+msgstr "Salva e torna indietro"
+
+#: lib/menu.sh:3436
+#, sh-printf-format
+msgid ""
+"Permanently write all changes made during this session to your configuration "
+"file (%s)."
+msgstr ""
+"Scrivi in modo permanente tutte le modifiche effettuate in questa sessione "
+"nel file di configurazione (%s)."
+
+#: lib/menu.sh:3440 lib/menu.sh:3455
+msgid "Discard and Exit"
+msgstr "Annulla ed esci"
+
+#: lib/menu.sh:3441
+msgid ""
+"Revert all settings back to their original values from when this menu was "
+"opened and exit."
+msgstr ""
+"Ripristina tutte le impostazioni ai valori originali di quando questo menu è "
+"stato aperto ed esci."
+
+#: lib/menu.sh:3447 lib/menu.sh:3460
+msgid "Package Managers"
+msgstr "Gestori pacchetti"
+
+#: lib/menu.sh:3448
+msgid "Snapshots & Safety (Checkpoint)"
+msgstr "Snapshot e sicurezza (Checkpoint)"
+
+#: lib/menu.sh:3449 lib/menu.sh:3488
+msgid "Execution & Error Handling"
+msgstr "Esecuzione e gestione errori"
+
+#: lib/menu.sh:3450 lib/menu.sh:3499
+msgid "Interface & Appearance"
+msgstr "Interfaccia e aspetto"
+
+#: lib/menu.sh:3452
+msgid "Features in Development [Preview]"
+msgstr "Funzionalità in sviluppo [Anteprima]"
+
+#: lib/menu.sh:3461
+msgid ""
+"Linux uses package managers to install and update apps and system tools."
+msgstr ""
+"Linux usa i gestori pacchetti per installare e aggiornare app e strumenti di "
+"sistema."
+
+#: lib/menu.sh:3463
+msgid "Here you can:"
+msgstr "Qui puoi:"
+
+#: lib/menu.sh:3464
+msgid "• Enable or disable specific managers"
+msgstr "• Abilitare o disabilitare gestori specifici"
+
+#: lib/menu.sh:3465
+msgid "• Reorder group & manager priorities (Alt+Up / Alt+Down)"
+msgstr "• Riordinare le priorità di gruppi e gestori (Alt+Su / Alt+Giù)"
+
+#: lib/menu.sh:3466
+msgid "• Add new community or custom updater scripts"
+msgstr ""
+"• Aggiungere nuovi script di aggiornamento della community o personalizzati"
+
+#: lib/menu.sh:3468
+msgid "Active Execution Plan:"
+msgstr "Piano di esecuzione attivo:"
+
+#: lib/menu.sh:3473
+msgid "Snapshots & Safety"
+msgstr "Snapshot e sicurezza"
+
+#: lib/menu.sh:3474
+msgid ""
+"Snapshots are instant system savepoints. If an update breaks your display "
+"drivers or Wi-Fi, you can revert back to how your system was before the "
+"update in seconds."
+msgstr ""
+"Gli snapshot sono punti di salvataggio istantanei del sistema. Se un "
+"aggiornamento compromette i driver video o il Wi-Fi, puoi tornare allo stato "
+"precedente in pochi secondi."
+
+#: lib/menu.sh:3476
+msgid "Requires Checkpoint utility."
+msgstr "Richiede l'utilità Checkpoint."
+
+#: lib/menu.sh:3478 lib/menu.sh:3491 lib/menu.sh:3502
+msgid "Current Settings:"
+msgstr "Impostazioni attuali:"
+
+#: lib/menu.sh:3479
+msgid "Pre-Update Backup:"
+msgstr "Backup pre-aggiornamento:"
+
+#: lib/menu.sh:3480
+msgid "Post-Update Backup:"
+msgstr "Backup post-aggiornamento:"
+
+#: lib/menu.sh:3481
+msgid "Protect Pre-Snap:"
+msgstr "Proteggi pre-snap:"
+
+#: lib/menu.sh:3482
+msgid "Protect Post-Snap:"
+msgstr "Proteggi post-snap:"
+
+#: lib/menu.sh:3483
+msgid "Auto-Cleanup Old:"
+msgstr "Pulizia auto vecchi:"
+
+#: lib/menu.sh:3484
+msgid "Snapshot Min Age:"
+msgstr "Età minima snapshot:"
+
+#: lib/menu.sh:3489
+msgid ""
+"Controls how Advance handles network drops, download errors, and auto-"
+"confirmation."
+msgstr ""
+"Controlla come Advance gestisce cadute di rete, errori di download e "
+"conferma automatica."
+
+#: lib/menu.sh:3492
+msgid "Global Auto-Confirm:"
+msgstr "Conferma auto globale:"
+
+#: lib/menu.sh:3493
+msgid "Auto-Retries Limit:"
+msgstr "Limite tentativi auto:"
+
+#: lib/menu.sh:3494
+msgid "Infinite Retries:"
+msgstr "Tentativi infiniti:"
+
+#: lib/menu.sh:3495
+msgid "Self-Update Check:"
+msgstr "Controllo auto-aggiorn.:"
+
+#: lib/menu.sh:3500
+msgid "Customize visual styling in your terminal window."
+msgstr "Personalizza lo stile visivo nella finestra del terminale."
+
+#: lib/menu.sh:3503
+msgid "Icons / Emojis:"
+msgstr "Icone / Emoji:"
+
+#: lib/menu.sh:3504
+msgid "Syntax Colors:"
+msgstr "Colori sintassi:"
+
+#: lib/menu.sh:3505
+msgid "Language:"
+msgstr "Lingua:"
+
+#: lib/menu.sh:3522
+msgid "Select a category to view details and options."
+msgstr "Seleziona una categoria per vedere dettagli e opzioni."
+
+#: lib/menu.sh:3525
+msgid "--- Advance Configuration Hub ---"
+msgstr "--- Hub di configurazione Advance ---"
+
+#: lib/menu.sh:3561 lib/menu.sh:3568
+msgid "Press Enter to return to configuration menu..."
+msgstr "Premi Invio per tornare al menu di configurazione..."
+
+#: lib/menu.sh:3570
+msgid "Configuration saved successfully."
+msgstr "Configurazione salvata con successo."
+
+#: lib/menu.sh:3581
+msgid "Changes discarded."
+msgstr "Modifiche annullate."
+
+#: lib/menu.sh:3590
+msgid "Self-update requires tar."
+msgstr "L'auto-aggiornamento richiede tar."
+
+#: lib/menu.sh:3608
+#, sh-printf-format
+msgid "Unsupported install channel '%s' in %s."
+msgstr "Canale di installazione '%s' non supportato in %s."
+
+#: lib/menu.sh:3624 lib/menu.sh:3797
+msgid "Another Advance self-update is already in progress."
+msgstr "Un altro auto-aggiornamento di Advance è già in corso."
+
+#: lib/menu.sh:3639
+msgid "Checking for Advance updates..."
+msgstr "Verifica aggiornamenti di Advance in corso..."
+
+#: lib/menu.sh:3663
+#, sh-printf-format
+msgid "Downloading Advance v%s (build %s)..."
+msgstr "Download di Advance v%s (build %s)..."
+
+#: lib/menu.sh:3665
+#, sh-printf-format
+msgid "Downloading Advance v%s..."
+msgstr "Download di Advance v%s..."
+
+#: lib/menu.sh:3670
+msgid "Failed to extract Advance update archive."
+msgstr "Impossibile estrarre l'archivio di aggiornamento di Advance."
+
+#: lib/menu.sh:3676
+msgid "Downloaded archive is missing required Advance files."
+msgstr "Nell'archivio scaricato mancano file obbligatori di Advance."
+
+#: lib/menu.sh:3692
+#, sh-printf-format
+msgid "Failed to replace %s; restored previous installation."
+msgstr "Impossibile sostituire %s; installazione precedente ripristinata."
+
+#: lib/menu.sh:3696 lib/menu.sh:3873
+msgid "Retrying pending installation..."
+msgstr "Nuovo tentativo di installazione in sospeso..."
+
+#: lib/menu.sh:3698 lib/menu.sh:3875
+msgid "Repairing Advance installation..."
+msgstr "Riparazione installazione di Advance in corso..."
+
+#: lib/menu.sh:3705 lib/menu.sh:3879
+msgid ""
+"Cannot record pending installation. Self-update stopped before running the "
+"installer."
+msgstr ""
+"Impossibile registrare l'installazione in sospeso. Auto-aggiornamento "
+"interrotto prima dell'esecuzione del programma di installazione."
+
+#: lib/menu.sh:3711
+msgid ""
+"Update download completed, but installation failed. Retry self-update to "
+"finish installation."
+msgstr ""
+"Download dell'aggiornamento completato, ma installazione non riuscita. "
+"Riprova l'auto-aggiornamento per completare l'installazione."
+
+#: lib/menu.sh:3715 lib/menu.sh:3889
+msgid "Installation completed, but pending-install state could not be cleared."
+msgstr ""
+"Installazione completata, ma impossibile cancellare lo stato di "
+"installazione in sospeso."
+
+#: lib/menu.sh:3721 lib/menu.sh:3895
+#, sh-printf-format
+msgid "Advance is already up to date (v%s)."
+msgstr "Advance è già aggiornato (v%s)."
+
+#: lib/menu.sh:3737 lib/menu.sh:3911
+#, sh-printf-format
+msgid "Advance updated successfully to v%s!"
+msgstr "Advance aggiornato con successo alla v%s!"
+
+#: lib/menu.sh:3739 lib/menu.sh:3913
+#, sh-printf-format
+msgid "What's New in v%s:"
+msgstr "Novità nella v%s:"
+
+#: lib/menu.sh:3743 lib/menu.sh:3917
+#, sh-printf-format
+msgid "Advance installation repaired (v%s)."
+msgstr "Installazione di Advance riparata (v%s)."
+
+#: lib/menu.sh:3755
+#, sh-printf-format
+msgid "Unknown self-update option: %s"
+msgstr "Opzione di auto-aggiornamento sconosciuta: %s"
+
+#: lib/menu.sh:3761
+msgid "Source repo not found."
+msgstr "Repository sorgente non trovato."
+
+#: lib/menu.sh:3762
+#, sh-printf-format
+msgid "Reinstall public Advance with: %s"
+msgstr "Reinstalla Advance pubblico con: %s"
+
+#: lib/menu.sh:3766
+#, sh-printf-format
+msgid "No installer found in %s."
+msgstr "Nessun programma di installazione trovato in %s."
+
+#: lib/menu.sh:3767
+msgid ""
+"This copy of Advance was installed by a package manager; update it with your "
+"system package manager instead."
+msgstr ""
+"Questa copia di Advance è stata installata da un gestore pacchetti; "
+"aggiornala tramite il gestore pacchetti di sistema."
+
+#: lib/menu.sh:3777
+msgid "Git is required for self-update."
+msgstr "Git è richiesto per l'auto-aggiornamento."
+
+#: lib/menu.sh:3788
+msgid "Self-update requires a Git checkout with a valid commit."
+msgstr "L'auto-aggiornamento richiede un checkout Git con un commit valido."
+
+#: lib/menu.sh:3803
+msgid ""
+"Self-update cannot update a detached HEAD. Switch to the branch you want to "
+"update first."
+msgstr ""
+"L'auto-aggiornamento non può aggiornare una HEAD scollegata (detached HEAD). "
+"Passa prima al branch che vuoi aggiornare."
+
+#: lib/menu.sh:3804
+#, sh-printf-format
+msgid "Run: git -C \"%s\" checkout master"
+msgstr "Esegui: git -C \"%s\" checkout master"
+
+#: lib/menu.sh:3808
+msgid ""
+"Self-update stopped: uncommitted tracked changes exist. Commit or stash your "
+"changes, then retry."
+msgstr ""
+"Auto-aggiornamento interrotto: esistono modifiche tracciate non committate. "
+"Esegui commit o stash delle modifiche, poi riprova."
+
+#: lib/menu.sh:3811
+msgid "Stash these local changes automatically and continue updating? [y/N]: "
+msgstr ""
+"Salvare automaticamente nello stash queste modifiche locali e continuare? [y/"
+"N]: "
+
+#: lib/menu.sh:3819
+#, sh-printf-format
+msgid "Stashed local changes as '%s'."
+msgstr "Modifiche locali salvate nello stash come '%s'."
+
+#: lib/menu.sh:3820
+#, sh-printf-format
+msgid "Restore them later with: git -C \"%s\" stash pop"
+msgstr "Ripristinale in seguito con: git -C \"%s\" stash pop"
+
+#: lib/menu.sh:3822
+msgid "Could not stash local changes. Self-update stopped."
+msgstr ""
+"Impossibile salvare le modifiche locali nello stash. Auto-aggiornamento "
+"interrotto."
+
+#: lib/menu.sh:3826
+msgid "Self-update cancelled. Local changes were preserved."
+msgstr ""
+"Auto-aggiornamento annullato. Le modifiche locali sono state preservate."
+
+#: lib/menu.sh:3830
+#, sh-printf-format
+msgid ""
+"To save them and retry: git -C \"%s\" stash push -m \"before self-update\""
+msgstr ""
+"Per salvarle e riprovare: git -C \"%s\" stash push -m \"before self-update\""
+
+#: lib/menu.sh:3835
+msgid "Self-update requires a configured origin remote. No remote was changed."
+msgstr ""
+"L'auto-aggiornamento richiede un remote origin configurato. Nessun remote è "
+"stato modificato."
+
+#: lib/menu.sh:3836
+#, sh-printf-format
+msgid "For public installs, run: git -C \"%s\" remote add origin %s"
+msgstr ""
+"Per installazioni pubbliche, esegui: git -C \"%s\" remote add origin %s"
+
+#: lib/menu.sh:3839
+#, sh-printf-format
+msgid "Checking for updates in %s (origin/%s)..."
+msgstr "Verifica aggiornamenti in %s (origin/%s)..."
+
+#: lib/menu.sh:3846
+#, sh-printf-format
+msgid "Your local branch has %s commit(s) not on origin/%s."
+msgstr "Il branch locale ha %s commit non presenti su origin/%s."
+
+#: lib/menu.sh:3847
+#, sh-printf-format
+msgid "Review with: git -C \"%s\" log --oneline origin/%s..HEAD"
+msgstr "Verifica con: git -C \"%s\" log --oneline origin/%s..HEAD"
+
+#: lib/menu.sh:3848
+#, sh-printf-format
+msgid ""
+"To discard local commits and match origin/%s: git -C \"%s\" reset --hard "
+"origin/%s"
+msgstr ""
+"Per scartare i commit locali e allinearsi a origin/%s: git -C \"%s\" reset --"
+"hard origin/%s"
+
+#: lib/menu.sh:3885
+msgid ""
+"Git update completed, but installation failed. Retry self-update to finish "
+"installation."
+msgstr ""
+"Aggiornamento Git completato, ma installazione non riuscita. Riprova l'auto-"
+"aggiornamento per completare l'installazione."
+
+#: lib/menu.sh:3930
+msgid "Updating companion tool (checkpoint)..."
+msgstr "Aggiornamento strumento complementare (checkpoint)..."
+
+#: lib/menu.sh:3934
+msgid ""
+"Advance is up to date, but Checkpoint self-update failed. Retry with: "
+"checkpoint self-update"
+msgstr ""
+"Advance è aggiornato, ma l'auto-aggiornamento di Checkpoint non è riuscito. "
+"Riprova con: checkpoint self-update"
+
+#: lib/menu.sh:3944
+msgid "Morning: Daily at 09:00"
+msgstr "Mattina: ogni giorno alle 09:00"
+
+#: lib/menu.sh:3945
+msgid "Evening: Daily at 18:00"
+msgstr "Sera: ogni giorno alle 18:00"
+
+#: lib/menu.sh:3946
+msgid "Daily: Every night at 00:00"
+msgstr "Giornaliero: ogni notte alle 00:00"
+
+#: lib/menu.sh:3947
+msgid "Weekly: Every Sunday at 00:00"
+msgstr "Settimanale: ogni domenica alle 00:00"
+
+#: lib/menu.sh:3948
+msgid "Startup: 5 minutes after boot"
+msgstr "Avvio: 5 minuti dopo l'accensione"
+
+#: lib/menu.sh:3949
+msgid "Custom Calendar/Interval..."
+msgstr "Calendario/intervallo personalizzato..."
+
+#: lib/menu.sh:3951
+msgid "Disable/Remove active schedule"
+msgstr "Disabilita/rimuovi pianificazione attiva"
+
+#: lib/menu.sh:3956
+msgid "--- Auto-Update Scheduler ---"
+msgstr "--- Pianificatore aggiornamenti automatici ---"
+
+#: lib/menu.sh:3967
+msgid "Auto-update schedule disabled and removed."
+msgstr "Pianificazione aggiornamenti automatici disabilitata e rimossa."
+
+#: lib/menu.sh:3983
+msgid "Days of Week"
+msgstr "Giorni della settimana"
+
+#: lib/menu.sh:3984
+msgid "Days of Month"
+msgstr "Giorni del mese"
+
+#: lib/menu.sh:3985
+msgid "Repeating Interval (Hourly, Daily, Monthly, Yearly)"
+msgstr "Intervallo ricorrente (orario, giornaliero, mensile, annuale)"
+
+#: lib/menu.sh:3986
+msgid "Raw Systemd Timer Expression"
+msgstr "Espressione timer systemd grezza"
+
+#: lib/menu.sh:3989
+msgid "--- Custom Schedule Builder ---"
+msgstr "--- Generatore pianificazione personalizzata ---"
+
+#: lib/menu.sh:3995
+msgid "Monday"
+msgstr "Lunedì"
+
+#: lib/menu.sh:3996
+msgid "Tuesday"
+msgstr "Martedì"
+
+#: lib/menu.sh:3997
+msgid "Wednesday"
+msgstr "Mercoledì"
+
+#: lib/menu.sh:3998
+msgid "Thursday"
+msgstr "Giovedì"
+
+#: lib/menu.sh:3999
+msgid "Friday"
+msgstr "Venerdì"
+
+#: lib/menu.sh:4000
+msgid "Saturday"
+msgstr "Sabato"
+
+#: lib/menu.sh:4001
+msgid "Sunday"
+msgstr "Domenica"
+
+#: lib/menu.sh:4004
+msgid "Select days (TAB: toggle, ENTER: confirm)"
+msgstr "Seleziona i giorni (TAB: seleziona, INVIO: conferma)"
+
+#: lib/menu.sh:4013 lib/menu.sh:4022 lib/menu.sh:4055 lib/menu.sh:4063
+#: lib/menu.sh:4071
+msgid "Enter hour of execution (0-23) [4]: "
+msgstr "Inserisci l'ora di esecuzione (0-23) [4]: "
+
+#: lib/menu.sh:4019
+msgid "Enter days of month (comma-separated, e.g. 1,15) [1]: "
+msgstr "Inserisci i giorni del mese (separati da virgola, es. 1,15) [1]: "
+
+#: lib/menu.sh:4029
+msgid "Hours"
+msgstr "Ore"
+
+#: lib/menu.sh:4030
+msgid "Days"
+msgstr "Giorni"
+
+#: lib/menu.sh:4031
+msgid "Months"
+msgstr "Mesi"
+
+#: lib/menu.sh:4032
+msgid "Years"
+msgstr "Anni"
+
+#: lib/menu.sh:4035
+msgid "Select repeating unit"
+msgstr "Seleziona l'unità di ripetizione"
+
+#: lib/menu.sh:4041
+msgid "Every 2 hours"
+msgstr "Ogni 2 ore"
+
+#: lib/menu.sh:4042
+msgid "Every 4 hours"
+msgstr "Ogni 4 ore"
+
+#: lib/menu.sh:4043
+msgid "Every 6 hours"
+msgstr "Ogni 6 ore"
+
+#: lib/menu.sh:4044
+msgid "Every 12 hours"
+msgstr "Ogni 12 ore"
+
+#: lib/menu.sh:4047
+msgid "Select interval"
+msgstr "Seleziona l'intervallo"
+
+#: lib/menu.sh:4052
+msgid "Enter repeating interval in days (e.g. 3 for every 3 days) [1]: "
+msgstr ""
+"Inserisci l'intervallo di ripetizione in giorni (es. 3 per ogni 3 giorni) "
+"[1]: "
+
+#: lib/menu.sh:4060
+msgid "Enter repeating interval in months (e.g. 2 for every 2 months) [1]: "
+msgstr ""
+"Inserisci l'intervallo di ripetizione in mesi (es. 2 per ogni 2 mesi) [1]: "
+
+#: lib/menu.sh:4068
+msgid "Enter repeating interval in years (e.g. 1 for every year) [1]: "
+msgstr ""
+"Inserisci l'intervallo di ripetizione in anni (es. 1 per ogni anno) [1]: "
+
+#: lib/menu.sh:4078
+msgid "Enter a systemd timer trigger expression."
+msgstr "Inserisci un'espressione di attivazione per il timer systemd."
+
+#: lib/menu.sh:4079
+msgid "Examples: OnCalendar=*-*-* 04:00:00, OnBootSec=15min"
+msgstr "Esempi: OnCalendar=*-*-* 04:00:00, OnBootSec=15min"
+
+#: lib/menu.sh:4080
+msgid "Expression: "
+msgstr "Espressione: "
+
+#: lib/menu.sh:4085
+msgid "Expression must start with OnCalendar=, OnBootSec=, or OnActiveSec="
+msgstr ""
+"L'espressione deve iniziare con OnCalendar=, OnBootSec= oppure OnActiveSec="
+
+#: lib/menu.sh:4092
+msgid "Invalid schedule settings."
+msgstr "Impostazioni di pianificazione non valide."
+
+#: lib/menu.sh:4125
+msgid "Auto-update schedule configured successfully!"
+msgstr ""
+"Pianificazione degli aggiornamenti automatici configurata con successo!"
+
+#: lib/menu.sh:4126
+msgid "Timer Details:"
+msgstr "Dettagli timer:"
+
+#: lib/menu.sh:4129
+msgid "Failed to enable systemd timer. Check systemd logs."
+msgstr "Impossibile abilitare il timer systemd. Controlla i log di systemd."
+
+#: lib/plugins.sh:95
+#, sh-printf-format
+msgid "Enrolled: %s (%s) [symlinked to catalog]"
+msgstr "Registrato: %s (%s) [collegato simbolicamente al catalogo]"
+
+#: lib/plugins.sh:176
+#, sh-printf-format
+msgid "Auto-enrolled newly detected package manager: %s"
+msgid_plural "Auto-enrolled newly detected package managers: %s"
+msgstr[0] "Nuovo gestore pacchetti rilevato e registrato automaticamente: %s"
+msgstr[1] "Nuovi gestori pacchetti rilevati e registrati automaticamente: %s"
+
+#: lib/plugins.sh:321
+#, sh-printf-format
+msgid ""
+"Error in %s: FLAGS_AUTO_CONFIRM and FLAGS_INTERACTIVE cannot both be set. "
+"Disabling manager."
+msgstr ""
+"Errore in %s: FLAGS_AUTO_CONFIRM e FLAGS_INTERACTIVE non possono essere "
+"impostati contemporaneamente. Disabilitazione del gestore pacchetti."
+
+#: lib/retry.sh:22
+msgid "ATTENTION: USER INPUT REQUIRED!"
+msgstr "ATTENZIONE: INPUT UTENTE RICHIESTO!"
+
+#: lib/retry.sh:33
+msgid "!!! ATTENTION REQUIRED !!!"
+msgstr "!!! ATTENZIONE RICHIESTA !!!"
+
+#: lib/retry.sh:35
+#, sh-printf-format
+msgid ">>> REQUIRED ACTION: %s <<<"
+msgstr ">>> AZIONE RICHIESTA: %s <<<"
+
+#: lib/retry.sh:37
+msgid "UPDATE REQUIRED"
+msgstr "AGGIORNAMENTO RICHIESTO"
+
+#: lib/retry.sh:67 lib/retry.sh:441
+#, sh-printf-format
+msgid "%s failed after %d retry."
+msgid_plural "%s failed after %d retries."
+msgstr[0] "%s non riuscito dopo %d tentativo."
+msgstr[1] "%s non riuscito dopo %d tentativi."
+
+#: lib/retry.sh:71 lib/retry.sh:437
+#, sh-printf-format
+msgid "%s was interrupted (Ctrl+C)."
+msgstr "%s è stato interrotto (Ctrl+C)."
+
+#: lib/retry.sh:79
+#, sh-printf-format
+msgid "%s stalled and was terminated (inactivity timeout)."
+msgstr "%s è andato in stallo ed è stato terminato (timeout di inattività)."
+
+#: lib/retry.sh:93
+msgid "Command: "
+msgstr "Comando: "
+
+#: lib/retry.sh:291
+#, sh-printf-format
+msgid "%s appears stalled (no output for %ss)."
+msgstr "%s sembra in stallo (nessun output da %ss)."
+
+#: lib/retry.sh:293
+#, sh-printf-format
+msgid ""
+"Stalled command detected in non-interactive environment (%ss without "
+"output). Terminating..."
+msgstr ""
+"Comando in stallo rilevato in ambiente non interattivo (%ss senza output). "
+"Terminazione in corso..."
+
+#: lib/retry.sh:308
+msgid "Command appears stalled"
+msgstr "Il comando sembra in stallo"
+
+#: lib/retry.sh:308
+#, sh-printf-format
+msgid "(no output produced for %ss)."
+msgstr "(nessun output prodotto da %ss)."
+
+#: lib/retry.sh:311
+#, sh-printf-format
+msgid "Wait       — Give it more time (extend timeout by %ss)"
+msgstr "Attendi    — Concedi più tempo (estendi il timeout di %ss)"
+
+#: lib/retry.sh:312
+msgid "Terminate  — Stop this stalled command and open the error recovery menu"
+msgstr ""
+"Termina    — Ferma questo comando in stallo e apri il menu di ripristino"
+
+#: lib/retry.sh:313
+msgid "Abort      — Stop everything and exit right now"
+msgstr "Interrompi — Ferma tutto ed esci subito"
+
+#: lib/retry.sh:317
+msgid "Choice [W/t/a]:"
+msgstr "Scelta [W/t/a]:"
+
+#: lib/retry.sh:324
+#, sh-printf-format
+msgid "Extending timeout by %ss..."
+msgstr "Estensione del timeout di %ss..."
+
+#: lib/retry.sh:329
+msgid "Terminating stalled command..."
+msgstr "Terminazione del comando in stallo..."
+
+#: lib/retry.sh:353
+msgid "Invalid selection. Enter W (Wait), T (Terminate), or A (Abort)."
+msgstr ""
+"Selezione non valida. Inserisci W (Attendi), T (Termina) o A (Interrompi)."
+
+#: lib/retry.sh:421
+#, sh-printf-format
+msgid "Detected conflict in %s. Auto-applying override..."
+msgstr ""
+"Conflitto rilevato in %s. Applicazione automatica della sovrascrittura..."
+
+#: lib/retry.sh:427
+#, sh-printf-format
+msgid "%s failed. Retrying in 3s (%d/%d)..."
+msgstr "%s non riuscito. Nuovo tentativo tra 3s (%d/%d)..."
+
+#: lib/retry.sh:439
+#, sh-printf-format
+msgid "%s stalled (inactivity timeout)."
+msgstr "%s in stallo (timeout di inattività)."
+
+#: lib/retry.sh:449
+msgid "Orphaned Lock Detected:"
+msgstr "Rilevato lock orfano:"
+
+#: lib/retry.sh:450
+msgid ""
+"Verified via process check (fuser/lsof/pgrep): no active process is holding "
+"this lock."
+msgstr ""
+"Verificato tramite controllo dei processi (fuser/lsof/pgrep): nessun "
+"processo attivo detiene questo lock."
+
+#: lib/retry.sh:453
+msgid "Active Lock Contention:"
+msgstr "Contesa di lock attivo:"
+
+#: lib/retry.sh:453
+#, sh-printf-format
+msgid "%s is currently held by a running process."
+msgstr "%s è attualmente detenuto da un processo in esecuzione."
+
+#: lib/retry.sh:454
+msgid ""
+"Wait for the other package manager process to finish before choosing [R] "
+"Retry."
+msgstr ""
+"Attendi il completamento dell'altro processo del gestore pacchetti prima di "
+"scegliere [R] Riprova."
+
+#: lib/retry.sh:459
+msgid "Note: No auto-confirm flag is configured for this manager."
+msgstr ""
+"Nota: nessuna opzione di conferma automatica configurata per questo gestore "
+"pacchetti."
+
+#: lib/retry.sh:460
+msgid ""
+"If it stalled or failed unexpectedly, manual interaction may have been "
+"required."
+msgstr ""
+"Se è andato in stallo o ha fallito in modo imprevisto, potrebbe essere stata "
+"necessaria un'interazione manuale."
+
+#: lib/retry.sh:465
+#, sh-printf-format
+msgid "Unlock       — Remove orphaned lock file (%s) and retry."
+msgstr "Sblocca        — Rimuovi il file di lock orfano (%s) e riprova."
+
+#: lib/retry.sh:466
+msgid "Verified safe: no active package manager process is running."
+msgstr ""
+"Verificato sicuro: nessun processo del gestore pacchetti è in esecuzione."
+
+#: lib/retry.sh:468
+msgid "Retry        — Run the exact same command again."
+msgstr "Riprova        — Esegui nuovamente lo stesso comando."
+
+#: lib/retry.sh:469
+msgid "Use this if you think it was a temporary glitch."
+msgstr "Usa questa opzione se ritieni che sia stato un problema temporaneo."
+
+#: lib/retry.sh:480
+msgid "Override     — Retry with a flag to force past file conflicts."
+msgstr ""
+"Sovrascrivi    — Riprova con un'opzione per forzare il superamento dei "
+"conflitti tra file."
+
+#: lib/retry.sh:481
+msgid "Use this if the error mentions \"file exists\" or \"conflicts\"."
+msgstr ""
+"Usa questa opzione se l'errore segnala \"file exists\" o \"conflicts\"."
+
+#: lib/retry.sh:499
+msgid "Interactive  — Retry in manual mode (you'll see every prompt)."
+msgstr "Interattivo    — Riprova in modalità manuale (vedrai ogni richiesta)."
+
+#: lib/retry.sh:500
+msgid "Use this when you want to review each change yourself."
+msgstr "Usa questa opzione quando vuoi esaminare personalmente ogni modifica."
+
+#: lib/retry.sh:506
+#, sh-printf-format
+msgid "Fallback     — Try next available: %s."
+msgstr "Fallback       — Prova il prossimo disponibile: %s."
+
+#: lib/retry.sh:507
+msgid "Use this if this manager is broken and another can do the job."
+msgstr ""
+"Usa questa opzione se questo gestore pacchetti non funziona e un altro può "
+"sostituirlo."
+
+#: lib/retry.sh:510
+msgid "Edit         — Edit the command string before retrying."
+msgstr "Modifica       — Modifica il comando prima di riprovare."
+
+#: lib/retry.sh:511
+msgid "Use this to add custom flags or modify options on the fly."
+msgstr ""
+"Usa questa opzione per aggiungere flag personalizzati o modificare le "
+"opzioni al volo."
+
+#: lib/retry.sh:512
+msgid "Skip         — Skip this phase and continue with the rest."
+msgstr "Salta          — Salta questa fase e continua con le successive."
+
+#: lib/retry.sh:513
+msgid "The update won't be applied, but nothing else is affected."
+msgstr "L'aggiornamento non verrà applicato, ma il resto non sarà influenzato."
+
+#: lib/retry.sh:514
+msgid "Abort        — Stop everything and exit right now."
+msgstr "Interrompi     — Ferma tutto ed esci subito."
+
+#: lib/retry.sh:515
+msgid "Nothing further will run."
+msgstr "Non verrà eseguito nient'altro."
+
+#: lib/retry.sh:520
+msgid "Advance Update Failed"
+msgstr "Aggiornamento di Advance non riuscito"
+
+#: lib/retry.sh:520
+#, sh-printf-format
+msgid "Update phase '%s' failed in unattended mode."
+msgstr "La fase di aggiornamento '%s' non è riuscita in modalità automatica."
+
+#: lib/retry.sh:522
+#, sh-printf-format
+msgid "Non-interactive environment: %s failed after %d retry. Aborting."
+msgid_plural ""
+"Non-interactive environment: %s failed after %d retries. Aborting."
+msgstr[0] ""
+"Ambiente non interattivo: %s non riuscito dopo %d tentativo. Interruzione."
+msgstr[1] ""
+"Ambiente non interattivo: %s non riuscito dopo %d tentativi. Interruzione."
+
+#: lib/retry.sh:527
+msgid "Choice:"
+msgstr "Scelta:"
+
+#: lib/retry.sh:540
+#, sh-printf-format
+msgid ""
+"Lock file %s is now in use by an active process. Cannot remove while active."
+msgstr ""
+"Il file di lock %s è ora in uso da un processo attivo. Impossibile "
+"rimuoverlo mentre è attivo."
+
+#: lib/retry.sh:542
+#, sh-printf-format
+msgid "Lock file %s was already removed. Retrying..."
+msgstr "Il file di lock %s era già stato rimosso. Nuovo tentativo..."
+
+#: lib/retry.sh:547
+#, sh-printf-format
+msgid "Removing orphaned lock file: %s..."
+msgstr "Rimozione del file di lock orfano: %s..."
+
+#: lib/retry.sh:549
+#, sh-printf-format
+msgid "Orphaned lock file removed: %s"
+msgstr "File di lock orfano rimosso: %s"
+
+#: lib/retry.sh:554
+#, sh-printf-format
+msgid "Failed to remove lock file: %s"
+msgstr "Impossibile rimuovere il file di lock: %s"
+
+#: lib/retry.sh:558 lib/retry.sh:569 lib/retry.sh:589 lib/retry.sh:596
+#: lib/retry.sh:617
+msgid "Invalid choice."
+msgstr "Scelta non valida."
+
+#: lib/retry.sh:599
+msgid "Edit command below (Enter to run, Ctrl+C to cancel):"
+msgstr ""
+"Modifica il comando qui sotto (Invio per eseguire, Ctrl+C per annullare):"
+
+#: lib/retry.sh:609
+msgid ""
+"Command cannot be empty. Please enter a valid command or select another "
+"option."
+msgstr ""
+"Il comando non può essere vuoto. Inserisci un comando valido o seleziona "
+"un'altra opzione."
+
+#: lib/retry.sh:613
+msgid "Edit cancelled."
+msgstr "Modifica annullata."
+
+#: lib/update.sh:35
+msgid "Releasing package holds..."
+msgstr "Rilascio dei blocchi sui pacchetti..."
+
+#: lib/update.sh:82
+msgid "Advance Official Catalog:"
+msgstr "Catalogo ufficiale di Advance:"
+
+#: lib/update.sh:83
+#, sh-printf-format
+msgid "Catalog directory: %s"
+msgstr "Directory del catalogo: %s"
+
+#: lib/update.sh:84
+msgid "MANAGER"
+msgstr "GESTORE"
+
+#: lib/update.sh:84
+msgid "GROUP"
+msgstr "GRUPPO"
+
+#: lib/update.sh:84
+msgid "PRIORITY"
+msgstr "PRIORITÀ"
+
+#: lib/update.sh:84
+msgid "STATUS"
+msgstr "STATO"
+
+#: lib/update.sh:104
+msgid "Active (Enrolled via catalog)"
+msgstr "Attivo (Registrato tramite catalogo)"
+
+#: lib/update.sh:106
+msgid "Active (Custom / User modified)"
+msgstr "Attivo (Personalizzato / Modificato dall'utente)"
+
+#: lib/update.sh:109
+msgid "Available on system (Not enrolled)"
+msgstr "Disponibile sul sistema (Non registrato)"
+
+#: lib/update.sh:111
+msgid "Not installed on system"
+msgstr "Non installato sul sistema"
+
+#: lib/update.sh:117
+msgid "Tip: Run 'advance catalog scan' to auto-enroll all available managers."
+msgstr ""
+"Suggerimento: esegui 'advance catalog scan' per registrare automaticamente "
+"tutti i gestori disponibili."
+
+#: lib/update.sh:120
+msgid "Probing system for catalog tools..."
+msgstr "Ricerca sul sistema degli strumenti presenti nel catalogo..."
+
+#: lib/update.sh:128
+#, sh-printf-format
+msgid "Successfully enrolled %s new manager(s)."
+msgstr "Registrati con successo %s nuovo/i gestore/i pacchetti."
+
+#: lib/update.sh:130
+msgid "No new available catalog tools detected."
+msgstr "Nessun nuovo strumento del catalogo rilevato."
+
+#: lib/update.sh:135
+msgid "Usage: advance catalog enroll <manager_name_or_file>"
+msgstr "Uso: advance catalog enroll <nome_gestore_o_file>"
+
+#: lib/update.sh:141
+#, sh-printf-format
+msgid "Manager '%s' not found in catalog."
+msgstr "Gestore pacchetti '%s' non trovato nel catalogo."
+
+#: lib/update.sh:152
+#, sh-printf-format
+msgid "Enrolled: %s -> %s"
+msgstr "Registrato: %s -> %s"
+
+#: lib/update.sh:156
+msgid "Usage: advance catalog remove <manager_name_or_file>"
+msgstr "Uso: advance catalog remove <nome_gestore_o_file>"
+
+#: lib/update.sh:162
+#, sh-printf-format
+msgid "Manager '%s' not found in active managers (%s)."
+msgstr "Gestore pacchetti '%s' non trovato tra i gestori attivi (%s)."
+
+#: lib/update.sh:166
+#, sh-printf-format
+msgid "Removed from active managers: %s"
+msgstr "Rimosso dai gestori pacchetti attivi: %s"
+
+#: lib/update.sh:169
+msgid "Usage: advance catalog [list | scan | enroll <mgr> | remove <mgr>]"
+msgstr "Uso: advance catalog [list | scan | enroll <mgr> | remove <mgr>]"
+
+#: lib/update.sh:182 lib/update.sh:350
+msgid "Flag -L/--lang requires a language code (e.g. en, it, auto)."
+msgstr "L'opzione -L/--lang richiede un codice lingua (es. en, it, auto)."
+
+#: lib/update.sh:226
+#, sh-printf-format
+msgid "No uninstaller found in %s."
+msgstr "Nessun programma di disinstallazione trovato in %s."
+
+#: lib/update.sh:227
+msgid ""
+"This copy of Advance was installed by a package manager; remove it with your "
+"system package manager instead."
+msgstr ""
+"Questa copia di Advance è stata installata da un gestore pacchetti; "
+"rimuovila invece tramite il gestore pacchetti di sistema."
+
+#: lib/update.sh:277
+msgid "Flag --only requires a manager name."
+msgstr "L'opzione --only richiede il nome di un gestore pacchetti."
+
+#: lib/update.sh:281
+msgid "Flag --only-group requires a group name."
+msgstr "L'opzione --only-group richiede il nome di un gruppo."
+
+#: lib/update.sh:285
+msgid "Flag --no requires a manager name."
+msgstr "L'opzione --no richiede il nome di un gestore pacchetti."
+
+#: lib/update.sh:289
+msgid "Flag --no-group requires a group name."
+msgstr "L'opzione --no-group richiede il nome di un gruppo."
+
+#: lib/update.sh:303
+msgid "Flag -k requires a number."
+msgstr "L'opzione -k richiede un numero."
+
+#: lib/update.sh:307
+msgid "Flag --exclude requires a package name."
+msgstr "L'opzione --exclude richiede il nome di un pacchetto."
+
+#: lib/update.sh:311
+#, sh-printf-format
+msgid "Flag %s requires format <manager:flag> (e.g. yay:--devel)."
+msgstr "L'opzione %s richiede il formato <gestore:opzione> (es. yay:--devel)."
+
+#: lib/update.sh:324
+#, sh-printf-format
+msgid "Flag %s requires an argument <manager:flag>."
+msgstr "L'opzione %s richiede un argomento <gestore:opzione>."
+
+#: lib/update.sh:334
+#, sh-printf-format
+msgid "Flag %s requires a manager name."
+msgstr "L'opzione %s richiede il nome di un gestore pacchetti."
+
+#: lib/update.sh:342
+#, sh-printf-format
+msgid "Flag %s requires a duration argument (e.g. 180s, 3m, 0 to disable)."
+msgstr "L'opzione %s richiede una durata (es. 180s, 3m, 0 per disabilitare)."
+
+#: lib/update.sh:381
+msgid "Modes:"
+msgstr "Modalità:"
+
+#: lib/update.sh:382
+msgid "Check for updates only. Add -v to list packages. No sudo required."
+msgstr ""
+"Controlla solo la disponibilità di aggiornamenti. Aggiungi -v per elencare i "
+"pacchetti. Non richiede sudo."
+
+#: lib/update.sh:384
+msgid "Target Selection:"
+msgstr "Selezione destinazioni:"
+
+#: lib/update.sh:385
+msgid "Only run this manager (repeatable)."
+msgstr "Esegui solo questo gestore pacchetti (ripetibile)."
+
+#: lib/update.sh:386
+msgid "Only run this group (repeatable)."
+msgstr "Esegui solo questo gruppo (ripetibile)."
+
+#: lib/update.sh:387
+msgid "Skip this manager (repeatable)."
+msgstr "Salta questo gestore pacchetti (ripetibile)."
+
+#: lib/update.sh:388
+msgid "Skip this group (repeatable)."
+msgstr "Salta questo gruppo (ripetibile)."
+
+#: lib/update.sh:390
+msgid "Phase Control:"
+msgstr "Controllo fasi:"
+
+#: lib/update.sh:391
+msgid "Create pre-snapshot only."
+msgstr "Crea solo lo snapshot precedente."
+
+#: lib/update.sh:392
+msgid "Create post-snapshot only."
+msgstr "Crea solo lo snapshot successivo."
+
+#: lib/update.sh:393
+msgid "Skip pre-snapshot."
+msgstr "Salta lo snapshot precedente."
+
+#: lib/update.sh:394
+msgid "Skip post-snapshot."
+msgstr "Salta lo snapshot successivo."
+
+#: lib/update.sh:395
+msgid "Skip snapshot cleanup."
+msgstr "Salta la pulizia degli snapshot."
+
+#: lib/update.sh:397
+msgid "Snapshot Modifiers:"
+msgstr "Modificatori snapshot:"
+
+#: lib/update.sh:398
+msgid "Force pre-snapshot (ignore age)."
+msgstr "Forza lo snapshot precedente (ignora età)."
+
+#: lib/update.sh:399
+msgid "Force post-snapshot."
+msgstr "Forza lo snapshot successivo."
+
+#: lib/update.sh:400
+msgid "Mark pre-snapshot as [KEEP]."
+msgstr "Contrassegna lo snapshot precedente come [KEEP]."
+
+#: lib/update.sh:401
+msgid "Mark post-snapshot as [KEEP]."
+msgstr "Contrassegna lo snapshot successivo come [KEEP]."
+
+#: lib/update.sh:402
+msgid "Delete [KEEP] snapshots during cleanup."
+msgstr "Elimina gli snapshot [KEEP] durante la pulizia."
+
+#: lib/update.sh:403
+msgid "Override snapshot retention limit."
+msgstr "Sovrascrivi il limite di conservazione degli snapshot."
+
+#: lib/update.sh:405
+msgid "Update Modifiers:"
+msgstr "Modificatori aggiornamento:"
+
+#: lib/update.sh:406
+msgid "Append extra flag to manager for this run (repeatable)."
+msgstr ""
+"Aggiungi un'opzione extra al gestore pacchetti per questa esecuzione "
+"(ripetibile)."
+
+#: lib/update.sh:407
+msgid "Clear extra flags for manager for this run (repeatable)."
+msgstr ""
+"Azzera le opzioni extra del gestore pacchetti per questa esecuzione "
+"(ripetibile)."
+
+#: lib/update.sh:408
+msgid "Exclude package from system updates (repeatable)."
+msgstr "Escludi il pacchetto dagli aggiornamenti di sistema (ripetibile)."
+
+#: lib/update.sh:409
+msgid "Watchdog inactivity timeout before stall prompt (e.g. 3m, 180s, 0)."
+msgstr ""
+"Timeout di inattività del watchdog prima dell'avviso di stallo (es. 3m, "
+"180s, 0)."
+
+#: lib/update.sh:410
+msgid "Force manual confirmation mode for all managers."
+msgstr "Forza la modalità di conferma manuale per tutti i gestori pacchetti."
+
+#: lib/update.sh:412
+msgid "General:"
+msgstr "Generale:"
+
+#: lib/update.sh:413
+msgid "Set UI language (e.g. en, it, auto)."
+msgstr "Imposta la lingua dell'interfaccia (es. en, it, auto)."
+
+#: lib/update.sh:414
+msgid ""
+"Update Advance and Checkpoint suite (add -r/--repair to repair install)."
+msgstr ""
+"Aggiorna la suite Advance e Checkpoint (aggiungi -r/--repair per riparare "
+"l'installazione)."
+
+#: lib/update.sh:415
+msgid "View release notes or open FZF browser."
+msgstr "Visualizza le note di rilascio o apri il browser FZF."
+
+#: lib/update.sh:416
+msgid "Print version and exit."
+msgstr "Mostra la versione ed esci."
+
+#: lib/update.sh:417
+msgid "Enable debug logs."
+msgstr "Abilita i log di debug."
+
+#: lib/update.sh:418
+msgid "Display this help and exit."
+msgstr "Mostra questo aiuto ed esci."
+
+#: lib/update.sh:420
+msgid "Subcommands:"
+msgstr "Sottocomandi:"
+
+#: lib/update.sh:421
+msgid "Interactive settings menu."
+msgstr "Menu interattivo delle impostazioni."
+
+#: lib/update.sh:422
+msgid "Export package manager configuration."
+msgstr "Esporta la configurazione dei gestori pacchetti."
+
+#: lib/update.sh:423
+msgid "Import package manager configuration."
+msgstr "Importa la configurazione dei gestori pacchetti."
+
+#: lib/update.sh:424
+msgid "Official manager recipes catalog."
+msgstr "Catalogo ufficiale delle ricette dei gestori pacchetti."
+
+#: lib/update.sh:425
+msgid "List catalog managers and enrollment status."
+msgstr "Elenca i gestori pacchetti del catalogo e lo stato di registrazione."
+
+#: lib/update.sh:426
+msgid "Scan system and auto-enroll available tools."
+msgstr ""
+"Scansiona il sistema e registra automaticamente gli strumenti disponibili."
+
+#: lib/update.sh:427
+msgid "Enroll a manager from the catalog."
+msgstr "Registra un gestore pacchetti dal catalogo."
+
+#: lib/update.sh:428
+msgid "Remove an enrolled manager."
+msgstr "Rimuovi un gestore pacchetti registrato."
+
+#: lib/update.sh:429
+msgid "View changelog or open interactive release notes browser."
+msgstr ""
+"Visualizza il changelog o apri il browser interattivo delle note di rilascio."
+
+#: lib/update.sh:430
+msgid "Configure background auto-updates."
+msgstr "Configura gli aggiornamenti automatici in background."
+
+#: lib/update.sh:431
+msgid "Update the tool suite (or repair per-user install)."
+msgstr "Aggiorna la suite di strumenti (o ripara l'installazione per utente)."
+
+#: lib/update.sh:432
+msgid "Uninstall per-user Advance installation (see --help)."
+msgstr "Disinstalla l'installazione per utente di Advance (vedi --help)."
+
+#: lib/update.sh:434
+msgid "Groups:"
+msgstr "Gruppi:"
+
+#: lib/update.sh:435
+#, sh-printf-format
+msgid "Managers are organized in directories under %s/."
+msgstr "I gestori pacchetti sono organizzati in directory sotto %s/."
+
+#: lib/update.sh:436
+msgid "Each subdirectory is a group. Groups execute in order of group priority"
+msgstr ""
+"Ogni sottodirectory è un gruppo. I gruppi vengono eseguiti in ordine di "
+"priorità"
+
+#: lib/update.sh:437
+msgid "(default: system 100, others 50; configurable in 'advance config')."
+msgstr ""
+"(predefinito: system 100, altri 50; configurabile in 'advance config')."
+
+#: lib/update.sh:438
+msgid "Within each group, only the highest-priority available manager runs."
+msgstr ""
+"All'interno di ogni gruppo viene eseguito solo il gestore disponibile con la "
+"priorità più alta."
+
+#: lib/update.sh:439
+msgid "Loose .conf files are standalone (always run if enabled)."
+msgstr ""
+"I file .conf esterni sono autonomi (vengono sempre eseguiti se abilitati)."
+
+#: lib/update.sh:441
+#, sh-printf-format
+msgid "Unknown option: %s"
+msgstr "Opzione sconosciuta: %s"
+
+#: lib/update.sh:533
+msgid "Offline — cannot check for remote updates."
+msgstr "Offline — impossibile verificare aggiornamenti remoti."
+
+#: lib/update.sh:536
+msgid ""
+"No internet connection detected.\\n         Cannot check for or download "
+"updates.\\n         Verify your network and try again."
+msgstr ""
+"Nessuna connessione Internet rilevata.\\n         Impossibile cercare o "
+"scaricare aggiornamenti.\\n         Verifica la rete e riprova."
+
+#: lib/update.sh:542
+#, sh-printf-format
+msgid "System: %s"
+msgstr "Sistema: %s"
+
+#: lib/update.sh:543
+#, sh-printf-format
+msgid "Verbose mode enabled. Version: %s"
+msgstr "Modalità dettagliata abilitata. Versione: %s"
+
+#: lib/update.sh:564
+#, sh-printf-format
+msgid ""
+"Snapshot profile '%s' is partially ready (%s). Run 'checkpoint check' for "
+"details."
+msgstr ""
+"Il profilo snapshot '%s' è parzialmente pronto (%s). Esegui 'checkpoint "
+"check' per i dettagli."
+
+#: lib/update.sh:571
+msgid "Checkpoint is not installed"
+msgstr "Checkpoint non è installato"
+
+#: lib/update.sh:572
+msgid "No snapshot backend (Snapper/Timeshift) is configured in Checkpoint"
+msgstr ""
+"Nessun backend snapshot (Snapper/Timeshift) è configurato in Checkpoint"
+
+#: lib/update.sh:575
+#, sh-printf-format
+msgid "Snapshots disabled (%s). Run 'advance config' to change."
+msgstr "Snapshot disabilitati (%s). Esegui 'advance config' per modificare."
+
+#: lib/update.sh:577
+msgid "Snapshots unavailable."
+msgstr "Snapshot non disponibili."
+
+#: lib/update.sh:578
+#, sh-printf-format
+msgid "%s — snapshots are disabled."
+msgstr "%s — gli snapshot sono disabilitati."
+
+#: lib/update.sh:579
+msgid "Snapshots let you roll back if an update breaks your system."
+msgstr ""
+"Gli snapshot consentono il ripristino se un aggiornamento compromette il "
+"sistema."
+
+#: lib/update.sh:580
+msgid "Yes, proceed without snapshots (this time only)"
+msgstr "Sì, procedi senza snapshot (solo questa volta)"
+
+#: lib/update.sh:581
+msgid "Don't ask again (always proceed without asking)"
+msgstr "Non chiedere più (procedi sempre senza chiedere)"
+
+#: lib/update.sh:582
+msgid "No, abort update"
+msgstr "No, interrompi aggiornamento"
+
+#: lib/update.sh:583
+msgid "Choice [y/d/N]: "
+msgstr "Scelta [y/d/N]: "
+
+#: lib/update.sh:590
+msgid "Proceeding without snapshots."
+msgstr "Prosecuzione senza snapshot."
+
+#: lib/update.sh:596
+msgid "Saved preference: will not ask again. Run 'advance config' to change."
+msgstr ""
+"Preferenza salvata: non verrà più richiesto. Esegui 'advance config' per "
+"modificare."
+
+#: lib/update.sh:599
+msgid ""
+"Update aborted. Configure Checkpoint to enable snapshots or choose to "
+"proceed without."
+msgstr ""
+"Aggiornamento interrotto. Configura Checkpoint per abilitare gli snapshot o "
+"scegli di procedere senza."
+
+#: lib/update.sh:615
+#, sh-printf-format
+msgid "Installing helper dependency '%s' for %s..."
+msgstr "Installazione della dipendenza ausiliaria '%s' per %s..."
+
+#: lib/update.sh:616 lib/update.sh:752
+msgid "Sudo required."
+msgstr "Richiede sudo."
+
+#: lib/update.sh:644
+msgid "Surveying sources..."
+msgstr "Analisi delle sorgenti in corso..."
+
+#: lib/update.sh:655
+msgid "Always runs."
+msgstr "Esecuzione continua."
+
+#: lib/update.sh:675
+msgid "Timeout. Fallback..."
+msgstr "Timeout. Passaggio al fallback..."
+
+#: lib/update.sh:681
+msgid "Timeout."
+msgstr "Timeout."
+
+#: lib/update.sh:686
+msgid "Update available."
+msgstr "Aggiornamento disponibile."
+
+#: lib/update.sh:691
+msgid "Up to date."
+msgstr "Aggiornato."
+
+#: lib/update.sh:700
+msgid "Update Check Summary:"
+msgstr "Riepilogo controllo aggiornamenti:"
+
+#: lib/update.sh:713
+msgid "Always runs"
+msgstr "Eseguito sempre"
+
+#: lib/update.sh:720
+#, sh-printf-format
+msgid "%s update(s) available"
+msgstr "%s aggiornamento/i disponibile/i"
+
+#: lib/update.sh:727
+msgid "Up to date"
+msgstr "Aggiornato"
+
+#: lib/update.sh:733
+#, sh-printf-format
+msgid "%s source(s) scheduled to run"
+msgstr "%s sorgente/i pianificata/e per l'esecuzione"
+
+#: lib/update.sh:734
+#, sh-printf-format
+msgid ", %s known package update(s)"
+msgstr ", %s aggiornamento/i pacchetti noto/i"
+
+#: lib/update.sh:737
+#, sh-printf-format
+msgid "Run %s to apply."
+msgstr "Esegui %s per applicare."
+
+#: lib/update.sh:739
+#, sh-printf-format
+msgid "Use %s to see package lists."
+msgstr "Usa %s per visualizzare gli elenchi dei pacchetti."
+
+#: lib/update.sh:742
+msgid "Everything is up to date!"
+msgstr "Tutto è aggiornato!"
+
+#: lib/update.sh:747
+msgid "System is up to date!"
+msgstr "Il sistema è aggiornato!"
+
+#: lib/update.sh:757
+msgid "Advance Update Required"
+msgstr "Aggiornamento di Advance richiesto"
+
+#: lib/update.sh:757
+msgid ""
+"Background update requires sudo authentication. Please run 'advance' "
+"manually in a terminal to apply updates."
+msgstr ""
+"L'aggiornamento in background richiede l'autenticazione sudo. Esegui "
+"'advance' manualmente in un terminale per applicare gli aggiornamenti."
+
+#: lib/update.sh:759
+msgid ""
+"ERROR: Background update requires sudo authentication. Run 'advance' "
+"manually."
+msgstr ""
+"ERRORE: l'aggiornamento in background richiede l'autenticazione sudo. Esegui "
+"'advance' manualmente."
+
+#: lib/update.sh:797
+#, sh-printf-format
+msgid "Recent snapshot found (%sm ago). Skipping pre-snapshot."
+msgstr "Snapshot recente trovato (%sm fa). Snapshot precedente saltato."
+
+#: lib/update.sh:808
+msgid "[Phase: Pre-Update Snapshot]"
+msgstr "[Fase: Snapshot pre-aggiornamento]"
+
+#: lib/update.sh:834
+msgid "Pre-snapshot skipped. Continuing update..."
+msgstr "Snapshot precedente saltato. Prosecuzione dell'aggiornamento..."
+
+#: lib/update.sh:902
+#, sh-printf-format
+msgid "%s has no auto-confirm flag configured — manual prompts may appear."
+msgstr ""
+"%s non ha un'opzione di conferma automatica configurata — potrebbero "
+"apparire richieste manuali."
+
+#: lib/update.sh:903
+#, sh-printf-format
+msgid ""
+"Configure one via 'advance config' -> Package Managers -> %s -> Set Flags & "
+"Extras."
+msgstr ""
+"Configurane una tramite 'advance config' -> Package Managers -> %s -> Set "
+"Flags & Extras."
+
+#: lib/update.sh:964
+#, sh-printf-format
+msgid "Holding packages for %s: %s"
+msgstr "Blocco dei pacchetti per %s: %s"
+
+#: lib/update.sh:981 lib/update.sh:1001
+#, sh-printf-format
+msgid "priority %s"
+msgstr "priorità %s"
+
+#: lib/update.sh:985
+#, sh-printf-format
+msgid "[Phase: %s Update]"
+msgstr "[Fase: Aggiornamento %s]"
+
+#: lib/update.sh:1025
+#, sh-printf-format
+msgid "[Fallback: %s Update]"
+msgstr "[Fallback: Aggiornamento %s]"
+
+#: lib/update.sh:1042
+msgid "[Phase: Post-Update Snapshot]"
+msgstr "[Fase: Snapshot post-aggiornamento]"
+
+#: lib/update.sh:1061
+msgid "All tasks completed!"
+msgstr "Tutte le attività completate!"
+
+#: lib/wizard.sh:158
+msgid "(unnamed)"
+msgstr "(senza nome)"
+
+#: lib/wizard.sh:159
+msgid "(no command)"
+msgstr "(nessun comando)"
+
+#: lib/wizard.sh:160
+msgid "unknown"
+msgstr "sconosciuto"
+
+#: lib/wizard.sh:234
+msgid "You have unsaved setup progress."
+msgstr "Hai modifiche di configurazione non salvate."
+
+#: lib/wizard.sh:235
+msgid "Continue editing (default)"
+msgstr "Continua la modifica (predefinito)"
+
+#: lib/wizard.sh:236
+msgid "Save partial draft and exit (resume later)"
+msgstr "Salva bozza parziale ed esci (riprendi più tardi)"
+
+#: lib/wizard.sh:237
+msgid "Discard changes and exit"
+msgstr "Scarta le modifiche ed esci"
+
+#: lib/wizard.sh:238
+msgid "Choice [C/s/d]:"
+msgstr "Scelta [C/s/d]:"
+
+#: lib/wizard.sh:253
+#, sh-printf-format
+msgid "Partial draft saved to %s."
+msgstr "Bozza parziale salvata in %s."
+
+#: lib/wizard.sh:254
+msgid "Re-open 'Add New Package Manager' anytime to resume from this draft."
+msgstr ""
+"Riapri 'Add New Package Manager' in qualsiasi momento per riprendere da "
+"questa bozza."
+
+#: lib/wizard.sh:258
+msgid "Wizard changes discarded."
+msgstr "Modifiche della procedura guidata scartate."
+
+#: lib/wizard.sh:333
+#, sh-printf-format
+msgid "Detected binary '%s' (found in PATH)"
+msgstr "Eseguibile '%s' rilevato (trovato in PATH)"
+
+#: lib/wizard.sh:335
+#, sh-printf-format
+msgid "Detected binary '%s' (not currently in PATH)"
+msgstr "Eseguibile '%s' rilevato (attualmente non presente in PATH)"
+
+#: lib/wizard.sh:355
+#, sh-printf-format
+msgid ""
+"Extracted '%s' into Auto-Confirm Flag so interactive mode stays promptable"
+msgstr ""
+"Estratto '%s' nell'opzione di conferma automatica affinché la modalità "
+"interattiva resti interattiva"
+
+#: lib/wizard.sh:398
+#, sh-printf-format
+msgid "Loaded smart defaults from catalog recipe (%s)"
+msgstr ""
+"Caricate le impostazioni predefinite intelligenti dalla ricetta del catalogo "
+"(%s)"
+
+#~ msgid ""
+#~ "Custom Confirmation Flag\\n────────────────────────\\nSpecify any other "
+#~ "auto-confirm flag or prefix required by your package manager."
+#~ msgstr ""
+#~ "Flag di conferma "
+#~ "personalizzato\\n───────────────────────────────\\nSpecifica qualsiasi "
+#~ "altro flag o prefisso di conferma automatica richiesto dal gestore "
+#~ "pacchetti."
+
+#~ msgid ""
+#~ "🔢 Updates Exit Code Quirk (CHECK_UPDATES_EXIT_CODE)"
+#~ "\\n────────────────────────────────────────────────────\\nOptional non-"
+#~ "zero exit code that signals updates are available even if output is empty."
+#~ "\\n\\n• Example: DNF returns exit code 100 when updates are available."
+#~ msgstr ""
+#~ "🔢 Codice uscita aggiornamenti (CHECK_UPDATES_EXIT_CODE)"
+#~ "\\n────────────────────────────────────────────────────────\\nCodice di "
+#~ "uscita facoltativo diverso da zero che segnala aggiornamenti disponibili "
+#~ "anche se l'output è vuoto.\\n\\n• Esempio: DNF restituisce il codice 100 "
+#~ "quando sono disponibili aggiornamenti."
+
+#, sh-format
+#~ msgid ""
+#~ "⏱️ Timeout Fallback Command (CHECK_TIMEOUT_FALLBACK)"
+#~ "\\n────────────────────────────────────────────────────\\nOptional fast "
+#~ "offline fallback command executed if CHECK_CMD times out after 15 seconds."
+#~ "\\n\\n• Example (Arch): $REQUIRES_CMD -Qu"
+#~ msgstr ""
+#~ "⏱️ Comando alternativo su timeout (CHECK_TIMEOUT_FALLBACK)"
+#~ "\\n──────────────────────────────────────────────────────────\\nComando "
+#~ "alternativo (fallback) offline veloce eseguito se CHECK_CMD supera il "
+#~ "timeout di 15 secondi.\\n\\n• Esempio (Arch): $REQUIRES_CMD -Qu"
+
+#~ msgid ""
+#~ "📦 Helper Dependency (CHECK_DEP_BIN / CHECK_DEP_INSTALL_CMD)"
+#~ "\\n────────────────────────────────────────────────────────────\\nOptional "
+#~ "helper binary required by CHECK_CMD (e.g. checkupdates from pacman-"
+#~ "contrib) and the command to auto-install it if missing."
+#~ msgstr ""
+#~ "📦 Dipendenza helper (CHECK_DEP_BIN / CHECK_DEP_INSTALL_CMD)"
+#~ "\\n────────────────────────────────────────────────────────────\\nBinario "
+#~ "helper facoltativo richiesto da CHECK_CMD (es. checkupdates da pacman-"
+#~ "contrib) e comando per installarlo automaticamente se mancante."
+
+#~ msgid ""
+#~ "🆔 Post-Update Message ID (POST_UPDATE_MSG_ID)"
+#~ "\\n─────────────────────────────────────────────\\nUnique identifier for "
+#~ "this post-update notification message to allow dismissing or tracking."
+#~ msgstr ""
+#~ "🆔 ID messaggio post-aggiornamento (POST_UPDATE_MSG_ID)"
+#~ "\\n───────────────────────────────────────────────────────\\nIdentificatore "
+#~ "univoco per questo messaggio di notifica post-aggiornamento, utile per "
+#~ "nasconderlo o tracciarlo."
+
+#~ msgid ""
+#~ "Create New Category / Group\\n───────────────────────────\\n• Only the "
+#~ "highest-priority available tool in a group runs (others act as fallbacks)."
+#~ msgstr ""
+#~ "Crea nuova categoria / gruppo\\n─────────────────────────────\\n• Viene "
+#~ "eseguito solo lo strumento disponibile con la priorità più alta nel "
+#~ "gruppo (gli altri fungono da fallback)."
+
+#~ msgid ""
+#~ "Standalone Manager\\n──────────────────\\n• Runs independently alongside "
+#~ "all other managers."
+#~ msgstr ""
+#~ "Gestore autonomo\\n────────────────\\n• Viene eseguito indipendentemente "
+#~ "insieme a tutti gli altri gestori."
+
+#~ msgid ""
+#~ "Create New Category / Group\\n───────────────────────────\\n• Creates a "
+#~ "new mutually-exclusive category."
+#~ msgstr ""
+#~ "Crea nuova categoria / gruppo\\n─────────────────────────────\\n• Crea "
+#~ "una nuova categoria mutuamente esclusiva."
+
+#~ msgid ""
+#~ "📦 Standalone Managers\\n──────────────────────\\nThese managers run "
+#~ "independently and do not compete with any group."
+#~ msgstr ""
+#~ "📦 Gestori autonomi\\n───────────────────\\nQuesti gestori vengono "
+#~ "eseguiti indipendentemente e non competono con nessun gruppo."
+
+#~ msgid "⚡ Actions\\n──────────\\nCommon management options."
+#~ msgstr "⚡ Azioni\\n─────────\\nOpzioni di gestione comuni."
+
+#~ msgid "🔙 Back\\n───────\\nReturn to the configuration menu."
+#~ msgstr "🔙 Indietro\\n───────────\\nTorna al menu di configurazione."

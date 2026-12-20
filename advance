@@ -18,8 +18,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # ==============================================================================
 
-VERSION="0.15.1"
-BUILD="138"
+# shellcheck disable=SC2034
+VERSION="0.16.0"
+# shellcheck disable=SC2034
+BUILD="140"
 
 # Auto-detect source directory (handles symlinks seamlessly)
 detect_source_dir() {
@@ -27,9 +29,11 @@ detect_source_dir() {
     [[ "$raw" != */* ]] && raw="$(command -v "$raw" 2>/dev/null || echo "$raw")"
     local script_path
     script_path="$(readlink -f "$raw" 2>/dev/null || echo "$raw")"
-    local script_dir
-    script_dir="$(dirname "$script_path")"
-    if git -C "$script_dir" rev-parse --show-toplevel >/dev/null 2>&1; then
+    local script_dir="${script_path%/*}"
+    [[ "$script_dir" == "$script_path" ]] && script_dir="."
+    if [[ -d "$script_dir/lib" ]]; then
+        SOURCE_DIR="$script_dir"
+    elif git -C "$script_dir" rev-parse --show-toplevel >/dev/null 2>&1; then
         SOURCE_DIR="$(git -C "$script_dir" rev-parse --show-toplevel)"
     else
         SOURCE_DIR="$script_dir"
@@ -69,8 +73,9 @@ fi
 unset _adv_data_dir
 
 # Load core modules in dependency order
-source "$LIB_DIR/core.sh"
 source "$LIB_DIR/xdg.sh"
+source "$LIB_DIR/i18n.sh"
+source "$LIB_DIR/core.sh"
 source "$LIB_DIR/config.sh"
 source "$LIB_DIR/plugins.sh"
 source "$LIB_DIR/groups.sh"

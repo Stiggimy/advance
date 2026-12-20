@@ -179,6 +179,7 @@ System packages, snapshots, and any external repository folders are never touche
 | `-ex, --exclude <pkg>` | Exclude a package from updates for this run (repeatable) |
 | `-st, --stall-timeout <dur>` | Freeze-detection timeout before prompting (e.g. `3m`, `180s`, `0` to disable) |
 | `-i, --interactive` | Force manual confirmation mode for all managers |
+| `-L, --lang <code\|auto>` | Select interface language (`en`, `it`, or `auto`; overrides `ADVANCE_LANG`/`UI_LANG`) |
 | `-c, --changelog [ver]` | View release notes or open interactive release browser |
 | `-U, --self-update, --selfupdate` | Update Advance and Checkpoint (add `-r`/`--repair` to repair installation) |
 | `-v, --verbose, --debug` | Enable detailed debug logs |
@@ -259,6 +260,8 @@ Advance follows the [XDG Base Directory specification](https://specifications.fr
 
 | Purpose | Default location | Override |
 |---|---|---|
+| Interface language | System locale (`auto`) | `-L`/`--lang`, `ADVANCE_LANG`, `UI_LANG` |
+| Translation catalogs | `$XDG_DATA_HOME/advance/locale` | `ADVANCE_LOCALE_DIR` |
 | Configuration | `~/.config/advance/` | `XDG_CONFIG_HOME` / `ADVANCE_CONFIG_DIR` |
 | Catalog & libraries | `~/.local/share/advance/` | `XDG_DATA_HOME` / `ADVANCE_DATA_DIR` |
 | Persistent state (dismissed tips & wizard drafts) | `~/.local/state/advance/` | `XDG_STATE_HOME` / `ADVANCE_STATE_DIR` |

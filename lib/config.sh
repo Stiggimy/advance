@@ -10,10 +10,11 @@
 USE_COLOR=true; USE_EMOJI=true
 ALWAYS_PRE_SNAP=true; ALWAYS_POST_SNAP=true; ALWAYS_CLEANUP=true
 ALWAYS_KEEP_PRE=false; ALWAYS_KEEP_POST=false; DEFAULTS=""
+# shellcheck disable=SC2034
 VERBOSE=false; AUTO_RETRIES=1; INFINITE_RETRIES=false
 SNAP_MIN_AGE=10m; EXCLUDE_PACKAGES=""
 AUTO_CONFIRM=true; SKIP_CHECKPOINT_WARNING=false; SELF_UPDATE_CHECK="prompt"
-STALL_TIMEOUT=0
+STALL_TIMEOUT=0; UI_LANG="auto"
 declare -A GROUP_ENABLED
 declare -A GROUP_PRIORITY
 
@@ -43,9 +44,11 @@ load_config() {
             SKIP_CHECKPOINT_WARNING) SKIP_CHECKPOINT_WARNING="$value" ;;
             SELF_UPDATE_CHECK) SELF_UPDATE_CHECK="$value" ;;
             STALL_TIMEOUT) STALL_TIMEOUT="$value" ;;
+            UI_LANG) UI_LANG="$value" ;;
         esac
     done < "$CONFIG_FILE"
     : "${SELF_UPDATE_CHECK:=prompt}"
+    : "${UI_LANG:=auto}"
 }
 
 save_config() {
@@ -68,6 +71,7 @@ save_config() {
         echo "SKIP_CHECKPOINT_WARNING=$SKIP_CHECKPOINT_WARNING"
         echo "SELF_UPDATE_CHECK=$SELF_UPDATE_CHECK"
         echo "STALL_TIMEOUT=$STALL_TIMEOUT"
+        echo "UI_LANG=$UI_LANG"
         # Write group toggles (sorted so the file stays stable between saves)
         local grp
         while IFS= read -r grp; do
@@ -105,14 +109,14 @@ show_message() {
     [[ -f "$dismissed_file" ]] && grep -qxF "$id" "$dismissed_file" && return
     echo -e "\n${C_BLUE}${C_BOLD}💡 $text${C_RESET}"
     if [[ -t 0 ]]; then
-        echo -e "   ${C_CYAN}(Press D to dismiss permanently, Enter to continue)${C_RESET}"
+        echo -e "   ${C_CYAN}$(t "(Press D to dismiss permanently, Enter to continue)")${C_RESET}"
         local response=""
         read -r -n 1 -s response
         echo ""
         if [[ "$response" =~ [Dd] ]]; then
             mkdir -p "$(dirname "$dismissed_file")"
             echo "$id" >> "$dismissed_file"
-            ui_ok "Tip dismissed permanently."
+            ui_ok "$(t "Tip dismissed permanently.")"
         fi
     fi
 }

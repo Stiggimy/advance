@@ -32,7 +32,7 @@ do_update() {
 
     cleanup_held_packages() {
         if [[ ${#held_pkgs[@]} -gt 0 && -n "$current_unhold_cmd" ]]; then
-            ui_warn "Releasing package holds..."
+            ui_warn "$(t "Releasing package holds...")"
             for pkg in "${held_pkgs[@]}"; do
                 local cur_unhold="${current_unhold_cmd//\$PKG/$pkg}"
                 eval "$cur_unhold" >/dev/null 2>&1 || true
@@ -73,16 +73,16 @@ do_update() {
         cat_dir=$(get_catalog_dir)
 
         if [[ -z "$cat_dir" || ! -d "$cat_dir" ]]; then
-            ui_error "Catalog directory not found."
+            ui_error "$(t "Catalog directory not found.")"
             return 1
         fi
 
         case "$action" in
             list)
-                echo -e "${C_BOLD}Advance Official Catalog:${C_RESET}"
-                echo -e "Catalog directory: ${C_CYAN}$cat_dir${C_RESET}\n"
-                printf "%-18s %-12s %-8s %s\n" "MANAGER" "GROUP" "PRIORITY" "STATUS"
-                echo "───────────────────────────────────────────────────────────────────────────"
+                echo -e "${C_BOLD}$(t "Advance Official Catalog:")${C_RESET}"
+                echo -e "$(tf "Catalog directory: %s" "${C_CYAN}${cat_dir}${C_RESET}")\n"
+                printf "%-18s %-12s %-8s %s\n" "$(t "MANAGER")" "$(t "GROUP")" "$(t "PRIORITY")" "$(t "STATUS")"
+                ui_rule 75
                 while IFS= read -r conf; do
                     [[ ! -f "$conf" ]] && continue
                     local fname="${conf##*/}"
@@ -101,23 +101,23 @@ do_update() {
 
                     if [[ -e "$enrolled_file" ]]; then
                         if [[ -L "$enrolled_file" ]]; then
-                            status_str="${C_GREEN}Active (Enrolled via catalog)${C_RESET}"
+                            status_str="${C_GREEN}$(t "Active (Enrolled via catalog)")${C_RESET}"
                         else
-                            status_str="${C_GREEN}Active (Custom / User modified)${C_RESET}"
+                            status_str="${C_GREEN}$(t "Active (Custom / User modified)")${C_RESET}"
                         fi
                     elif probe_manager "$conf"; then
-                        status_str="${C_CYAN}Available on system (Not enrolled)${C_RESET}"
+                        status_str="${C_CYAN}$(t "Available on system (Not enrolled)")${C_RESET}"
                     else
-                        status_str="${C_DIM}Not installed on system${C_RESET}"
+                        status_str="${C_DIM}$(t "Not installed on system")${C_RESET}"
                     fi
 
-                    printf "%-18s %-12s %-8s %b\n" "${mname:-$fname}" "${gname:-standalone}" "${pri:-0}" "$status_str"
+                    printf "%-18s %-12s %-8s %b\n" "${mname:-$fname}" "${gname:-$(t "standalone")}" "${pri:-0}" "$status_str"
                 done < <(find "$cat_dir" -type f -name "*.conf" | sort)
                 echo ""
-                echo "Tip: Run 'advance catalog scan' to auto-enroll all available managers."
+                printf '%s\n' "$(t "Tip: Run 'advance catalog scan' to auto-enroll all available managers.")"
                 ;;
             scan)
-                ui_info "Probing system for catalog tools..."
+                ui_info "$(t "Probing system for catalog tools...")"
                 local before_count
                 before_count=$(find "$CUSTOM_DIR" -type l 2>/dev/null | wc -l)
                 auto_enroll_catalog false
@@ -125,20 +125,20 @@ do_update() {
                 after_count=$(find "$CUSTOM_DIR" -type l 2>/dev/null | wc -l)
                 local diff=$((after_count - before_count))
                 if [[ $diff -gt 0 ]]; then
-                    ui_ok "Successfully enrolled $diff new manager(s)."
+                    ui_ok "$(tf "Successfully enrolled %s new manager(s)." "$diff")"
                 else
-                    ui_info "No new available catalog tools detected."
+                    ui_info "$(t "No new available catalog tools detected.")"
                 fi
                 ;;
             enroll|add)
                 if [[ -z "$target" ]]; then
-                    ui_error "Usage: advance catalog enroll <manager_name_or_file>"
+                    ui_error "$(t "Usage: advance catalog enroll <manager_name_or_file>")"
                     return 1
                 fi
                 local match
                 match=$(find "$cat_dir" -iname "${target}*.conf" 2>/dev/null | head -n 1)
                 if [[ -z "$match" ]]; then
-                    ui_error "Manager '$target' not found in catalog."
+                    ui_error "$(tf "Manager '%s' not found in catalog." "$target")"
                     return 1
                 fi
                 local fname="${match##*/}"
@@ -149,32 +149,65 @@ do_update() {
                 [[ -z "$gname" ]] && dest="$CUSTOM_DIR/$fname"
                 mkdir -p "$(dirname "$dest")"
                 ln -sf "$match" "$dest"
-                ui_ok "Enrolled: $fname -> $dest"
+                ui_ok "$(tf "Enrolled: %s -> %s" "$fname" "$dest")"
                 ;;
             remove|disable)
                 if [[ -z "$target" ]]; then
-                    ui_error "Usage: advance catalog remove <manager_name_or_file>"
+                    ui_error "$(t "Usage: advance catalog remove <manager_name_or_file>")"
                     return 1
                 fi
                 local match
                 match=$(find "$CUSTOM_DIR" -iname "${target}*.conf" 2>/dev/null | head -n 1)
                 if [[ -z "$match" ]]; then
-                    ui_error "Manager '$target' not found in active managers ($CUSTOM_DIR)."
+                    ui_error "$(tf "Manager '%s' not found in active managers (%s)." "$target" "$CUSTOM_DIR")"
                     return 1
                 fi
                 rm -f "$match"
-                ui_ok "Removed from active managers: $match"
+                ui_ok "$(tf "Removed from active managers: %s" "$match")"
                 ;;
             *)
-                echo "Usage: advance catalog [list | scan | enroll <mgr> | remove <mgr>]"
+                printf '%s\n' "$(t "Usage: advance catalog [list | scan | enroll <mgr> | remove <mgr>]")"
                 ;;
         esac
     }
 
-    load_config; setup_colors; load_custom_managers
-    if [[ "$1" == "catalog" ]]; then catalog_cli "$2" "$3"; return $?; fi
+    local _cli_lang=""
+    local -a _filtered_args=()
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -L|--lang)
+                if [[ -n "${2:-}" && "$2" != -* ]]; then
+                    _cli_lang="$2"; shift 2
+                else
+                    ui_error "$(t "Flag -L/--lang requires a language code (e.g. en, it, auto).")"; exit 1
+                fi ;;
+            --lang=*)
+                _cli_lang="${1#*=}"; shift ;;
+            *)
+                _filtered_args+=("$1"); shift ;;
+        esac
+    done
+    set -- "${_filtered_args[@]}"
+
+    _MANAGERS_LOADED=false
+    _ensure_managers_loaded() {
+        [[ "$_MANAGERS_LOADED" == true ]] && return 0
+        load_custom_managers
+        _MANAGERS_LOADED=true
+    }
+
+    load_config; i18n_init "$_cli_lang"; setup_colors
+    if [[ -n "$_cli_lang" ]]; then
+        export CHECKPOINT_LANG="$_cli_lang"
+    elif [[ -n "${ADVANCE_LANG:-}" ]]; then
+        export CHECKPOINT_LANG="$ADVANCE_LANG"
+    elif [[ -n "${UI_LANG:-}" && "$UI_LANG" != "auto" ]]; then
+        export CHECKPOINT_LANG="$UI_LANG"
+    fi
+    if [[ "$1" == "catalog" ]]; then _ensure_managers_loaded; catalog_cli "$2" "$3"; return $?; fi
     if [[ "$1" == "changelog" ]]; then show_changelog "$2"; return $?; fi
     if [[ "$1" == "config" ]]; then
+        _ensure_managers_loaded
         ensure_menu_loaded
         if [[ "$2" == "export" ]]; then config_export "$3"; return 0;
         elif [[ "$2" == "import" ]]; then config_import "$3"; return 0;
@@ -190,8 +223,8 @@ do_update() {
         if [[ -x "$SOURCE_DIR/uninstall.sh" ]]; then
             exec "$SOURCE_DIR/uninstall.sh" "$@"
         else
-            ui_error "No uninstaller found in $SOURCE_DIR."
-            ui_info "This copy of Advance was installed by a package manager; remove it with your system package manager instead."
+            ui_error "$(tf "No uninstaller found in %s." "$SOURCE_DIR")"
+            ui_info "$(t "This copy of Advance was installed by a package manager; remove it with your system package manager instead.")"
             exit 1
         fi
     fi
@@ -241,19 +274,19 @@ do_update() {
             -o|--only)
                 if [[ -n "$2" && "$2" != -* ]]; then
                     only_managers+=("$2"); only=true; shift 2
-                else ui_error "Flag --only requires a manager name."; exit 1; fi ;;
+                else ui_error "$(t "Flag --only requires a manager name.")"; exit 1; fi ;;
             -og|--only-group)
                 if [[ -n "$2" && "$2" != -* ]]; then
                     only_groups+=("$2"); only=true; shift 2
-                else ui_error "Flag --only-group requires a group name."; exit 1; fi ;;
+                else ui_error "$(t "Flag --only-group requires a group name.")"; exit 1; fi ;;
             -n|--no)
                 if [[ -n "$2" && "$2" != -* ]]; then
                     skip_managers+=("$2"); shift 2
-                else ui_error "Flag --no requires a manager name."; exit 1; fi ;;
+                else ui_error "$(t "Flag --no requires a manager name.")"; exit 1; fi ;;
             -ng|--no-group)
                 if [[ -n "$2" && "$2" != -* ]]; then
                     skip_groups+=("$2"); shift 2
-                else ui_error "Flag --no-group requires a group name."; exit 1; fi ;;
+                else ui_error "$(t "Flag --no-group requires a group name.")"; exit 1; fi ;;
             # Phase controls
             -ch|--check) check_only=true; shift ;;
             -oprs|--only-pre-snapshot) only_pre=true; do_pre=true; shift ;;
@@ -267,15 +300,15 @@ do_update() {
             -kprs|--keep-pre-snapshot) keep_pre=true; shift ;;
             -ks|--keep-snapshot) keep_post=true; shift ;;
             -fd|--force-delete) force_del=true; shift ;;
-            -k|--keep) if [[ "$2" =~ ^[0-9]+$ ]]; then limit="$2"; shift 2; else ui_error "Flag -k requires a number."; exit 1; fi ;;
+            -k|--keep) if [[ "$2" =~ ^[0-9]+$ ]]; then limit="$2"; shift 2; else ui_error "$(t "Flag -k requires a number.")"; exit 1; fi ;;
             -ex|--exclude)
                 if [[ -n "$2" && "$2" != -* ]]; then
                     cli_excludes+=("$2"); shift 2
-                else ui_error "Flag --exclude requires a package name."; exit 1; fi ;;
+                else ui_error "$(t "Flag --exclude requires a package name.")"; exit 1; fi ;;
             -ef|--extra-flag)
                 if [[ -n "$2" && "$2" != -* ]]; then
                     if [[ "$2" != *:* ]]; then
-                        ui_error "Flag $1 requires format <manager:flag> (e.g. yay:--devel)."
+                        ui_error "$(tf "Flag %s requires format <manager:flag> (e.g. yay:--devel)." "$1")"
                         exit 1
                     fi
                     local ef_mgr="${2%%:*}"
@@ -288,7 +321,7 @@ do_update() {
                     fi
                     shift 2
                 else
-                    ui_error "Flag $1 requires an argument <manager:flag>."
+                    ui_error "$(tf "Flag %s requires an argument <manager:flag>." "$1")"
                     exit 1
                 fi ;;
             -nef|--no-extra-flags)
@@ -298,7 +331,7 @@ do_update() {
                     cli_extra_flags[$nef_key]=""
                     shift 2
                 else
-                    ui_error "Flag $1 requires a manager name."
+                    ui_error "$(tf "Flag %s requires a manager name." "$1")"
                     exit 1
                 fi ;;
             -st|--stall-timeout)
@@ -306,10 +339,18 @@ do_update() {
                     cli_stall_timeout=$(parse_duration "$2")
                     shift 2
                 else
-                    ui_error "Flag $1 requires a duration argument (e.g. 180s, 3m, 0 to disable)."
+                    ui_error "$(tf "Flag %s requires a duration argument (e.g. 180s, 3m, 0 to disable)." "$1")"
                     exit 1
                 fi ;;
             -i|--interactive) is_interactive=true; shift ;;
+            -L|--lang)
+                if [[ -n "${2:-}" && "$2" != -* ]]; then
+                    _cli_lang="$2"; i18n_init "$_cli_lang"; shift 2
+                else
+                    ui_error "$(t "Flag -L/--lang requires a language code (e.g. en, it, auto).")"; exit 1
+                fi ;;
+            --lang=*)
+                _cli_lang="${1#*=}"; i18n_init "$_cli_lang"; shift ;;
             -v|--verbose|--debug) VERBOSE=true; shift ;;
             -V|--version)
                 cat <<EOF
@@ -335,70 +376,73 @@ EOF
                 fi ;;
             -h|--help)
                 echo -e "${C_YELLOW}${C_BOLD}Advance v$VERSION${BUILD:+ (build $BUILD)}${C_RESET}"
-                echo -e "Usage: ${C_GREEN}advance [OPTIONS] [SUBCOMMAND]${C_RESET}"
+                echo -e "$(t "Usage:") ${C_GREEN}advance [OPTIONS] [SUBCOMMAND]${C_RESET}"
                 echo ""
-                echo -e "${C_BOLD}Modes:${C_RESET}"
-                print_help_entry "🔍" "$C_CYAN" "-ch,   --check" "Check for updates only. Add -v to list packages. No sudo required."
+                echo -e "${C_BOLD}$(t "Modes:")${C_RESET}"
+                print_help_entry "🔍" "$C_CYAN" "-ch,   --check" "$(t "Check for updates only. Add -v to list packages. No sudo required.")"
                 echo ""
-                echo -e "${C_BOLD}Target Selection:${C_RESET}"
-                print_help_entry "🎯" "$C_CYAN" "-o,    --only <manager>" "Only run this manager (repeatable)."
-                print_help_entry "🎯" "$C_CYAN" "-og,   --only-group <group>" "Only run this group (repeatable)."
-                print_help_entry "🚫" "$C_RED"  "-n,    --no <manager>" "Skip this manager (repeatable)."
-                print_help_entry "🚫" "$C_RED"  "-ng,   --no-group <group>" "Skip this group (repeatable)."
+                echo -e "${C_BOLD}$(t "Target Selection:")${C_RESET}"
+                print_help_entry "🎯" "$C_CYAN" "-o,    --only <manager>" "$(t "Only run this manager (repeatable).")"
+                print_help_entry "🎯" "$C_CYAN" "-og,   --only-group <group>" "$(t "Only run this group (repeatable).")"
+                print_help_entry "🚫" "$C_RED"  "-n,    --no <manager>" "$(t "Skip this manager (repeatable).")"
+                print_help_entry "🚫" "$C_RED"  "-ng,   --no-group <group>" "$(t "Skip this group (repeatable).")"
                 echo ""
-                echo -e "${C_BOLD}Phase Control:${C_RESET}"
-                print_help_entry "📸" "$C_CYAN" "-oprs, --only-pre-snapshot" "Create pre-snapshot only."
-                print_help_entry "📸" "$C_CYAN" "-ops,  --only-post-snapshot" "Create post-snapshot only."
-                print_help_entry "🚫" "$C_RED"  "-nprs, --no-pre-snapshot" "Skip pre-snapshot."
-                print_help_entry "🚫" "$C_RED"  "-ns,   --no-snapshot" "Skip post-snapshot."
-                print_help_entry "🚫" "$C_RED"  "-nc,   --no-cleanup" "Skip snapshot cleanup."
+                echo -e "${C_BOLD}$(t "Phase Control:")${C_RESET}"
+                print_help_entry "📸" "$C_CYAN" "-oprs, --only-pre-snapshot" "$(t "Create pre-snapshot only.")"
+                print_help_entry "📸" "$C_CYAN" "-ops,  --only-post-snapshot" "$(t "Create post-snapshot only.")"
+                print_help_entry "🚫" "$C_RED"  "-nprs, --no-pre-snapshot" "$(t "Skip pre-snapshot.")"
+                print_help_entry "🚫" "$C_RED"  "-ns,   --no-snapshot" "$(t "Skip post-snapshot.")"
+                print_help_entry "🚫" "$C_RED"  "-nc,   --no-cleanup" "$(t "Skip snapshot cleanup.")"
                 echo ""
-                echo -e "${C_BOLD}Snapshot Modifiers:${C_RESET}"
-                print_help_entry "⚡" "$C_PURP" "-fprs, --force-pre-snapshot" "Force pre-snapshot (ignore age)."
-                print_help_entry "⚡" "$C_PURP" "-fs,   --force-snapshot" "Force post-snapshot."
-                print_help_entry "🔒" "$C_PURP" "-kprs, --keep-pre-snapshot" "Mark pre-snapshot as [KEEP]."
-                print_help_entry "🔒" "$C_PURP" "-ks,   --keep-snapshot" "Mark post-snapshot as [KEEP]."
-                print_help_entry "🔥" "$C_PURP" "-fd,   --force-delete" "Delete [KEEP] snapshots during cleanup."
-                print_help_entry "🔟" "$C_PURP" "-k,    --keep <N>" "Override snapshot retention limit."
+                echo -e "${C_BOLD}$(t "Snapshot Modifiers:")${C_RESET}"
+                print_help_entry "⚡" "$C_PURP" "-fprs, --force-pre-snapshot" "$(t "Force pre-snapshot (ignore age).")"
+                print_help_entry "⚡" "$C_PURP" "-fs,   --force-snapshot" "$(t "Force post-snapshot.")"
+                print_help_entry "🔒" "$C_PURP" "-kprs, --keep-pre-snapshot" "$(t "Mark pre-snapshot as [KEEP].")"
+                print_help_entry "🔒" "$C_PURP" "-ks,   --keep-snapshot" "$(t "Mark post-snapshot as [KEEP].")"
+                print_help_entry "🔥" "$C_PURP" "-fd,   --force-delete" "$(t "Delete [KEEP] snapshots during cleanup.")"
+                print_help_entry "🔟" "$C_PURP" "-k,    --keep <N>" "$(t "Override snapshot retention limit.")"
                 echo ""
-                echo -e "${C_BOLD}Update Modifiers:${C_RESET}"
-                print_help_entry "🚩" "$C_PURP" "-ef,   --extra-flag <mgr:flag>" "Append extra flag to manager for this run (repeatable)."
-                print_help_entry "🚫" "$C_RED"  "-nef,  --no-extra-flags <mgr>" "Clear extra flags for manager for this run (repeatable)."
-                print_help_entry "🚫" "$C_PURP" "-ex,   --exclude <pkg>" "Exclude package from system updates (repeatable)."
-                print_help_entry "⏱️" "$C_PURP" "-st,   --stall-timeout <dur>" "Watchdog inactivity timeout before stall prompt (e.g. 3m, 180s, 0)."
-                print_help_entry "🙋" "$C_PURP" "-i,    --interactive" "Force manual confirmation mode for all managers."
+                echo -e "${C_BOLD}$(t "Update Modifiers:")${C_RESET}"
+                print_help_entry "🚩" "$C_PURP" "-ef,   --extra-flag <mgr:flag>" "$(t "Append extra flag to manager for this run (repeatable).")"
+                print_help_entry "🚫" "$C_RED"  "-nef,  --no-extra-flags <mgr>" "$(t "Clear extra flags for manager for this run (repeatable).")"
+                print_help_entry "🚫" "$C_PURP" "-ex,   --exclude <pkg>" "$(t "Exclude package from system updates (repeatable).")"
+                print_help_entry "⏱️" "$C_PURP" "-st,   --stall-timeout <dur>" "$(t "Watchdog inactivity timeout before stall prompt (e.g. 3m, 180s, 0).")"
+                print_help_entry "🙋" "$C_PURP" "-i,    --interactive" "$(t "Force manual confirmation mode for all managers.")"
                 echo ""
-                echo -e "${C_BOLD}General:${C_RESET}"
-                print_help_entry "🔄" "$C_PURP" "-U,    --self-update, --selfupdate" "Update Advance and Checkpoint suite (add -r/--repair to repair install)."
-                print_help_entry "📜" "$C_PURP" "-c,    --changelog [ver]" "View release notes or open FZF browser."
-                print_help_entry "ℹ️" "$C_PURP" "-V,    --version" "Print version and exit."
-                print_help_entry "🔍" "$C_PURP" "-v,    --verbose, --debug" "Enable debug logs."
-                print_help_entry "❓" "$C_PURP" "-h,    --help" "Display this help and exit."
+                echo -e "${C_BOLD}$(t "General:")${C_RESET}"
+                print_help_entry "🌐" "$C_PURP" "-L,    --lang <code|auto>" "$(t "Set UI language (e.g. en, it, auto).")"
+                print_help_entry "🔄" "$C_PURP" "-U,    --self-update, --selfupdate" "$(t "Update Advance and Checkpoint suite (add -r/--repair to repair install).")"
+                print_help_entry "📜" "$C_PURP" "-c,    --changelog [ver]" "$(t "View release notes or open FZF browser.")"
+                print_help_entry "ℹ️" "$C_PURP" "-V,    --version" "$(t "Print version and exit.")"
+                print_help_entry "🔍" "$C_PURP" "-v,    --verbose, --debug" "$(t "Enable debug logs.")"
+                print_help_entry "❓" "$C_PURP" "-h,    --help" "$(t "Display this help and exit.")"
                 echo ""
-                echo -e "${C_BOLD}Subcommands:${C_RESET}"
-                print_help_entry "⚙️" "$C_GREEN" "config" "Interactive settings menu."
-                print_help_entry "📦" "$C_GREEN" "config export [mgr|-a|--all]" "Export package manager configuration."
-                print_help_entry "📥" "$C_GREEN" "config import <file|url>" "Import package manager configuration."
-                print_help_entry "📚" "$C_GREEN" "catalog" "Official manager recipes catalog."
-                print_help_entry "📋" "$C_GREEN" "catalog list" "List catalog managers and enrollment status."
-                print_help_entry "🔍" "$C_GREEN" "catalog scan" "Scan system and auto-enroll available tools."
-                print_help_entry "➕" "$C_GREEN" "catalog enroll <mgr>" "Enroll a manager from the catalog."
-                print_help_entry "➖" "$C_GREEN" "catalog remove <mgr>" "Remove an enrolled manager."
-                print_help_entry "📜" "$C_GREEN" "changelog [version]" "View changelog or open interactive release notes browser."
-                print_help_entry "📅" "$C_GREEN" "schedule" "Configure background auto-updates."
-                print_help_entry "🔄" "$C_GREEN" "self-update [-r|--repair]" "Update the tool suite (or repair per-user install)."
-                print_help_entry "🗑️" "$C_GREEN" "uninstall [OPTIONS]" "Uninstall per-user Advance installation (see --help)."
+                echo -e "${C_BOLD}$(t "Subcommands:")${C_RESET}"
+                print_help_entry "⚙️" "$C_GREEN" "config" "$(t "Interactive settings menu.")"
+                print_help_entry "📦" "$C_GREEN" "config export [mgr|-a|--all]" "$(t "Export package manager configuration.")"
+                print_help_entry "📥" "$C_GREEN" "config import <file|url>" "$(t "Import package manager configuration.")"
+                print_help_entry "📚" "$C_GREEN" "catalog" "$(t "Official manager recipes catalog.")"
+                print_help_entry "📋" "$C_GREEN" "catalog list" "$(t "List catalog managers and enrollment status.")"
+                print_help_entry "🔍" "$C_GREEN" "catalog scan" "$(t "Scan system and auto-enroll available tools.")"
+                print_help_entry "➕" "$C_GREEN" "catalog enroll <mgr>" "$(t "Enroll a manager from the catalog.")"
+                print_help_entry "➖" "$C_GREEN" "catalog remove <mgr>" "$(t "Remove an enrolled manager.")"
+                print_help_entry "📜" "$C_GREEN" "changelog [version]" "$(t "View changelog or open interactive release notes browser.")"
+                print_help_entry "📅" "$C_GREEN" "schedule" "$(t "Configure background auto-updates.")"
+                print_help_entry "🔄" "$C_GREEN" "self-update [-r|--repair]" "$(t "Update the tool suite (or repair per-user install).")"
+                print_help_entry "🗑️" "$C_GREEN" "uninstall [OPTIONS]" "$(t "Uninstall per-user Advance installation (see --help).")"
                 echo ""
-                echo -e "${C_BOLD}Groups:${C_RESET}"
-                echo -e "  Managers are organized in directories under $(tilde_path "$CUSTOM_DIR")/."
-                echo -e "  Each subdirectory is a group. Groups execute in order of group priority"
-                echo -e "  (default: system 100, others 50; configurable in 'advance config')."
-                echo -e "  Within each group, only the highest-priority available manager runs."
-                echo -e "  Loose .conf files are standalone (always run if enabled)."
+                echo -e "${C_BOLD}$(t "Groups:")${C_RESET}"
+                echo -e "  $(tf "Managers are organized in directories under %s/." "$(tilde_path "$CUSTOM_DIR")")"
+                echo -e "  $(t "Each subdirectory is a group. Groups execute in order of group priority")"
+                echo -e "  $(t "(default: system 100, others 50; configurable in 'advance config').")"
+                echo -e "  $(t "Within each group, only the highest-priority available manager runs.")"
+                echo -e "  $(t "Loose .conf files are standalone (always run if enabled).")"
                 return 0 ;;
-            *) ui_error "Unknown option: $1"; exit 1 ;;
+            *) ui_error "$(tf "Unknown option: %s" "$1")"; exit 1 ;;
         esac
     done
+
+    _ensure_managers_loaded
 
     # --- Build run_custom[] based on enabled state, then apply targeting ---
     local run_custom=()
@@ -413,6 +457,7 @@ EOF
             run_custom[$i]=false
             mgr_status[$i]="disabled"
         fi
+        # shellcheck disable=SC2034
         standby_custom[$i]=false
         is_explicit_only[$i]=false
         [[ -z "${mgr_status[$i]}" ]] && mgr_status[$i]=""
@@ -441,6 +486,7 @@ EOF
             for ((i=0; i<${#CUSTOM_NAMES[@]}; i++)); do
                 if [[ "${CUSTOM_NAMES[$i],,}" == "${target,,}" && "${CUSTOM_ENABLEDS[$i]}" == "true" ]]; then
                     run_custom[$i]=true
+                    # shellcheck disable=SC2034
                     is_explicit_only[$i]=true
                 fi
             done
@@ -484,17 +530,17 @@ EOF
     if [[ "$needs_network" == true ]]; then
         if ! check_connectivity; then
             if [[ "$check_only" == true ]]; then
-                ui_error "Offline — cannot check for remote updates."
+                ui_error "$(t "Offline — cannot check for remote updates.")"
                 exit 1
             else
-                ui_error "No internet connection detected.\n         Cannot check for or download updates.\n         Verify your network and try again."
+                ui_error "$(t "No internet connection detected.\n         Cannot check for or download updates.\n         Verify your network and try again.")"
                 exit 1
             fi
         fi
     fi
 
-    ui_info "System: $DISTRO"
-    [[ "$VERBOSE" == true ]] && ui_debug "Verbose mode enabled. Version: $VERSION"
+    ui_info "$(tf "System: %s" "$DISTRO")"
+    [[ "$VERBOSE" == true ]] && ui_debug "$(tf "Verbose mode enabled. Version: %s" "$VERSION")"
 
     if [[ "$check_only" == false && ("$do_pre" == true || "$do_post" == true) ]]; then
         local cp_ready=false
@@ -515,41 +561,42 @@ EOF
                     esac
                 done <<< "$cp_check_out"
                 if [[ "$cp_group_status" == "partial" ]]; then
-                    ui_warn "Snapshot profile '${cp_profile:-default}' is partially ready (${cp_targets:-partial}). Run 'checkpoint check' for details."
+                    ui_warn "$(tf "Snapshot profile '%s' is partially ready (%s). Run 'checkpoint check' for details." "${cp_profile:-default}" "${cp_targets:-partial}")"
                 fi
             fi
         fi
 
         if [[ "$cp_ready" == false ]]; then
-            local reason="Checkpoint is not installed"
-            [[ "$cp_missing" == false ]] && reason="No snapshot backend (Snapper/Timeshift) is configured in Checkpoint"
+            local reason
+            reason="$(t "Checkpoint is not installed")"
+            [[ "$cp_missing" == false ]] && reason="$(t "No snapshot backend (Snapper/Timeshift) is configured in Checkpoint")"
             if [[ "$SKIP_CHECKPOINT_WARNING" == true ]]; then
                 do_pre=false; do_post=false
-                ui_info "Snapshots disabled ($reason). Run 'advance config' to change."
+                ui_info "$(tf "Snapshots disabled (%s). Run 'advance config' to change." "$reason")"
             else
-                request_attention "Snapshots unavailable."
-                ui_warn "$reason — snapshots are disabled."
-                echo -e "   Snapshots let you roll back if an update breaks your system.\n"
-                echo -e "  [${C_GREEN}Y${C_RESET}] Yes, proceed without snapshots (this time only)"
-                echo -e "  [${C_CYAN}D${C_RESET}] Don't ask again (always proceed without asking)"
-                echo -e "  [${C_RED}N${C_RESET}] No, abort update\n"
-                echo -n -e "${C_BOLD}Choice [y/d/N]: ${C_RESET}"
+                request_attention "$(t "Snapshots unavailable.")"
+                ui_warn "$(tf "%s — snapshots are disabled." "$reason")"
+                echo -e "   $(t "Snapshots let you roll back if an update breaks your system.")\n"
+                echo -e "  [${C_GREEN}Y${C_RESET}] $(t "Yes, proceed without snapshots (this time only)")"
+                echo -e "  [${C_CYAN}D${C_RESET}] $(t "Don't ask again (always proceed without asking)")"
+                echo -e "  [${C_RED}N${C_RESET}] $(t "No, abort update")\n"
+                echo -n -e "${C_BOLD}$(t "Choice [y/d/N]: ")${C_RESET}"
                 read -r -n 1 cp_choice
                 echo ""
                 case "$cp_choice" in
                     [Yy])
                         close_attention
                         do_pre=false; do_post=false
-                        ui_info "Proceeding without snapshots." ;;
+                        ui_info "$(t "Proceeding without snapshots.")" ;;
                     [Dd])
                         close_attention
                         SKIP_CHECKPOINT_WARNING=true
                         save_config
                         do_pre=false; do_post=false
-                        ui_ok "Saved preference: will not ask again. Run 'advance config' to change." ;;
+                        ui_ok "$(t "Saved preference: will not ask again. Run 'advance config' to change.")" ;;
                     *)
                         close_attention
-                        ui_error "Update aborted. Configure Checkpoint to enable snapshots or choose to proceed without."
+                        ui_error "$(t "Update aborted. Configure Checkpoint to enable snapshots or choose to proceed without.")"
                         exit 1 ;;
                 esac
             fi
@@ -565,8 +612,8 @@ EOF
                 local dep_cmd="${CUSTOM_CHECK_DEP_INSTALLS[$i]}"
                 if [[ -n "$dep_bin" && -n "$dep_cmd" && -z "${_installed_dep_bins[$dep_bin]}" ]]; then
                     if ! command -v "$dep_bin" >/dev/null 2>&1; then
-                        ui_info "Installing helper dependency '$dep_bin' for ${CUSTOM_NAMES[$i]}..."
-                        sudo -n true 2>/dev/null || request_attention "Sudo required."
+                        ui_info "$(tf "Installing helper dependency '%s' for %s..." "$dep_bin" "${CUSTOM_NAMES[$i]}")"
+                        sudo -n true 2>/dev/null || request_attention "$(t "Sudo required.")"
                         eval "$dep_cmd"
                         close_attention
                     fi
@@ -594,7 +641,7 @@ EOF
     done
 
     if [[ "$has_managers_to_run" == true ]]; then
-        echo ">>> Surveying sources..."
+        echo ">>> $(t "Surveying sources...")"
         for ((i=0; i<${#CUSTOM_NAMES[@]}; i++)); do
             [[ "${run_custom[$i]}" != true ]] && continue
             local name="${CUSTOM_NAMES[$i]}"
@@ -605,7 +652,7 @@ EOF
 
             echo -n " - $name... "
             if [[ -z "$check_cmd" ]]; then
-                echo "Always runs."
+                printf '%s\n' "$(t "Always runs.")"
                 custom_has_updates[$i]=true
                 any=true
             else
@@ -625,23 +672,23 @@ EOF
 
                 if [[ $exit_code -eq 124 ]]; then
                     if [[ -n "$check_timeout_fb" ]]; then
-                        echo -n "Timeout. Fallback... "
+                        echo -n "$(t "Timeout. Fallback...") "
                         local mgr_bin="${CUSTOM_REQUIRES_CMDS[$i]}"
                         local fb_cmd="${check_timeout_fb//\$REQUIRES_CMD/$mgr_bin}"
                         out=$(eval "$fb_cmd" 2>/dev/null)
                         exit_code=$?
                     else
-                        echo "Timeout."
+                        printf '%s\n' "$(t "Timeout.")"
                     fi
                 fi
 
                 if [[ -n "$out" ]]; then
-                    echo "Update available."
+                    printf '%s\n' "$(t "Update available.")"
                     custom_has_updates[$i]=true
                     custom_check_output[$i]="$out"
                     any=true
                 elif [[ $exit_code -ne 124 ]]; then
-                    echo "Up to date."
+                    printf '%s\n' "$(t "Up to date.")"
                 fi
             fi
         done
@@ -650,8 +697,8 @@ EOF
     # --check mode: formatted summary and exit
     if [[ "$check_only" == true ]]; then
         echo ""
-        echo -e "${C_BOLD}>>> Update Check Summary:${C_RESET}"
-        echo "──────────────────────────────────"
+        echo -e "${C_BOLD}>>> $(t "Update Check Summary:")${C_RESET}"
+        ui_rule 34
         local total_pkgs=0
         local scheduled_sources=0
         for ((i=0; i<${#CUSTOM_NAMES[@]}; i++)); do
@@ -663,59 +710,61 @@ EOF
             if [[ "${custom_has_updates[$i]}" == true ]]; then
                 ((scheduled_sources++))
                 if [[ -z "${CUSTOM_CHECKS[$i]}" ]]; then
-                    printf "  $(e $emoji)%-12s %b\n" "$name:" "${C_YELLOW}Always runs${C_RESET}"
+                    printf "  $(e $emoji)%-12s %b\n" "$name:" "${C_YELLOW}$(t "Always runs")${C_RESET}"
                 else
                     local pkg_count=0
                     if [[ -n "$out" ]]; then
                         pkg_count=$(grep -c '[^[:space:]]' <<< "$out" || true)
                         total_pkgs=$((total_pkgs + pkg_count))
                     fi
-                    printf "  $(e $emoji)%-12s %b\n" "$name:" "${C_YELLOW}${pkg_count} update(s) available${C_RESET}"
+                    printf "  $(e $emoji)%-12s %b\n" "$name:" "${C_YELLOW}$(tf "%s update(s) available" "$pkg_count")${C_RESET}"
                     if [[ "$VERBOSE" == true && -n "$out" ]]; then
                         echo "$out" | sed 's/^/        /'
                         echo ""
                     fi
                 fi
             else
-                printf "  $(e $emoji)%-12s %b\n" "$name:" "${C_GREEN}Up to date${C_RESET}"
+                printf "  $(e $emoji)%-12s %b\n" "$name:" "${C_GREEN}$(t "Up to date")${C_RESET}"
             fi
         done
-        echo "──────────────────────────────────"
+        ui_rule 34
         if [[ "$any" == true ]]; then
-            local summary="${C_YELLOW}${C_BOLD}${scheduled_sources} source(s) scheduled to run"
-            [[ $total_pkgs -gt 0 ]] && summary+=", ${total_pkgs} known package update(s)"
+            local summary
+            summary="${C_YELLOW}${C_BOLD}$(tf "%s source(s) scheduled to run" "$scheduled_sources")"
+            [[ $total_pkgs -gt 0 ]] && summary+="$(tf ", %s known package update(s)" "$total_pkgs")"
             summary+=".${C_RESET}"
             echo -e "  $summary"
-            echo -e "  Run ${C_GREEN}advance${C_RESET} to apply."
+            echo -e "  $(tf "Run %s to apply." "${C_GREEN}advance${C_RESET}")"
             if [[ "$VERBOSE" != true && $total_pkgs -gt 0 ]]; then
-                echo -e "  ${C_DIM}Use ${C_CYAN}advance --check --verbose${C_RESET}${C_DIM} to see package lists.${C_RESET}"
+                echo -e "  ${C_DIM}$(tf "Use %s to see package lists." "${C_CYAN}advance --check --verbose${C_RESET}${C_DIM}")${C_RESET}"
             fi
         else
-            echo -e "  ${C_GREEN}${C_BOLD}Everything is up to date!${C_RESET}"
+            echo -e "  ${C_GREEN}${C_BOLD}$(t "Everything is up to date!")${C_RESET}"
         fi
         return 0
     fi
 
-    if [[ "$any" == false && "$force_pre" == false && "$force_post" == false && "$only_pre" == false && "$only_post" == false ]]; then ui_ok "System is up to date!"; return 0; fi
+    if [[ "$any" == false && "$force_pre" == false && "$force_post" == false && "$only_pre" == false && "$only_post" == false ]]; then ui_ok "$(t "System is up to date!")"; return 0; fi
 
     # Sudo acquisition
     if ! sudo -n true 2>/dev/null; then
         if [[ -t 0 ]]; then
-            request_attention "Sudo required."
+            request_attention "$(t "Sudo required.")"
             sudo -v || { close_attention; exit 1; }
             close_attention
         else
             if command -v notify-send >/dev/null 2>&1; then
-                notify-send -u critical -a "advance" -i dialog-warning "Advance Update Required" "Background update requires sudo authentication. Please run 'advance' manually in a terminal to apply updates." 2>/dev/null || true
+                notify-send -u critical -a "advance" -i dialog-warning "$(t "Advance Update Required")" "$(t "Background update requires sudo authentication. Please run 'advance' manually in a terminal to apply updates.")" 2>/dev/null || true
             fi
-            echo "ERROR: Background update requires sudo authentication. Run 'advance' manually." >&2
+            printf '%s\n' "$(t "ERROR: Background update requires sudo authentication. Run 'advance' manually.")" >&2
             exit 1
         fi
     else
         sudo -v || exit 1
     fi
     start_sudo_keepalive
-    local dt=$(date +'%d/%m/%Y %H:%M:%S')
+    local dt
+    dt=$(date +'%d/%m/%Y %H:%M:%S')
     trap 'cleanup_held_packages; [[ -n "$pid_keepalive" ]] && kill "$pid_keepalive" 2>/dev/null' EXIT TERM INT
 
     # Age check for pre-snapshot (schema-driven via checkpoint porcelain query)
@@ -745,7 +794,7 @@ EOF
             age_secs=$((now_epoch - snap_epoch))
             if [[ $age_secs -lt $min_age_secs ]]; then
                 local human_age=$((age_secs / 60))
-                ui_info "Recent snapshot found (${human_age}m ago). Skipping pre-snapshot."
+                ui_info "$(tf "Recent snapshot found (%sm ago). Skipping pre-snapshot." "$human_age")"
                 do_pre=false
             fi
         fi
@@ -756,7 +805,7 @@ EOF
     local PRE_SNAPSHOT_ID=""
     # Execute Pre-Snapshot
     if [[ "$do_pre" == true && ("$any" == true || "$force_pre" == true || "$only_pre" == true) ]]; then
-        ui_info "[Phase: Pre-Update Snapshot]"
+        ui_info "$(t "[Phase: Pre-Update Snapshot]")"
         local snap_cmd="checkpoint create --type pre -m \"Before $dt update\""
         [[ "$keep_pre" == true ]] && snap_cmd+=" -ks"
         if [[ "$do_post" == true && "$do_clean" == true ]]; then
@@ -782,7 +831,7 @@ EOF
             if [[ ! -t 0 ]]; then
                 exit 1
             fi
-            ui_warn "Pre-snapshot skipped. Continuing update..."
+            ui_warn "$(t "Pre-snapshot skipped. Continuing update...")"
         fi
     fi
 
@@ -850,8 +899,8 @@ EOF
                         cmd="$cmd $flags_auto_confirm"
                     fi
                 else
-                    ui_warn "$name has no auto-confirm flag configured — manual prompts may appear." >&2
-                    ui_warn "Configure one via 'advance config' -> Package Managers -> $name -> Set Flags & Extras." >&2
+                    ui_warn "$(tf "%s has no auto-confirm flag configured — manual prompts may appear." "$name")" >&2
+                    ui_warn "$(tf "Configure one via 'advance config' -> Package Managers -> %s -> Set Flags & Extras." "$name")" >&2
                 fi
             else
                 if [[ -n "$flags_interactive" ]]; then
@@ -912,7 +961,7 @@ EOF
         local unhold_cmd="${CUSTOM_EXCLUDE_UNHOLD_CMDS[$mgr_idx]}"
         current_unhold_cmd="$unhold_cmd"
         if [[ -n "$excludes" && -n "$hold_cmd" ]]; then
-            ui_info "Holding packages for $name: $excludes"
+            ui_info "$(tf "Holding packages for %s: %s" "$name" "$excludes")"
             for pkg in $excludes; do
                 local cur_hold_cmd="${hold_cmd//\$PKG/$pkg}"
                 eval "$cur_hold_cmd" >/dev/null 2>&1 && held_pkgs+=("$pkg")
@@ -926,14 +975,14 @@ EOF
         local fallback_label=""
         if [[ -n "$group" ]]; then
             local fb_chain
-            fb_chain=($(get_fallback_chain "$mgr_idx"))
+            read -r -a fb_chain <<< "$(get_fallback_chain "$mgr_idx")"
             if [[ ${#fb_chain[@]} -gt 0 ]]; then
                 local fb_idx="${fb_chain[0]}"
-                fallback_label="${CUSTOM_NAMES[$fb_idx]} (priority ${CUSTOM_PRIORITIES[$fb_idx]})"
+                fallback_label="${CUSTOM_NAMES[$fb_idx]} ($(tf "priority %s" "${CUSTOM_PRIORITIES[$fb_idx]}"))"
             fi
         fi
 
-        ui_info "[Phase: $name Update]"
+        ui_info "$(tf "[Phase: %s Update]" "$name")"
 
         # Run with fallback support
         local current_idx=$mgr_idx
@@ -942,14 +991,14 @@ EOF
         local stall_timeout="${cli_stall_timeout:-${CUSTOM_STALL_TIMEOUTS[$current_idx]:-${STALL_TIMEOUT:-0}}}"
         local fb_pos=0
         local fb_chain
-        fb_chain=($(get_fallback_chain "$mgr_idx"))
+        read -r -a fb_chain <<< "$(get_fallback_chain "$mgr_idx")"
 
         while true; do
             # Recalculate fallback label for current position
             fallback_label=""
             if [[ $fb_pos -lt ${#fb_chain[@]} ]]; then
                 local fb_idx="${fb_chain[$fb_pos]}"
-                fallback_label="${CUSTOM_NAMES[$fb_idx]} (priority ${CUSTOM_PRIORITIES[$fb_idx]})"
+                fallback_label="${CUSTOM_NAMES[$fb_idx]} ($(tf "priority %s" "${CUSTOM_PRIORITIES[$fb_idx]}"))"
             fi
 
             run_with_retry "$name Update" "$name" "$cmd" "$flags_auto_confirm" "$flags_interactive" "$flags_override" "$fallback_label" "$lock_file" "$req_cmd" "$stall_timeout"
@@ -973,7 +1022,7 @@ EOF
                     # Rebuild command for fallback manager
                     cmd=$(build_manager_update_cmd "$current_idx")
 
-                    ui_info "[Fallback: $name Update]"
+                    ui_info "$(tf "[Fallback: %s Update]" "$name")"
                     continue
                 else
                     break
@@ -990,7 +1039,7 @@ EOF
 
     # Execute Post-Snapshot
     if [[ "$do_post" == true && ("$any" == true || "$force_post" == true || "$only_post" == true) ]]; then
-        ui_info "[Phase: Post-Update Snapshot]"
+        ui_info "$(t "[Phase: Post-Update Snapshot]")"
         local snap_cmd="checkpoint create --type post -m \"After $dt update\""
         [[ -n "$limit" ]] && snap_cmd+=" -k $limit"
         [[ -n "$PRE_SNAPSHOT_ID" ]] && snap_cmd+=" --pre-id \"$PRE_SNAPSHOT_ID\""
@@ -1009,5 +1058,5 @@ EOF
         fi
     done
 
-    ui_ok "All tasks completed!"
+    ui_ok "$(t "All tasks completed!")"
 }

@@ -1,0 +1,4658 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the advance package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: advance 0.15.1\n"
+"Report-Msgid-Bugs-To: https://github.com/Stiggimy/advance/issues\n"
+"POT-Creation-Date: 2026-12-20 02:14+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: lib/config.sh:112
+msgid "(Press D to dismiss permanently, Enter to continue)"
+msgstr ""
+
+#: lib/config.sh:119
+msgid "Tip dismissed permanently."
+msgstr ""
+
+#: lib/core.sh:399 lib/core.sh:421
+msgid "Changelog not found."
+msgstr ""
+
+#: lib/core.sh:411
+#, sh-printf-format
+msgid "Version '%s' not found in changelog."
+msgstr ""
+
+#: lib/core.sh:433
+msgid "upcoming"
+msgstr ""
+
+#: lib/core.sh:434
+msgid "in development"
+msgstr ""
+
+#: lib/core.sh:436
+msgid "latest"
+msgstr ""
+
+#: lib/core.sh:444
+msgid "No version sections found in changelog."
+msgstr ""
+
+#: lib/core.sh:452
+msgid "--- Advance Release Notes Browser (Enter to view, ESC to exit) ---"
+msgstr ""
+
+#: lib/core.sh:507 lib/update.sh:379
+msgid "Usage:"
+msgstr ""
+
+#: lib/core.sh:510
+msgid "Display release notes and version history."
+msgstr ""
+
+#: lib/core.sh:512
+msgid "Arguments:"
+msgstr ""
+
+#: lib/core.sh:513
+msgid "Display release notes for a specific version (e.g., 0.14.0)."
+msgstr ""
+
+#: lib/core.sh:514
+msgid "Display release notes for the latest release."
+msgstr ""
+
+#: lib/core.sh:515
+msgid "Display release notes for the currently running version."
+msgstr ""
+
+#: lib/core.sh:516
+msgid "Display upcoming features currently in development."
+msgstr ""
+
+#: lib/core.sh:517
+msgid "Display complete formatted changelog history."
+msgstr ""
+
+#: lib/core.sh:518
+msgid "Display this help message."
+msgstr ""
+
+#: lib/core.sh:519
+msgid "Display version information."
+msgstr ""
+
+#: lib/core.sh:521
+msgid ""
+"When run in an interactive terminal with 'fzf' available and no version "
+"specified,"
+msgstr ""
+
+#: lib/core.sh:522
+msgid "an interactive version browser will open with real-time preview."
+msgstr ""
+
+#: lib/core.sh:559
+msgid "fzf is required for interactive menus. Installing automatically..."
+msgstr ""
+
+#: lib/core.sh:589
+#, sh-printf-format
+msgid "Installing fzf via %s (%s fzf)..."
+msgstr ""
+
+#: lib/core.sh:602
+msgid "Attempting user-level fzf installation via official repository..."
+msgstr ""
+
+#: lib/core.sh:618
+msgid "fzf installed successfully!"
+msgstr ""
+
+#: lib/core.sh:621
+msgid "Failed to install fzf automatically. Please install fzf manually."
+msgstr ""
+
+#: lib/core.sh:678
+#, sh-printf-format
+msgid "Download failed: file not found (%s)."
+msgstr ""
+
+#: lib/core.sh:685 lib/menu.sh:3594
+msgid "Self-update requires either curl or wget."
+msgstr ""
+
+#: lib/core.sh:690 lib/core.sh:945
+msgid "Self-update cancelled."
+msgstr ""
+
+#: lib/core.sh:696
+#, sh-printf-format
+msgid "Download timed out after %ss (%s). Retry with SELF_UPDATE_TIMEOUT=120s."
+msgstr ""
+
+#: lib/core.sh:698
+#, sh-printf-format
+msgid "Download failed (exit %s) for %s."
+msgstr ""
+
+#: lib/core.sh:847
+#, sh-printf-format
+msgid "build %s"
+msgstr ""
+
+#: lib/core.sh:849
+#, sh-printf-format
+msgid "%d commit ahead"
+msgid_plural "%d commits ahead"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/core.sh:852
+#, sh-printf-format
+msgid "New version of Advance available (%s)!"
+msgstr ""
+
+#: lib/core.sh:852
+#, sh-printf-format
+msgid "Run '%s' to update."
+msgstr ""
+
+#: lib/core.sh:854
+#, sh-printf-format
+msgid "New version of Advance available (%s). Auto-updating..."
+msgstr ""
+
+#: lib/core.sh:863
+msgid "A new version of Advance is available!"
+msgstr ""
+
+#: lib/core.sh:864
+msgid "Update now"
+msgstr ""
+
+#: lib/core.sh:864
+msgid "Skip this version"
+msgstr ""
+
+#: lib/core.sh:864
+msgid "Always auto-update"
+msgstr ""
+
+#: lib/core.sh:864
+msgid "Disable checks"
+msgstr ""
+
+#: lib/core.sh:865
+msgid "Choice [Y/n/a/d]:"
+msgstr ""
+
+#: lib/core.sh:881
+msgid "Self-update mode set to: Auto-Update."
+msgstr ""
+
+#: lib/core.sh:892
+msgid ""
+"Automatic update checks disabled. Re-enable anytime in 'advance config'."
+msgstr ""
+
+#: lib/core.sh:906
+msgid "Skipping update for now."
+msgstr ""
+
+#: lib/core.sh:919
+msgid "Self-update requires git."
+msgstr ""
+
+#: lib/core.sh:923
+msgid "Self-update requires the coreutils timeout command."
+msgstr ""
+
+#: lib/core.sh:950
+#, sh-printf-format
+msgid ""
+"Self-update Git operation timed out after %s. The remote connection or a "
+"credential helper may be stalled. Check Git access to this repository, then "
+"retry."
+msgstr ""
+
+#: lib/core.sh:951
+msgid ""
+"For slower connections, retry with: SELF_UPDATE_TIMEOUT=120s advance self-"
+"update"
+msgstr ""
+
+#: lib/core.sh:956
+msgid ""
+"Hint: GitHub CLI ('gh') is configured as a credential helper and may be "
+"stalled. Check 'gh auth status' or switch to SSH / a public checkout."
+msgstr ""
+
+#: lib/core.sh:960
+#, sh-printf-format
+msgid "Self-update Git operation failed (exit %s). See Git output above."
+msgstr ""
+
+#: lib/core.sh:961
+msgid ""
+"For authentication errors, check the configured HTTPS credentials or SSH "
+"access. Public repositories do not require GitHub CLI or login."
+msgstr ""
+
+#: lib/groups.sh:56
+#, sh-printf-format
+msgid "Priority conflict in group '%s': '%s' and '%s' both have priority %s."
+msgstr ""
+
+#: lib/groups.sh:57
+#, sh-printf-format
+msgid "Fix this in %s/%s/ before running."
+msgstr ""
+
+#: lib/menu.sh:23
+msgid "No package managers configured to export."
+msgstr ""
+
+#: lib/menu.sh:26
+msgid "Package Managers available for export:"
+msgstr ""
+
+#: lib/menu.sh:34
+#, sh-printf-format
+msgid "(group: %s)"
+msgstr ""
+
+#: lib/menu.sh:38
+msgid ""
+"Run 'advance config export [name]' to print a manager config.\\n   Run "
+"'advance config export -a|--all' to bundle all managers."
+msgstr ""
+
+#: lib/menu.sh:44
+msgid "No package managers configured."
+msgstr ""
+
+#: lib/menu.sh:49
+#, sh-printf-format
+msgid "All package managers exported to %s"
+msgstr ""
+
+#: lib/menu.sh:62
+#, sh-printf-format
+msgid "Package manager '%s' not found."
+msgstr ""
+
+#: lib/menu.sh:73
+msgid "Please specify a file path or URL to import."
+msgstr ""
+
+#: lib/menu.sh:88
+msgid "curl is required to download configs from URLs."
+msgstr ""
+
+#: lib/menu.sh:92
+msgid "Downloading configuration..."
+msgstr ""
+
+#: lib/menu.sh:95
+#, sh-printf-format
+msgid "Failed to download from URL: %s"
+msgstr ""
+
+#: lib/menu.sh:103
+#, sh-printf-format
+msgid "Source file does not exist: %s"
+msgstr ""
+
+#: lib/menu.sh:109
+msgid "Extracting package managers bundle..."
+msgstr ""
+
+#: lib/menu.sh:177
+#, sh-printf-format
+msgid "Skipping %s: UPDATE_CMD is missing."
+msgstr ""
+
+#: lib/menu.sh:200 lib/menu.sh:269 lib/menu.sh:1925 lib/menu.sh:2246
+#: lib/menu.sh:2607
+msgid "(standalone)"
+msgstr ""
+
+#: lib/menu.sh:201
+msgid "(cancel)"
+msgstr ""
+
+#: lib/menu.sh:202
+#, sh-printf-format
+msgid "Which group should '%s' be placed in?"
+msgstr ""
+
+#: lib/menu.sh:204 lib/menu.sh:2043
+#, sh-printf-format
+msgid "Select group for '%s'"
+msgstr ""
+
+#: lib/menu.sh:206 lib/menu.sh:294
+msgid "Cancelled."
+msgstr ""
+
+#: lib/menu.sh:219
+#, sh-printf-format
+msgid "Manager '%s' is already installed and matches this config. Skipping."
+msgstr ""
+
+#: lib/menu.sh:223
+#, sh-printf-format
+msgid ""
+"Conflict: Package manager '%s' already exists but has different settings."
+msgstr ""
+
+#: lib/menu.sh:224 lib/retry.sh:310 lib/retry.sh:463
+msgid "What would you like to do?"
+msgstr ""
+
+#: lib/menu.sh:225
+msgid "Overwrite the existing config"
+msgstr ""
+
+#: lib/menu.sh:226
+msgid "Keep both (rename the imported manager)"
+msgstr ""
+
+#: lib/menu.sh:227
+msgid "Skip/Cancel import"
+msgstr ""
+
+#: lib/menu.sh:228
+msgid "Choice [3]: "
+msgstr ""
+
+#: lib/menu.sh:231
+#, sh-printf-format
+msgid "Overwriting '%s' config."
+msgstr ""
+
+#: lib/menu.sh:235
+#, sh-printf-format
+msgid "Enter new name for the imported manager (e.g. %s-custom): "
+msgstr ""
+
+#: lib/menu.sh:248
+#, sh-printf-format
+msgid "Manager '%s' also exists. Try another name."
+msgstr ""
+
+#: lib/menu.sh:252
+msgid ""
+"Note: Renaming the manager creates a separate entry, which might cause "
+"duplicates if they manage the same packages."
+msgstr ""
+
+#: lib/menu.sh:256
+#, sh-printf-format
+msgid "Skipping '%s' import."
+msgstr ""
+
+#: lib/menu.sh:263
+msgid "Follow global"
+msgstr ""
+
+#: lib/menu.sh:264 lib/menu.sh:2301 lib/menu.sh:2574
+msgid "ON unless forced"
+msgstr ""
+
+#: lib/menu.sh:265 lib/menu.sh:2302 lib/menu.sh:2576
+msgid "OFF unless forced"
+msgstr ""
+
+#: lib/menu.sh:267 lib/menu.sh:636 lib/menu.sh:689 lib/menu.sh:805
+#: lib/menu.sh:962 lib/menu.sh:1788 lib/menu.sh:1924 lib/menu.sh:2298
+#: lib/menu.sh:2606 lib/menu.sh:3414
+msgid "(none)"
+msgstr ""
+
+#: lib/menu.sh:271
+msgid "(none - always runs)"
+msgstr ""
+
+#: lib/menu.sh:273
+msgid "Importing package manager:"
+msgstr ""
+
+#: lib/menu.sh:274
+msgid "Name:"
+msgstr ""
+
+#: lib/menu.sh:275
+msgid "Emoji:"
+msgstr ""
+
+#: lib/menu.sh:276 lib/menu.sh:2635
+msgid "Requires:"
+msgstr ""
+
+#: lib/menu.sh:277 lib/menu.sh:1964 lib/menu.sh:2637
+msgid "Priority:"
+msgstr ""
+
+#: lib/menu.sh:278 lib/menu.sh:1963 lib/menu.sh:2638
+msgid "Group:"
+msgstr ""
+
+#: lib/menu.sh:279 lib/menu.sh:2641
+msgid "Check:"
+msgstr ""
+
+#: lib/menu.sh:280 lib/menu.sh:2645
+msgid "Update:"
+msgstr ""
+
+#: lib/menu.sh:281
+msgid "Flags:"
+msgstr ""
+
+#: lib/menu.sh:282 lib/menu.sh:1976 lib/menu.sh:2649
+msgid "Auto-Confirm:"
+msgstr ""
+
+#: lib/menu.sh:284 lib/menu.sh:2629 lib/menu.sh:2830
+msgid "none (non-interactive)"
+msgstr ""
+
+#: lib/menu.sh:285 lib/menu.sh:2650
+msgid "Confirm Flag:"
+msgstr ""
+
+#: lib/menu.sh:286 lib/menu.sh:1977 lib/menu.sh:2651
+msgid "Interactive:"
+msgstr ""
+
+#: lib/menu.sh:287 lib/menu.sh:2652
+msgid "Override:"
+msgstr ""
+
+#: lib/menu.sh:288 lib/menu.sh:1979
+msgid "Color Flag:"
+msgstr ""
+
+#: lib/menu.sh:289 lib/menu.sh:1985
+msgid "Exclude Flag:"
+msgstr ""
+
+#: lib/menu.sh:292
+msgid "Install this manager? [Y/n]: "
+msgstr ""
+
+#: lib/menu.sh:308
+#, sh-printf-format
+msgid "Package manager '%s' imported successfully!"
+msgstr ""
+
+#: lib/menu.sh:343
+msgid "[Group Disabled]"
+msgstr ""
+
+#: lib/menu.sh:349
+#, sh-printf-format
+msgid "(standby: %s)"
+msgstr ""
+
+#: lib/menu.sh:353
+msgid "[No available manager]"
+msgstr ""
+
+#: lib/menu.sh:368
+msgid "[standalone]"
+msgstr ""
+
+#: lib/menu.sh:377 lib/update.sh:76
+msgid "Catalog directory not found."
+msgstr ""
+
+#: lib/menu.sh:404
+msgid "[Not installed]"
+msgstr ""
+
+#: lib/menu.sh:410
+msgid "[Active - Enrolled]"
+msgstr ""
+
+#: lib/menu.sh:412
+msgid "[Active - Custom]"
+msgstr ""
+
+#: lib/menu.sh:416
+msgid "[Available on system]"
+msgstr ""
+
+#: lib/menu.sh:424 lib/menu.sh:461 lib/menu.sh:471 lib/menu.sh:825
+#: lib/menu.sh:985 lib/menu.sh:2268 lib/menu.sh:2296 lib/menu.sh:2429
+#: lib/menu.sh:2716 lib/menu.sh:3952
+msgid "Back"
+msgstr ""
+
+#: lib/menu.sh:428
+msgid "Return to previous menu."
+msgstr ""
+
+#: lib/menu.sh:429
+msgid "Select a recipe above."
+msgstr ""
+
+#: lib/menu.sh:430
+msgid "Recipe Details:"
+msgstr ""
+
+#: lib/menu.sh:433
+msgid "--- Official Manager Catalog ---"
+msgstr ""
+
+#: lib/menu.sh:460
+msgid "Remove / Un-enroll from Advance"
+msgstr ""
+
+#: lib/menu.sh:462
+#, sh-printf-format
+msgid "Manager '%s' is currently active"
+msgstr ""
+
+#: lib/menu.sh:465
+#, sh-printf-format
+msgid "Un-enrolled %s."
+msgstr ""
+
+#: lib/menu.sh:470
+msgid "Enroll into Advance (symlink to catalog)"
+msgstr ""
+
+#: lib/menu.sh:472
+#, sh-printf-format
+msgid "Catalog Manager: %s"
+msgstr ""
+
+#: lib/menu.sh:476
+#, sh-printf-format
+msgid "Enrolled %s successfully!"
+msgstr ""
+
+#: lib/menu.sh:546 lib/menu.sh:3121
+msgid "none"
+msgstr ""
+
+#: lib/menu.sh:548 lib/menu.sh:1931
+msgid "none (already non-interactive)"
+msgstr ""
+
+#: lib/menu.sh:552 lib/menu.sh:1932
+#, sh-printf-format
+msgid "interactive (%s)"
+msgstr ""
+
+#: lib/menu.sh:556
+msgid ""
+"-y                                    — Standard yes flag (apt, dnf, flatpak)"
+msgstr ""
+
+#: lib/menu.sh:557
+msgid ""
+"--yes                                 — Long-form yes flag (conda, etc.)"
+msgstr ""
+
+#: lib/menu.sh:558
+msgid ""
+"--noconfirm                           — Arch Linux flag (pacman, yay, paru)"
+msgstr ""
+
+#: lib/menu.sh:559
+msgid ""
+"yes |                                 — Pipe 'yes' to stdin (tools without "
+"CLI flag)"
+msgstr ""
+
+#: lib/menu.sh:560
+msgid ""
+"Already non-interactive (no flag)    — Tool never prompts (brew, snap, cargo)"
+msgstr ""
+
+#: lib/menu.sh:561
+msgid ""
+"Custom auto-confirm flag...           — Enter a custom confirmation flag"
+msgstr ""
+
+#: lib/menu.sh:562
+msgid ""
+"Always interactive / manual prompt    — Never auto-confirm, always prompt "
+"user"
+msgstr ""
+
+#: lib/menu.sh:563
+msgid ""
+"Clear confirmation setting           — No flag configured (warns during run)"
+msgstr ""
+
+#: lib/menu.sh:568
+msgid "Auto-Confirm Flag: -y"
+msgstr ""
+
+#: lib/menu.sh:568
+msgid ""
+"Used by apt, dnf, flatpak, and many other tools.\\nAdvance appends '-y' to "
+"automatically accept update prompts during unattended or automatic runs."
+msgstr ""
+
+#: lib/menu.sh:569
+msgid "Auto-Confirm Flag: --yes"
+msgstr ""
+
+#: lib/menu.sh:569
+msgid ""
+"Used by tools that accept long-form confirmation (e.g. conda, certain CLI "
+"utilities).\\nAdvance appends '--yes' during automatic runs."
+msgstr ""
+
+#: lib/menu.sh:570
+msgid "Auto-Confirm Flag: --noconfirm"
+msgstr ""
+
+#: lib/menu.sh:570
+msgid ""
+"Standard for Arch Linux package managers (pacman, yay, paru).\\nAdvance "
+"appends '--noconfirm' during automatic runs."
+msgstr ""
+
+#: lib/menu.sh:571
+msgid "Pipe Confirmation: yes |"
+msgstr ""
+
+#: lib/menu.sh:571
+msgid ""
+"Pipes 'yes' into standard input for tools that do not support a CLI "
+"confirmation flag.\\nAdvance executes: yes | <update_cmd>."
+msgstr ""
+
+#: lib/menu.sh:572
+msgid "Non-Interactive: none"
+msgstr ""
+
+#: lib/menu.sh:572
+msgid ""
+"For tools that run without prompting for confirmation (e.g. Homebrew, Snap, "
+"Cargo).\\nAdvance will not append any confirmation flag and will not warn "
+"about missing flags."
+msgstr ""
+
+#: lib/menu.sh:573
+msgid "Custom Confirmation Flag"
+msgstr ""
+
+#: lib/menu.sh:573
+msgid ""
+"Specify any other auto-confirm flag or prefix required by your package "
+"manager."
+msgstr ""
+
+#: lib/menu.sh:574
+msgid "Interactive / Manual Confirmation"
+msgstr ""
+
+#: lib/menu.sh:574
+msgid ""
+"Disables auto-confirm for this manager so you are always prompted manually "
+"before packages are installed.\\nOptionally sets an interactive flag (e.g. --"
+"interactive) for manual mode."
+msgstr ""
+
+#: lib/menu.sh:575
+msgid "Clear Confirmation Setting"
+msgstr ""
+
+#: lib/menu.sh:575
+msgid ""
+"Removes any auto-confirm or interactive flag.\\nAdvance will warn that no "
+"auto-confirm flag is configured during automatic runs."
+msgstr ""
+
+#: lib/menu.sh:577
+#, sh-printf-format
+msgid "--- Confirmation Mode (Current: %s) ---"
+msgstr ""
+
+#: lib/menu.sh:613
+msgid "Enter custom auto-confirm flag or prefix: "
+msgstr ""
+
+#: lib/menu.sh:637
+#, sh-printf-format
+msgid ""
+"Enter manual interactive flag (leave empty if tool prompts by default, "
+"'none' to clear) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:668
+msgid ""
+"⚡ Always Run (No Check Command)    — Always execute update command directly"
+msgstr ""
+
+#: lib/menu.sh:669
+msgid ""
+"📋 Output-Based Check Command       — Updates available when command prints "
+"output lines"
+msgstr ""
+
+#: lib/menu.sh:670
+msgid ""
+"🔢 Exit-Code Check Command          — Updates available when command returns "
+"a specific exit code (e.g. 100)"
+msgstr ""
+
+#: lib/menu.sh:675
+msgid "Mode: Always Run (No Pre-Check)"
+msgstr ""
+
+#: lib/menu.sh:675
+msgid ""
+"• Advance skips the pre-update check for this manager and always executes "
+"its Update Command.\\n• Best for: self-updating binaries (e.g. rustup "
+"update), custom git-pull scripts, or fast idempotent commands.\\n• Saves: "
+"CHECK_CMD=(empty)"
+msgstr ""
+
+#: lib/menu.sh:676
+msgid "Mode: Output-Based Check Command"
+msgstr ""
+
+#: lib/menu.sh:676
+msgid ""
+"• Advance runs the Check Command with a 15s timeout before updating.\\n• If "
+"the command prints any lines to stdout (after optional noise filtering), "
+"updates are marked as available.\\n• If stdout is empty, the manager is "
+"skipped as Up to Date.\\n\\nCommon Examples:\\n  • Arch / Pacman:   "
+"checkupdates\\n  • Flatpak:         flatpak remote-ls --updates\\n  • "
+"NPM:             npm outdated -g\\n  • Homebrew:        brew outdated\\n  • "
+"Snap:            snap refresh --list"
+msgstr ""
+
+#: lib/menu.sh:677
+msgid "Mode: Exit-Code Check Command"
+msgstr ""
+
+#: lib/menu.sh:677
+msgid ""
+"• Some package managers signal available updates via a specific non-zero "
+"exit code (such as 100 in DNF).\\n• Advance runs the Check Command and "
+"treats either that exit code or non-empty output as updates available."
+"\\n\\nCommon Example:\\n  • Fedora DNF:      dnf check-update  (Exit Code: "
+"100)"
+msgstr ""
+
+#: lib/menu.sh:679
+msgid "--- Select Update Check Mode ---"
+msgstr ""
+
+#: lib/menu.sh:696
+msgid ""
+"Enter command that lists available updates to stdout (e.g. 'flatpak remote-"
+"ls --updates', 'npm outdated -g'):"
+msgstr ""
+
+#: lib/menu.sh:697 lib/menu.sh:712 lib/menu.sh:869
+#, sh-printf-format
+msgid "Check Command [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:711
+msgid "Enter check command (e.g. 'dnf check-update'):"
+msgstr ""
+
+#: lib/menu.sh:721
+#, sh-printf-format
+msgid "Enter exit code that signals updates are available [default: %s]: "
+msgstr ""
+
+#: lib/menu.sh:730
+msgid "Invalid exit code; using 100."
+msgstr ""
+
+#: lib/menu.sh:748
+#, sh-printf-format
+msgid "=== Testing Check Command for '%s' ==="
+msgstr ""
+
+#: lib/menu.sh:750
+msgid "Mode is set to 'Always Run' (no check command configured)."
+msgstr ""
+
+#: lib/menu.sh:751
+msgid "Verdict: Manager will always execute during updates."
+msgstr ""
+
+#: lib/menu.sh:752 lib/menu.sh:795
+msgid "Press Enter to return..."
+msgstr ""
+
+#: lib/menu.sh:757 lib/retry.sh:309
+msgid "Command:"
+msgstr ""
+
+#: lib/menu.sh:758
+msgid "Updates Code:"
+msgstr ""
+
+#: lib/menu.sh:759 lib/menu.sh:1970 lib/menu.sh:2643
+msgid "Noise Filter:"
+msgstr ""
+
+#: lib/menu.sh:760
+msgid "Running check (15s timeout)..."
+msgstr ""
+
+#: lib/menu.sh:765
+msgid "Raw Exit Code:"
+msgstr ""
+
+#: lib/menu.sh:768
+#, sh-printf-format
+msgid "updates available (matched exit code %s)"
+msgstr ""
+
+#: lib/menu.sh:777
+msgid "Check command timed out after 15s."
+msgstr ""
+
+#: lib/menu.sh:780
+msgid "Running Fallback:"
+msgstr ""
+
+#: lib/menu.sh:789
+#, sh-printf-format
+msgid "Verdict: Update available (%s line(s) detected)"
+msgstr ""
+
+#: lib/menu.sh:790
+msgid "── Filtered Output Preview (up to 10 lines) ──"
+msgstr ""
+
+#: lib/menu.sh:793
+msgid "Verdict: Up to date (no updates detected)"
+msgstr ""
+
+#: lib/menu.sh:806
+msgid "(Always Runs — no check command)"
+msgstr ""
+
+#: lib/menu.sh:807
+msgid "(standard: non-empty output)"
+msgstr ""
+
+#: lib/menu.sh:817
+msgid "Select Check Mode Preset      (Guided Wizard)"
+msgstr ""
+
+#: lib/menu.sh:818
+#, sh-printf-format
+msgid "Check Updates Command         (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:819
+#, sh-printf-format
+msgid "Updates Exit Code Quirk       (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:820
+#, sh-printf-format
+msgid "Output Noise Filter Regex     (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:821
+#, sh-printf-format
+msgid "Timeout Fallback Command      (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:822
+#, sh-printf-format
+msgid "Helper Dependency Binary      (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:823
+msgid "Test Check Command Now        (Run live & preview result)"
+msgstr ""
+
+#: lib/menu.sh:830
+msgid "Select Check Mode Preset"
+msgstr ""
+
+#: lib/menu.sh:830
+msgid ""
+"Choose between:\\n• Always Run (no check command)\\n• Output-Based Check "
+"Command (e.g. checkupdates, flatpak remote-ls --updates)\\n• Exit-Code Check "
+"Command (e.g. dnf check-update with exit code 100)"
+msgstr ""
+
+#: lib/menu.sh:831
+msgid "Check Updates Command (CHECK_CMD)"
+msgstr ""
+
+#: lib/menu.sh:831
+msgid ""
+"Command executed during the survey phase (advance --check or before updates)."
+"\\n\\n• If empty, Advance always runs the update command.\\n• If set, "
+"Advance runs this command (15s timeout) and checks whether it produces "
+"output."
+msgstr ""
+
+#: lib/menu.sh:832
+msgid "Updates Exit Code Quirk (CHECK_UPDATES_EXIT_CODE)"
+msgstr ""
+
+#: lib/menu.sh:832
+msgid ""
+"Optional non-zero exit code that signals updates are available even if "
+"output is empty.\\n\\n• Example: DNF returns exit code 100 when updates are "
+"available."
+msgstr ""
+
+#: lib/menu.sh:833
+msgid "Output Noise Filter Regex (CHECK_FILTER_PATTERN)"
+msgstr ""
+
+#: lib/menu.sh:833
+msgid ""
+"Extended regular expression (grep -vE) used to strip header lines or status "
+"banners from CHECK_CMD output so they are not mistaken for available package "
+"updates.\\n\\n• Example (APT): ^Listing\\n• Example (Cargo): Polling "
+"registry|^Package|^[[:space:]]*$|[[:space:]]No[[:space:]]*$"
+msgstr ""
+
+#: lib/menu.sh:834
+msgid "Timeout Fallback Command (CHECK_TIMEOUT_FALLBACK)"
+msgstr ""
+
+#: lib/menu.sh:834
+#, sh-format
+msgid ""
+"Optional fast offline fallback command executed if CHECK_CMD times out after "
+"15 seconds.\\n\\n• Example (Arch): $REQUIRES_CMD -Qu"
+msgstr ""
+
+#: lib/menu.sh:835
+msgid "Helper Dependency (CHECK_DEP_BIN / CHECK_DEP_INSTALL_CMD)"
+msgstr ""
+
+#: lib/menu.sh:835
+msgid ""
+"Optional helper binary required by CHECK_CMD (e.g. checkupdates from pacman-"
+"contrib) and the command to auto-install it if missing."
+msgstr ""
+
+#: lib/menu.sh:836
+msgid "Test Check Command Now"
+msgstr ""
+
+#: lib/menu.sh:836
+msgid ""
+"Executes your configured Check Command right now with a 15s timeout, applies "
+"your Exit Code and Noise Filter settings, and shows whether Advance detects "
+"available updates."
+msgstr ""
+
+#: lib/menu.sh:837
+msgid "Select an option to configure how Advance checks for updates."
+msgstr ""
+
+#: lib/menu.sh:839
+#, sh-printf-format
+msgid "--- Check Updates & Survey Settings: %s ---"
+msgstr ""
+
+#: lib/menu.sh:863
+msgid "Check mode updated."
+msgstr ""
+
+#: lib/menu.sh:867 lib/menu.sh:1703 lib/menu.sh:2299
+msgid "(always runs)"
+msgstr ""
+
+#: lib/menu.sh:868
+msgid ""
+"Enter check command to detect available updates ('none' or 'clear' for "
+"Always Run, press Enter to keep):"
+msgstr ""
+
+#: lib/menu.sh:876
+msgid "Check command cleared (manager will always run)."
+msgstr ""
+
+#: lib/menu.sh:880
+msgid "Check command updated."
+msgstr ""
+
+#: lib/menu.sh:883
+msgid ""
+"Enter exit code that indicates updates are available (e.g. 100 for DNF, "
+"'none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:884
+#, sh-printf-format
+msgid "Updates Exit Code [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:891
+msgid "Updates exit code cleared."
+msgstr ""
+
+#: lib/menu.sh:895
+#, sh-printf-format
+msgid "Updates exit code set to %s."
+msgstr ""
+
+#: lib/menu.sh:897
+msgid "Exit code must be a non-negative integer."
+msgstr ""
+
+#: lib/menu.sh:900
+msgid ""
+"Enter extended regex of lines to ignore in check output (e.g. '^Listing', "
+"'none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:901
+#, sh-printf-format
+msgid "Filter Regex [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:908
+msgid "Output noise filter cleared."
+msgstr ""
+
+#: lib/menu.sh:912
+msgid "Output noise filter updated."
+msgstr ""
+
+#: lib/menu.sh:915
+#, sh-format
+msgid ""
+"Enter fallback command if check exceeds 15s (e.g. '$REQUIRES_CMD -Qu', "
+"'none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:916
+#, sh-printf-format
+msgid "Timeout Fallback [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:923
+msgid "Timeout fallback cleared."
+msgstr ""
+
+#: lib/menu.sh:927
+msgid "Timeout fallback updated."
+msgstr ""
+
+#: lib/menu.sh:930
+msgid ""
+"Enter helper binary required by check command (e.g. 'checkupdates', 'none' "
+"to clear):"
+msgstr ""
+
+#: lib/menu.sh:931
+#, sh-printf-format
+msgid "Helper Binary [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:939
+msgid "Helper dependency cleared."
+msgstr ""
+
+#: lib/menu.sh:942
+#, sh-printf-format
+msgid "Enter install command for '%s' [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:948
+msgid "Helper dependency updated."
+msgstr ""
+
+#: lib/menu.sh:963 lib/menu.sh:1928 lib/menu.sh:2300 lib/menu.sh:2610
+msgid "(follow global)"
+msgstr ""
+
+#: lib/menu.sh:964
+msgid "0s (disabled)"
+msgstr ""
+
+#: lib/menu.sh:977
+#, sh-printf-format
+msgid "Runtime Service / Daemon Probe  (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:978
+#, sh-printf-format
+msgid "Orphaned Lock File Path         (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:979
+#, sh-printf-format
+msgid "Stalled-Command Timeout         (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:980
+#, sh-printf-format
+msgid "Package Hold Command            (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:981
+#, sh-printf-format
+msgid "Package Unhold Command          (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:982
+#, sh-printf-format
+msgid "Post-Update Notification Msg    (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:983
+#, sh-printf-format
+msgid "Post-Update Message ID          (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:990
+msgid "Runtime Daemon / Service Probe (PROBE_ACTIVE_CMD)"
+msgstr ""
+
+#: lib/menu.sh:990
+msgid ""
+"Command executed by Advance before checking or scheduling updates to verify "
+"that a background service or daemon is running.\\n\\n• If exit code is 0, "
+"Advance proceeds with the manager.\\n• If non-zero, Advance considers the "
+"manager inactive and skips it.\\n• Examples:\\n    systemctl is-active --"
+"quiet docker\\n    pgrep -x snapd\\n    docker info"
+msgstr ""
+
+#: lib/menu.sh:991
+msgid "Orphaned Lock File Path (LOCK_FILE)"
+msgstr ""
+
+#: lib/menu.sh:991
+msgid ""
+"Optional path to an existence-based lock file used by this package manager."
+"\\n\\n• If an update fails and this file exists, Advance verifies via fuser, "
+"lsof, and pgrep whether any process is actively using it.\\n• If verified as "
+"a stale/orphaned lock (e.g. after a crash or power cut), Advance offers a "
+"safe [U] Unlock option in the error recovery menu to remove it and retry."
+"\\n• Example:\\n    /var/lib/pacman/db.lck"
+msgstr ""
+
+#: lib/menu.sh:992
+msgid "Stalled-Command Inactivity Timeout (STALL_TIMEOUT)"
+msgstr ""
+
+#: lib/menu.sh:992
+msgid ""
+"Time in seconds of absolute command inactivity (no output produced) before "
+"Advance triggers a stall alert.\\n\\n• If output stops streaming for this "
+"duration, Advance alerts you with an audible bell, desktop notification, and "
+"an interactive prompt:\\n    [W] Wait (extend time) | [T] Terminate & "
+"Escalate | [A] Abort\\n• Helps recover automatically or interactively from "
+"hung mirrors, stuck downloads, or frozen transactions.\\n• Values:\\n    • "
+"Number in seconds (e.g. 180, 300) or duration (e.g. 3m, 5m)\\n    • 0 to "
+"disable watchdog for this manager\\n    • 'none' or 'clear' to follow global "
+"setting\\n• Example:\\n    180"
+msgstr ""
+
+#: lib/menu.sh:993
+msgid "Package Hold Command (EXCLUDE_HOLD_CMD)"
+msgstr ""
+
+#: lib/menu.sh:993
+msgid ""
+"Command template used to temporarily lock or hold packages from updates."
+"\\n\\n• Package name is appended to the command.\\n• Examples:\\n    sudo "
+"apt-mark hold\\n    pacman -D --asdeps"
+msgstr ""
+
+#: lib/menu.sh:994
+msgid "Package Unhold Command (EXCLUDE_UNHOLD_CMD)"
+msgstr ""
+
+#: lib/menu.sh:994
+msgid ""
+"Command template used to release previously held packages.\\n\\n• Package "
+"name is appended to the command.\\n• Examples:\\n    sudo apt-mark "
+"unhold\\n    pacman -D --asexplicit"
+msgstr ""
+
+#: lib/menu.sh:995
+msgid "Post-Update Notification Message (POST_UPDATE_MSG)"
+msgstr ""
+
+#: lib/menu.sh:995
+msgid ""
+"Notice displayed to the user after this package manager completes an update."
+"\\n\\n• Useful to advise restarting a service, logging out, or rebooting."
+"\\n• Example: A new kernel or display driver was updated; reboot recommended."
+msgstr ""
+
+#: lib/menu.sh:996
+msgid "Post-Update Message ID (POST_UPDATE_MSG_ID)"
+msgstr ""
+
+#: lib/menu.sh:996
+msgid ""
+"Unique identifier for this post-update notification message to allow "
+"dismissing or tracking."
+msgstr ""
+
+#: lib/menu.sh:997
+msgid "Select an advanced setting to configure."
+msgstr ""
+
+#: lib/menu.sh:999
+#, sh-printf-format
+msgid "--- Advanced Engine Settings: %s ---"
+msgstr ""
+
+#: lib/menu.sh:1015
+msgid ""
+"Enter daemon / service check command (e.g. 'systemctl is-active --quiet "
+"docker', 'none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:1016
+#, sh-printf-format
+msgid "Probe Command [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:1023
+msgid "Service probe command cleared."
+msgstr ""
+
+#: lib/menu.sh:1027
+msgid "Service probe command updated."
+msgstr ""
+
+#: lib/menu.sh:1030
+msgid ""
+"Enter existence-based lock file path (e.g. '/var/lib/pacman/db.lck', 'none' "
+"to clear):"
+msgstr ""
+
+#: lib/menu.sh:1031
+#, sh-printf-format
+msgid "Lock File [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:1038
+msgid "Orphaned lock file path cleared."
+msgstr ""
+
+#: lib/menu.sh:1042
+msgid "Orphaned lock file path updated."
+msgstr ""
+
+#: lib/menu.sh:1045
+msgid ""
+"Enter inactivity timeout in seconds (e.g. '180', '3m', '0' to disable, "
+"'none' to follow global):"
+msgstr ""
+
+#: lib/menu.sh:1046
+#, sh-printf-format
+msgid "Stalled Timeout [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:1053
+msgid "Stalled timeout reset to follow global setting."
+msgstr ""
+
+#: lib/menu.sh:1057
+msgid "Stalled timeout disabled (0s) for this manager."
+msgstr ""
+
+#: lib/menu.sh:1064
+#, sh-printf-format
+msgid "Stalled timeout updated to %ss."
+msgstr ""
+
+#: lib/menu.sh:1066 lib/menu.sh:3280
+msgid "Invalid duration format. Example: 180s, 3m, 300."
+msgstr ""
+
+#: lib/menu.sh:1070
+msgid ""
+"Enter package hold command (e.g. 'sudo apt-mark hold', 'none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:1071
+#, sh-printf-format
+msgid "Hold Command [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:1078
+msgid "Package hold command cleared."
+msgstr ""
+
+#: lib/menu.sh:1082
+msgid "Package hold command updated."
+msgstr ""
+
+#: lib/menu.sh:1085
+msgid ""
+"Enter package unhold command (e.g. 'sudo apt-mark unhold', 'none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:1086
+#, sh-printf-format
+msgid "Unhold Command [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:1093
+msgid "Package unhold command cleared."
+msgstr ""
+
+#: lib/menu.sh:1097
+msgid "Package unhold command updated."
+msgstr ""
+
+#: lib/menu.sh:1100
+msgid "Enter message displayed after updates run ('none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:1101
+#, sh-printf-format
+msgid "Post-Update Message [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:1108
+msgid "Post-update message cleared."
+msgstr ""
+
+#: lib/menu.sh:1115
+msgid "Post-update message updated."
+msgstr ""
+
+#: lib/menu.sh:1118
+msgid ""
+"Enter message ID string (e.g. 'docker_restart_notice', 'none' to clear):"
+msgstr ""
+
+#: lib/menu.sh:1119
+#, sh-printf-format
+msgid "Message ID [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:1126
+msgid "Post-update message ID cleared."
+msgstr ""
+
+#: lib/menu.sh:1130
+msgid "Post-update message ID updated."
+msgstr ""
+
+#: lib/menu.sh:1436
+#, sh-printf-format
+msgid "Group: %s  (Execution Priority: %s)"
+msgstr ""
+
+#: lib/menu.sh:1447 lib/menu.sh:2216 lib/menu.sh:2255
+msgid "[○ Disabled]"
+msgstr ""
+
+#: lib/menu.sh:1447 lib/menu.sh:2216 lib/menu.sh:2255
+msgid "[OFF Disabled]"
+msgstr ""
+
+#: lib/menu.sh:1449
+msgid "[✖ Missing Binary]"
+msgstr ""
+
+#: lib/menu.sh:1449
+msgid "[x Missing Binary]"
+msgstr ""
+
+#: lib/menu.sh:1451
+msgid "[⏸ Group Disabled]"
+msgstr ""
+
+#: lib/menu.sh:1451
+msgid "[-- Group Disabled]"
+msgstr ""
+
+#: lib/menu.sh:1454 lib/menu.sh:2223
+msgid "[★ Active Winner]"
+msgstr ""
+
+#: lib/menu.sh:1454 lib/menu.sh:2223
+msgid "[* Active Winner]"
+msgstr ""
+
+#: lib/menu.sh:1457 lib/menu.sh:2226
+#, sh-printf-format
+msgid "[↳ Standby #%s]"
+msgstr ""
+
+#: lib/menu.sh:1457 lib/menu.sh:2226
+#, sh-printf-format
+msgid "[> Standby #%s]"
+msgstr ""
+
+#: lib/menu.sh:1549
+#, sh-printf-format
+msgid "Package manager '%s' added and enabled successfully!"
+msgstr ""
+
+#: lib/menu.sh:1591
+#, sh-printf-format
+msgid "Resume Draft: %s — %s (saved %s)"
+msgstr ""
+
+#: lib/menu.sh:1593
+msgid "Start Fresh (New Package Manager)"
+msgstr ""
+
+#: lib/menu.sh:1594
+msgid "Delete All Saved Drafts"
+msgstr ""
+
+#: lib/menu.sh:1595
+msgid "Cancel"
+msgstr ""
+
+#: lib/menu.sh:1599
+msgid "Saved Partial Drafts Found"
+msgstr ""
+
+#: lib/menu.sh:1603 lib/menu.sh:1650 lib/menu.sh:1685
+msgid "Wizard cancelled."
+msgstr ""
+
+#: lib/menu.sh:1610
+msgid "Cleared saved drafts."
+msgstr ""
+
+#: lib/menu.sh:1617
+msgid "unnamed"
+msgstr ""
+
+#: lib/menu.sh:1618
+#, sh-printf-format
+msgid "Resumed draft '%s'."
+msgstr ""
+
+#: lib/menu.sh:1623
+msgid "Add New Package Manager Wizard"
+msgstr ""
+
+#: lib/menu.sh:1624
+msgid ""
+"Type your update command and Advance will auto-detect everything it can."
+msgstr ""
+
+#: lib/menu.sh:1628
+msgid ""
+"Express Setup (Recommended)    — Enter your update command; auto-infers "
+"defaults in 1–2 steps"
+msgstr ""
+
+#: lib/menu.sh:1629
+msgid ""
+"Comprehensive Walkthrough      — Step-by-step setup with plain-language "
+"guides & examples"
+msgstr ""
+
+#: lib/menu.sh:1633
+msgid "Express Setup (Fastest)"
+msgstr ""
+
+#: lib/menu.sh:1633
+msgid ""
+"1. Paste or type the command you run to update packages.\\n2. Advance "
+"automatically extracts the tool name, any confirmation flag (-y, --"
+"noconfirm, etc.), and matching catalog defaults.\\n3. Confirm the display "
+"name and save in one click (or inspect/tweak any field first)."
+msgstr ""
+
+#: lib/menu.sh:1634
+msgid "Comprehensive Walkthrough"
+msgstr ""
+
+#: lib/menu.sh:1634
+msgid ""
+"Step-by-step setup with plain-language explanations and copy-paste examples "
+"for every option:\\n• Update command & auto-detected binary\\n• Category / "
+"priority group (standalone vs alternative)\\n• Update check detection "
+"mode\\n• Confirmation prompt behavior\\n• Full Review & Save screen\\n\\nYou "
+"can save a partial draft if you exit early."
+msgstr ""
+
+#: lib/menu.sh:1636
+msgid "Select Setup Mode"
+msgstr ""
+
+#: lib/menu.sh:1660
+msgid "Step 1: Update Command"
+msgstr ""
+
+#: lib/menu.sh:1661
+msgid ""
+"What command do you normally run in a terminal to update these packages?"
+msgstr ""
+
+#: lib/menu.sh:1662
+msgid ""
+"Copy-paste examples:  my-tool update   |   sudo pkgmgr upgrade -y   |   tool "
+"self-update"
+msgstr ""
+
+#: lib/menu.sh:1664
+msgid "Update Command"
+msgstr ""
+
+#: lib/menu.sh:1665
+#, sh-printf-format
+msgid "[Enter to keep: %s]"
+msgstr ""
+
+#: lib/menu.sh:1700
+msgid "(none detected)"
+msgstr ""
+
+#: lib/menu.sh:1701
+msgid "(none — follows global settings)"
+msgstr ""
+
+#: lib/menu.sh:1702
+msgid "(standalone — runs alongside all others)"
+msgstr ""
+
+#: lib/menu.sh:1704
+msgid "Auto-Detected Settings:"
+msgstr ""
+
+#: lib/menu.sh:1705
+msgid "Command to run:"
+msgstr ""
+
+#: lib/menu.sh:1706
+msgid "Required tool:"
+msgstr ""
+
+#: lib/menu.sh:1707
+msgid "Auto-confirm flag:"
+msgstr ""
+
+#: lib/menu.sh:1708
+msgid "Category / group:"
+msgstr ""
+
+#: lib/menu.sh:1709
+msgid "Update check:"
+msgstr ""
+
+#: lib/menu.sh:1718
+msgid "Custom Manager"
+msgstr ""
+
+#: lib/menu.sh:1721
+msgid "Step 2: Display Name"
+msgstr ""
+
+#: lib/menu.sh:1722
+msgid "Pick a short friendly name shown in Advance status lists and summaries."
+msgstr ""
+
+#: lib/menu.sh:1723
+#, sh-printf-format
+msgid "Display Name [Enter for '%s']: "
+msgstr ""
+
+#: lib/menu.sh:1737 lib/menu.sh:2992
+msgid "Manager name cannot contain slashes or colons. Choose another name."
+msgstr ""
+
+#: lib/menu.sh:1749 lib/menu.sh:3006
+#, sh-printf-format
+msgid "Manager name '%s' already exists. Choose another name."
+msgstr ""
+
+#: lib/menu.sh:1761
+#, sh-printf-format
+msgid ""
+"Save & Enable '%s' Now       — Finish immediately with auto-detected defaults"
+msgstr ""
+
+#: lib/menu.sh:1762
+msgid ""
+"Review / Customize Any Field     — Inspect or edit flags, check command, "
+"group, or timeouts"
+msgstr ""
+
+#: lib/menu.sh:1763
+msgid "Exit Wizard                      — Save a partial draft or discard"
+msgstr ""
+
+#: lib/menu.sh:1767
+#, sh-printf-format
+msgid "Express Summary for '%s' (%s)"
+msgstr ""
+
+#: lib/menu.sh:1791
+msgid "Step 3: Installed Program Check (REQUIRES_CMD)"
+msgstr ""
+
+#: lib/menu.sh:1792
+msgid ""
+"Advance checks if this program exists on your computer before running it."
+msgstr ""
+
+#: lib/menu.sh:1793
+#, sh-printf-format
+msgid "Tip: Press Enter to keep '%s', or type 'none' to skip this check."
+msgstr ""
+
+#: lib/menu.sh:1794
+#, sh-printf-format
+msgid "Program command [Enter to keep '%s']: "
+msgstr ""
+
+#: lib/menu.sh:1821 lib/menu.sh:2033
+msgid "(standalone — runs independently alongside all other managers)"
+msgstr ""
+
+#: lib/menu.sh:1822 lib/menu.sh:2034
+msgid "(new group — create a new mutually-exclusive category)"
+msgstr ""
+
+#: lib/menu.sh:1823
+msgid "(skip to Review & Save)"
+msgstr ""
+
+#: lib/menu.sh:1825
+msgid "Step 4: Category / Group"
+msgstr ""
+
+#: lib/menu.sh:1826
+msgid ""
+"Standalone tools always run; grouped tools compete so only your top-priority "
+"choice runs."
+msgstr ""
+
+#: lib/menu.sh:1829 lib/update.sh:114
+msgid "standalone"
+msgstr ""
+
+#: lib/menu.sh:1831
+msgid "Skip to Review"
+msgstr ""
+
+#: lib/menu.sh:1831
+msgid "Keeps current group setting and jumps straight to Review & Save."
+msgstr ""
+
+#: lib/menu.sh:1832 lib/menu.sh:2037
+msgid "Standalone Manager"
+msgstr ""
+
+#: lib/menu.sh:1832
+msgid ""
+"• Runs independently alongside all other managers.\\n• Best for tools with "
+"no alternatives on your system."
+msgstr ""
+
+#: lib/menu.sh:1833 lib/menu.sh:2038
+msgid "Create New Category / Group"
+msgstr ""
+
+#: lib/menu.sh:1833
+msgid ""
+"• Only the highest-priority available tool in a group runs (others act as "
+"fallbacks)."
+msgstr ""
+
+#: lib/menu.sh:1834 lib/menu.sh:2039
+msgid "Existing Group:"
+msgstr ""
+
+#: lib/menu.sh:1836
+msgid "Only the highest-priority available tool in this group runs."
+msgstr ""
+
+#: lib/menu.sh:1838
+#, sh-printf-format
+msgid "Select Group for '%s' (Current: %s)"
+msgstr ""
+
+#: lib/menu.sh:1860
+msgid "Enter new group name (e.g. tools, lang, apps): "
+msgstr ""
+
+#: lib/menu.sh:1882
+msgid "Always Run"
+msgstr ""
+
+#: lib/menu.sh:1883
+msgid "global default"
+msgstr ""
+
+#: lib/menu.sh:1885
+msgid "Step 5: Check Updates Mode"
+msgstr ""
+
+#: lib/menu.sh:1886
+#, sh-printf-format
+msgid ""
+"Choose how Advance checks whether '%s' has pending updates (current: %s)."
+msgstr ""
+
+#: lib/menu.sh:1903
+msgid "Step 6: Confirmation Prompts"
+msgstr ""
+
+#: lib/menu.sh:1904
+#, sh-printf-format
+msgid "Choose how '%s' handles [Y/n] prompts (current auto-confirm: %s)."
+msgstr ""
+
+#: lib/menu.sh:1926 lib/menu.sh:2608
+msgid "(Always Runs)"
+msgstr ""
+
+#: lib/menu.sh:1927 lib/menu.sh:2609
+msgid "(standard)"
+msgstr ""
+
+#: lib/menu.sh:1933
+msgid "manual prompt (always interactive)"
+msgstr ""
+
+#: lib/menu.sh:1939
+msgid "Save & Enable Manager"
+msgstr ""
+
+#: lib/menu.sh:1940
+#, sh-printf-format
+msgid "Required Binary:          %s"
+msgstr ""
+
+#: lib/menu.sh:1941
+#, sh-printf-format
+msgid "Update Command:           %s"
+msgstr ""
+
+#: lib/menu.sh:1942
+#, sh-printf-format
+msgid "Check Updates & Survey:   %s"
+msgstr ""
+
+#: lib/menu.sh:1943
+#, sh-printf-format
+msgid "Group / Category:         %s"
+msgstr ""
+
+#: lib/menu.sh:1944
+#, sh-printf-format
+msgid "Confirmation Mode:        %s"
+msgstr ""
+
+#: lib/menu.sh:1945
+#, sh-printf-format
+msgid "Emoji Icon:               %s"
+msgstr ""
+
+#: lib/menu.sh:1946
+#, sh-printf-format
+msgid "Group Priority:           %s"
+msgstr ""
+
+#: lib/menu.sh:1947
+#, sh-printf-format
+msgid "Persistent Flags:         %s"
+msgstr ""
+
+#: lib/menu.sh:1948
+#, sh-printf-format
+msgid "Color Flag:               %s"
+msgstr ""
+
+#: lib/menu.sh:1949
+#, sh-printf-format
+msgid "File Conflict Override:   %s"
+msgstr ""
+
+#: lib/menu.sh:1950
+#, sh-printf-format
+msgid "Package Exclude Flag:     %s [join: %s]"
+msgstr ""
+
+#: lib/menu.sh:1951
+msgid ""
+"Advanced Engine Settings... (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
+msgstr ""
+
+#: lib/menu.sh:1953
+msgid "Cancel / Save Draft"
+msgstr ""
+
+#: lib/menu.sh:1960 lib/menu.sh:2634
+msgid "Status:"
+msgstr ""
+
+#: lib/menu.sh:1960 lib/menu.sh:2187 lib/menu.sh:2416 lib/menu.sh:2566
+msgid "Enabled"
+msgstr ""
+
+#: lib/menu.sh:1961
+msgid "Required Cmd:"
+msgstr ""
+
+#: lib/menu.sh:1962 lib/menu.sh:2636
+msgid "Probe Cmd:"
+msgstr ""
+
+#: lib/menu.sh:1966 lib/menu.sh:2640
+msgid "── Commands & Survey ──"
+msgstr ""
+
+#: lib/menu.sh:1967
+msgid "Update Cmd:"
+msgstr ""
+
+#: lib/menu.sh:1968
+msgid "Check Cmd:"
+msgstr ""
+
+#: lib/menu.sh:1969 lib/menu.sh:2642
+msgid "Exit Code:"
+msgstr ""
+
+#: lib/menu.sh:1971 lib/menu.sh:2644
+msgid "Fallback Cmd:"
+msgstr ""
+
+#: lib/menu.sh:1972
+msgid "Dep Binary:"
+msgstr ""
+
+#: lib/menu.sh:1974
+msgid "── Confirmation & Flags ──"
+msgstr ""
+
+#: lib/menu.sh:1975
+msgid "Confirm Mode:"
+msgstr ""
+
+#: lib/menu.sh:1978
+msgid "Override Flag:"
+msgstr ""
+
+#: lib/menu.sh:1980
+msgid "Extra Flags:"
+msgstr ""
+
+#: lib/menu.sh:1982 lib/menu.sh:2655
+msgid "── Exclusions & Engine ──"
+msgstr ""
+
+#: lib/menu.sh:1983 lib/menu.sh:2656
+msgid "Lock File:"
+msgstr ""
+
+#: lib/menu.sh:1984 lib/menu.sh:2657
+msgid "Stall Timeout:"
+msgstr ""
+
+#: lib/menu.sh:1986
+msgid "Join Mode:"
+msgstr ""
+
+#: lib/menu.sh:1987 lib/menu.sh:2660
+msgid "Hold Cmd:"
+msgstr ""
+
+#: lib/menu.sh:1988 lib/menu.sh:2661
+msgid "Unhold Cmd:"
+msgstr ""
+
+#: lib/menu.sh:1989 lib/menu.sh:2662
+msgid "Post-Msg:"
+msgstr ""
+
+#: lib/menu.sh:1994
+#, sh-printf-format
+msgid "=== Review & Save Manager: %s ==="
+msgstr ""
+
+#: lib/menu.sh:2016
+#, sh-printf-format
+msgid ""
+"Enter required binary (command in PATH, 'none' to clear) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2022
+#, sh-printf-format
+msgid "Enter update command [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2037
+msgid "• Runs independently alongside all other managers."
+msgstr ""
+
+#: lib/menu.sh:2038
+msgid "• Creates a new mutually-exclusive category."
+msgstr ""
+
+#: lib/menu.sh:2041
+msgid "Belongs to this mutually-exclusive category."
+msgstr ""
+
+#: lib/menu.sh:2051 lib/menu.sh:3043
+msgid "Enter new group name: "
+msgstr ""
+
+#: lib/menu.sh:2076
+#, sh-printf-format
+msgid "Enter emoji icon [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2088
+#, sh-printf-format
+msgid "Highest Priority (P:%s) — Run as ★ Active Winner in '%s'"
+msgstr ""
+
+#: lib/menu.sh:2089
+#, sh-printf-format
+msgid "Fallback Priority (P:%s) — Run as ↳ Standby if others are missing"
+msgstr ""
+
+#: lib/menu.sh:2090
+msgid "Custom Priority Number...    — Enter integer manually"
+msgstr ""
+
+#: lib/menu.sh:2096
+#, sh-printf-format
+msgid "--- Select Priority in Group '%s' ---"
+msgstr ""
+
+#: lib/menu.sh:2105
+#, sh-printf-format
+msgid ""
+"Enter priority within group (integer, higher = preferred) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2111
+#, sh-printf-format
+msgid "Enter priority (integer, higher = preferred) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2117
+msgid "Priority must be an integer."
+msgstr ""
+
+#: lib/menu.sh:2121
+#, sh-printf-format
+msgid "Enter persistent flags (e.g. --needed, 'none' to clear) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2127
+#, sh-printf-format
+msgid ""
+"Enter color output flag (e.g. --color=always, 'none' to clear) [current: "
+"%s]: "
+msgstr ""
+
+#: lib/menu.sh:2133
+#, sh-printf-format
+msgid ""
+"Enter file conflict override flag (e.g. --overwrite '*', 'none' to clear) "
+"[current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2139
+#, sh-printf-format
+msgid ""
+"Enter package exclude flag (e.g. --ignore, 'none' to clear, press Enter to "
+"keep) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2147
+#, sh-printf-format
+msgid "Enter join mode (comma, space, or repeat) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2175
+msgid "--- ACTIONS ---"
+msgstr ""
+
+#: lib/menu.sh:2177
+msgid "Scan System for Tools (Auto-Enroll)"
+msgstr ""
+
+#: lib/menu.sh:2179
+msgid "Browse Official Catalog..."
+msgstr ""
+
+#: lib/menu.sh:2181
+msgid "Add Custom Package Manager..."
+msgstr ""
+
+#: lib/menu.sh:2188 lib/menu.sh:2417 lib/menu.sh:2567
+msgid "Disabled"
+msgstr ""
+
+#: lib/menu.sh:2202
+#, sh-printf-format
+msgid "--- [#%s] %s (%s) [Order P:%s] ---"
+msgstr ""
+
+#: lib/menu.sh:2218 lib/menu.sh:2257
+msgid "[✖ Missing]"
+msgstr ""
+
+#: lib/menu.sh:2218 lib/menu.sh:2257
+msgid "[x Missing]"
+msgstr ""
+
+#: lib/menu.sh:2220
+msgid "[⏸ Group Off]"
+msgstr ""
+
+#: lib/menu.sh:2220
+msgid "[-- Group Off]"
+msgstr ""
+
+#: lib/menu.sh:2243
+msgid "--- standalone (run independently) ---"
+msgstr ""
+
+#: lib/menu.sh:2253
+msgid "[★ Active]"
+msgstr ""
+
+#: lib/menu.sh:2253
+msgid "[* Active]"
+msgstr ""
+
+#: lib/menu.sh:2290
+msgid "Scan System for Tools"
+msgstr ""
+
+#: lib/menu.sh:2290
+msgid ""
+"Probes your system and automatically enrolls any installed package managers "
+"from the official catalog into Advance as clean symlinks."
+msgstr ""
+
+#: lib/menu.sh:2291
+msgid "Browse Official Catalog"
+msgstr ""
+
+#: lib/menu.sh:2291
+msgid ""
+"View all official recipes (system, containers, language runtimes, firmware) "
+"and easily enroll or un-enroll them."
+msgstr ""
+
+#: lib/menu.sh:2292
+msgid "Add Package Manager"
+msgstr ""
+
+#: lib/menu.sh:2292
+msgid ""
+"Register a new package manager or custom update script.\\n\\nYou can "
+"configure custom update commands, group priorities, auto-confirm flags, and "
+"required binaries."
+msgstr ""
+
+#: lib/menu.sh:2293
+msgid "Standalone Managers"
+msgstr ""
+
+#: lib/menu.sh:2293
+msgid "These managers run independently and do not compete with any group."
+msgstr ""
+
+#: lib/menu.sh:2294
+msgid "Actions"
+msgstr ""
+
+#: lib/menu.sh:2294
+msgid "Common management options."
+msgstr ""
+
+#: lib/menu.sh:2295
+msgid "Group Execution Header"
+msgstr ""
+
+#: lib/menu.sh:2295
+msgid ""
+"• Press Enter to toggle this group ON/OFF or adjust its execution order.\\n• "
+"Press Alt+Up / Alt+Down directly in the list to move this group earlier or "
+"later!\\n\\nPriority Rule:\\n• Groups run in descending order (#1 runs "
+"first, #2 second, etc.).\\n• Inside each group, only the ★ Active Winner "
+"runs; ↳ Standby managers act as automatic fallbacks."
+msgstr ""
+
+#: lib/menu.sh:2296
+msgid "Return to the configuration menu."
+msgstr ""
+
+#: lib/menu.sh:2297
+msgid "Select a manager to inspect its configuration."
+msgstr ""
+
+#: lib/menu.sh:2306
+msgid ""
+"Package Managers & Execution Order\n"
+"Alt+Up/Down: Reorder | Enter: Configure"
+msgstr ""
+
+#: lib/menu.sh:2413
+msgid "Disable Group"
+msgstr ""
+
+#: lib/menu.sh:2414
+msgid "Enable Group"
+msgstr ""
+
+#: lib/menu.sh:2423
+#, sh-printf-format
+msgid "%s (currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2424
+msgid "Promote Group to #1 (Run First)"
+msgstr ""
+
+#: lib/menu.sh:2425
+msgid "Move Group Up (Run Earlier)"
+msgstr ""
+
+#: lib/menu.sh:2426
+msgid "Move Group Down (Run Later)"
+msgstr ""
+
+#: lib/menu.sh:2427
+#, sh-printf-format
+msgid "Auto-Renumber Managers in '%s' (Clean 10, 20, 30...)"
+msgstr ""
+
+#: lib/menu.sh:2428
+#, sh-printf-format
+msgid "Set Custom Group Priority Number... (currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2433
+#, sh-printf-format
+msgid "--- Group: %s ---"
+msgstr ""
+
+#: lib/menu.sh:2448
+#, sh-printf-format
+msgid "Group '%s' promoted to #1 execution priority."
+msgstr ""
+
+#: lib/menu.sh:2452
+#, sh-printf-format
+msgid "Moved group '%s' earlier in execution order."
+msgstr ""
+
+#: lib/menu.sh:2456
+#, sh-printf-format
+msgid "Moved group '%s' later in execution order."
+msgstr ""
+
+#: lib/menu.sh:2463
+#, sh-printf-format
+msgid "Renumbered managers in '%s' cleanly without conflicts."
+msgstr ""
+
+#: lib/menu.sh:2466
+#, sh-printf-format
+msgid ""
+"Enter new execution priority for group '%s' (integer, higher runs first, "
+"currently %s): "
+msgstr ""
+
+#: lib/menu.sh:2473
+#, sh-printf-format
+msgid "Group '%s' priority set to %s."
+msgstr ""
+
+#: lib/menu.sh:2475
+msgid "Invalid priority. Must be an integer."
+msgstr ""
+
+#: lib/menu.sh:2486
+msgid "Probing system for installed catalog managers..."
+msgstr ""
+
+#: lib/menu.sh:2489
+msgid "Press Enter to continue..."
+msgstr ""
+
+#: lib/menu.sh:2528
+msgid "Manager not found."
+msgstr ""
+
+#: lib/menu.sh:2571
+msgid "ON"
+msgstr ""
+
+#: lib/menu.sh:2572
+msgid "OFF"
+msgstr ""
+
+#: lib/menu.sh:2578
+#, sh-printf-format
+msgid "Follow global (%s)"
+msgstr ""
+
+#: lib/menu.sh:2613
+#, sh-printf-format
+msgid "Toggle Status (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2614
+#, sh-printf-format
+msgid "Auto-Confirm (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2615
+#, sh-printf-format
+msgid "Set Priority / Order (Currently: P:%s)"
+msgstr ""
+
+#: lib/menu.sh:2616
+#, sh-printf-format
+msgid "Move to Group (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2617
+#, sh-printf-format
+msgid "Set Emoji (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2618
+#, sh-printf-format
+msgid "Set Required Binary (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2619
+#, sh-printf-format
+msgid "Configure Check Updates (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2620
+msgid "Set Update Command"
+msgstr ""
+
+#: lib/menu.sh:2621
+msgid "Set Flags & Extras"
+msgstr ""
+
+#: lib/menu.sh:2622
+msgid "Advanced Engine Settings (Probe, Lock, Timeout, Hold/Unhold, Post-Msg)"
+msgstr ""
+
+#: lib/menu.sh:2623
+msgid "Rename Manager"
+msgstr ""
+
+#: lib/menu.sh:2624
+msgid "Delete Manager"
+msgstr ""
+
+#: lib/menu.sh:2626
+msgid "Back to Manager List"
+msgstr ""
+
+#: lib/menu.sh:2647
+msgid "── Flags ──"
+msgstr ""
+
+#: lib/menu.sh:2648
+msgid "Persistent:"
+msgstr ""
+
+#: lib/menu.sh:2653
+msgid "Color:"
+msgstr ""
+
+#: lib/menu.sh:2658
+msgid "Flag:"
+msgstr ""
+
+#: lib/menu.sh:2659
+msgid "Join:"
+msgstr ""
+
+#: lib/menu.sh:2667
+#, sh-printf-format
+msgid "--- Manager: %s ---"
+msgstr ""
+
+#: lib/menu.sh:2681
+#, sh-printf-format
+msgid "Follow global     — Inherit global setting (currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2682
+msgid "ON unless forced  — Always auto-confirm with FLAGS_AUTO_CONFIRM"
+msgstr ""
+
+#: lib/menu.sh:2683
+msgid "OFF unless forced — Always prompt for manual confirmation"
+msgstr ""
+
+#: lib/menu.sh:2687
+#, sh-printf-format
+msgid "--- Select Auto-Confirm Mode for %s ---"
+msgstr ""
+
+#: lib/menu.sh:2693
+msgid "Auto-confirm mode set to: Follow global."
+msgstr ""
+
+#: lib/menu.sh:2698
+msgid "Auto-confirm mode set to: ON unless forced."
+msgstr ""
+
+#: lib/menu.sh:2703
+msgid "Auto-confirm mode set to: OFF unless forced."
+msgstr ""
+
+#: lib/menu.sh:2711
+#, sh-printf-format
+msgid "Promote to Active Winner (Top of '%s')"
+msgstr ""
+
+#: lib/menu.sh:2712
+msgid "Move Up One Position (Higher Priority)"
+msgstr ""
+
+#: lib/menu.sh:2713
+msgid "Move Down One Position (Lower Priority)"
+msgstr ""
+
+#: lib/menu.sh:2714
+#, sh-printf-format
+msgid "Demote to Last Fallback (Bottom of '%s')"
+msgstr ""
+
+#: lib/menu.sh:2715
+msgid "Enter Custom Priority Number... (auto-resolves conflicts)"
+msgstr ""
+
+#: lib/menu.sh:2720
+#, sh-printf-format
+msgid "--- Priority & Execution Order for %s (Group: %s) ---"
+msgstr ""
+
+#: lib/menu.sh:2729
+#, sh-printf-format
+msgid "Promoted '%s' to top of group '%s' (P:%s)."
+msgstr ""
+
+#: lib/menu.sh:2735
+#, sh-printf-format
+msgid "Moved '%s' up in group '%s' (P:%s)."
+msgstr ""
+
+#: lib/menu.sh:2741
+#, sh-printf-format
+msgid "Moved '%s' down in group '%s' (P:%s)."
+msgstr ""
+
+#: lib/menu.sh:2747
+#, sh-printf-format
+msgid "Moved '%s' to bottom of group '%s' (P:%s)."
+msgstr ""
+
+#: lib/menu.sh:2750
+#, sh-printf-format
+msgid ""
+"Enter priority within group '%s' (integer, higher = preferred, current: %s): "
+msgstr ""
+
+#: lib/menu.sh:2759
+#, sh-printf-format
+msgid "Priority updated to %s (group order kept conflict-free)."
+msgstr ""
+
+#: lib/menu.sh:2761 lib/menu.sh:2778
+msgid "Invalid priority number."
+msgstr ""
+
+#: lib/menu.sh:2767
+#, sh-printf-format
+msgid "Enter priority (integer, current: %s): "
+msgstr ""
+
+#: lib/menu.sh:2776
+#, sh-printf-format
+msgid "Priority updated to %s."
+msgstr ""
+
+#: lib/menu.sh:2783
+#, sh-printf-format
+msgid "Enter emoji icon (current: %s): "
+msgstr ""
+
+#: lib/menu.sh:2790
+msgid "Emoji updated."
+msgstr ""
+
+#: lib/menu.sh:2794
+msgid ""
+"Enter binary name that must exist in PATH ('none' or 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+
+#: lib/menu.sh:2795
+#, sh-printf-format
+msgid "Required Binary [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2802
+msgid "Required binary check cleared."
+msgstr ""
+
+#: lib/menu.sh:2807
+#, sh-printf-format
+msgid "Required binary check updated to: %s."
+msgstr ""
+
+#: lib/menu.sh:2814
+msgid "Enter command to apply package updates (mandatory):"
+msgstr ""
+
+#: lib/menu.sh:2815
+#, sh-printf-format
+msgid "Update Command (current: %s): "
+msgstr ""
+
+#: lib/menu.sh:2822
+msgid "Update command updated."
+msgstr ""
+
+#: lib/menu.sh:2824
+msgid "Update command cannot be empty."
+msgstr ""
+
+#: lib/menu.sh:2836
+#, sh-printf-format
+msgid "%s [join: %s]"
+msgstr ""
+
+#: lib/menu.sh:2839
+#, sh-printf-format
+msgid "Auto-Confirm Flag / Preset    (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2840
+#, sh-printf-format
+msgid "Manual Interactive Flag      (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2841
+#, sh-printf-format
+msgid "File Conflict Override Flag  (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2842
+#, sh-printf-format
+msgid "Persistent Extra Flags       (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2843
+#, sh-printf-format
+msgid "Color Output Flag            (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2844
+#, sh-printf-format
+msgid "Package Exclude Flag & Join  (Currently: %s)"
+msgstr ""
+
+#: lib/menu.sh:2846
+msgid "Back to Manager Menu"
+msgstr ""
+
+#: lib/menu.sh:2851
+msgid "Auto-Confirm Flag / Preset"
+msgstr ""
+
+#: lib/menu.sh:2851
+msgid ""
+"Flag passed during automatic/unattended runs (e.g. -y, --noconfirm, none, or "
+"yes |).\\nMutually exclusive with Manual Interactive Flag."
+msgstr ""
+
+#: lib/menu.sh:2852
+msgid "Manual Interactive Flag"
+msgstr ""
+
+#: lib/menu.sh:2852
+msgid ""
+"Flag passed during manual runs when interactive confirmation is requested "
+"(e.g. --interactive).\\nMutually exclusive with Auto-Confirm Flag."
+msgstr ""
+
+#: lib/menu.sh:2853
+msgid "File Conflict Override Flag"
+msgstr ""
+
+#: lib/menu.sh:2853
+msgid ""
+"Flag used during automatic retry when a file conflict is detected (e.g. --"
+"overwrite \"*\", --force-overwrite)."
+msgstr ""
+
+#: lib/menu.sh:2854
+msgid "Persistent Extra Flags"
+msgstr ""
+
+#: lib/menu.sh:2854
+msgid ""
+"Flags always passed to the update command on every run (e.g. --needed --"
+"devel)."
+msgstr ""
+
+#: lib/menu.sh:2855
+msgid "Color Output Flag"
+msgstr ""
+
+#: lib/menu.sh:2855
+msgid ""
+"Flag to force colored output when Advance color output is enabled (e.g. --"
+"color=always)."
+msgstr ""
+
+#: lib/menu.sh:2856
+msgid "Package Exclude Flag & Join"
+msgstr ""
+
+#: lib/menu.sh:2856
+msgid ""
+"Flag to exclude packages held from updates (e.g. --ignore, --exclude=)."
+"\\nJoin mode specifies how multiple packages are joined (comma, space, or "
+"repeat)."
+msgstr ""
+
+#: lib/menu.sh:2857
+msgid "Select a flag to edit."
+msgstr ""
+
+#: lib/menu.sh:2859
+#, sh-printf-format
+msgid "--- Flags & Extras for %s ---"
+msgstr ""
+
+#: lib/menu.sh:2880
+msgid "Auto-confirm flag updated."
+msgstr ""
+
+#: lib/menu.sh:2883
+msgid ""
+"Enter manual interactive flag (e.g. --interactive, 'clear' to remove, press "
+"Enter to keep):"
+msgstr ""
+
+#: lib/menu.sh:2884
+#, sh-printf-format
+msgid "Interactive Flag [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2892
+msgid "Manual interactive flag cleared."
+msgstr ""
+
+#: lib/menu.sh:2899
+msgid "Manual interactive flag set (auto-confirm flag cleared)."
+msgstr ""
+
+#: lib/menu.sh:2902
+msgid ""
+"Enter file conflict override flag (e.g. --overwrite '*', 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+
+#: lib/menu.sh:2903
+#, sh-printf-format
+msgid "Override Flag [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2910
+msgid "Override flag cleared."
+msgstr ""
+
+#: lib/menu.sh:2915
+msgid "File conflict override flag updated."
+msgstr ""
+
+#: lib/menu.sh:2918
+msgid ""
+"Enter persistent extra flags (e.g. --needed --devel, 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+
+#: lib/menu.sh:2919
+#, sh-printf-format
+msgid "Persistent Flags [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2926
+msgid "Persistent flags cleared."
+msgstr ""
+
+#: lib/menu.sh:2931
+msgid "Persistent flags updated."
+msgstr ""
+
+#: lib/menu.sh:2934
+msgid ""
+"Enter color output flag (e.g. --color=always, 'clear' to remove, press Enter "
+"to keep):"
+msgstr ""
+
+#: lib/menu.sh:2935
+#, sh-printf-format
+msgid "Color Flag [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2942
+msgid "Color flag cleared."
+msgstr ""
+
+#: lib/menu.sh:2947
+msgid "Color output flag updated."
+msgstr ""
+
+#: lib/menu.sh:2950
+msgid ""
+"Enter package exclude flag (e.g. --ignore, --exclude=, 'clear' to remove, "
+"press Enter to keep):"
+msgstr ""
+
+#: lib/menu.sh:2951
+#, sh-printf-format
+msgid "Exclude Flag [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2958
+msgid "Package exclude flag cleared."
+msgstr ""
+
+#: lib/menu.sh:2964
+#, sh-printf-format
+msgid "Enter exclude join mode (comma, space, or repeat) [current: %s]: "
+msgstr ""
+
+#: lib/menu.sh:2976
+msgid "Package exclude configuration updated."
+msgstr ""
+
+#: lib/menu.sh:2986
+msgid "Enter new name: "
+msgstr ""
+
+#: lib/menu.sh:3019
+#, sh-printf-format
+msgid "Renamed manager to '%s'."
+msgstr ""
+
+#: lib/menu.sh:3035
+msgid "(new group)"
+msgstr ""
+
+#: lib/menu.sh:3037
+#, sh-printf-format
+msgid "Move '%s' to which group?"
+msgstr ""
+
+#: lib/menu.sh:3054
+#, sh-printf-format
+msgid "Manager '%s' is already in %s."
+msgstr ""
+
+#: lib/menu.sh:3072
+#, sh-printf-format
+msgid ""
+"Auto-assigned conflict-free priority P:%s in group '%s' (avoiding '%s')."
+msgstr ""
+
+#: lib/menu.sh:3090
+#, sh-printf-format
+msgid "Moved '%s' to %s."
+msgstr ""
+
+#: lib/menu.sh:3095
+#, sh-printf-format
+msgid "Are you sure you want to delete manager '%s'? [y/N]: "
+msgstr ""
+
+#: lib/menu.sh:3101
+#, sh-printf-format
+msgid "Deleted manager '%s'."
+msgstr ""
+
+#: lib/menu.sh:3129
+msgid "requires Checkpoint"
+msgstr ""
+
+#: lib/menu.sh:3133
+#, sh-printf-format
+msgid "Pre-Update Snapshot        %s%s"
+msgstr ""
+
+#: lib/menu.sh:3134
+#, sh-printf-format
+msgid "Post-Update Snapshot       %s%s"
+msgstr ""
+
+#: lib/menu.sh:3135
+#, sh-printf-format
+msgid "Mark Pre-Snap as [KEEP]    %s%s"
+msgstr ""
+
+#: lib/menu.sh:3136
+#, sh-printf-format
+msgid "Mark Post-Snap as [KEEP]   %s%s"
+msgstr ""
+
+#: lib/menu.sh:3137
+#, sh-printf-format
+msgid "Auto-Cleanup Old Snaps     %s%s"
+msgstr ""
+
+#: lib/menu.sh:3138
+#, sh-printf-format
+msgid "Snapshot Minimum Age       %s%s"
+msgstr ""
+
+#: lib/menu.sh:3145
+#, sh-printf-format
+msgid "Skip Checkpoint Warning    %s"
+msgstr ""
+
+#: lib/menu.sh:3151 lib/menu.sh:3223 lib/menu.sh:3325
+msgid "Back to Main Menu"
+msgstr ""
+
+#: lib/menu.sh:3159
+msgid "Pre-Update Snapshot"
+msgstr ""
+
+#: lib/menu.sh:3159
+msgid ""
+"Creates an automatic system backup right BEFORE any packages are downloaded "
+"or updated.\\n\\nWhy use this?\\nIf an update fails halfway or corrupts your "
+"display drivers, you can revert back to your exact previous state in seconds."
+"\\n\\nExample:\\nA kernel update causes a black screen on boot. Reboot into "
+"your GRUB or systemd-boot menu, select the pre-update snapshot, and your "
+"computer works again.\\n\\nDefault: true"
+msgstr ""
+
+#: lib/menu.sh:3160
+msgid "Post-Update Snapshot"
+msgstr ""
+
+#: lib/menu.sh:3160
+msgid ""
+"Creates an automatic system backup immediately AFTER all updates finish "
+"successfully.\\n\\nWhy use this?\\nMarks a verified \"known-good\" "
+"checkpoint with all your newest package updates in place.\\n\\nDefault: true"
+msgstr ""
+
+#: lib/menu.sh:3161
+msgid "Protect Pre-Snap [KEEP]"
+msgstr ""
+
+#: lib/menu.sh:3161
+msgid ""
+"Locks pre-update backups so automated cleanup tools will NEVER delete them."
+"\\n\\nWhy use this?\\nNormal snapshots are deleted when the snapshot limit "
+"is reached. A [KEEP] snapshot is permanent until you manually delete it."
+"\\n\\nExample:\\nBefore doing a massive distribution upgrade, keeping the "
+"backup guarantees you can restore it weeks later.\\n\\nDefault: false"
+msgstr ""
+
+#: lib/menu.sh:3162
+msgid "Protect Post-Snap [KEEP]"
+msgstr ""
+
+#: lib/menu.sh:3162
+msgid ""
+"Locks post-update backups with the [KEEP] tag so they are never deleted by "
+"auto-cleanup.\\n\\nDefault: false"
+msgstr ""
+
+#: lib/menu.sh:3163
+msgid "Auto-Cleanup Old Snapshots"
+msgstr ""
+
+#: lib/menu.sh:3163
+msgid ""
+"Automatically prunes older unkept backups when you exceed the retention "
+"limit configured in Checkpoint (default: 6).\\n\\nWhy use this?\\nPrevents "
+"your hard drive or SSD from filling up with old backups over time. Protected "
+"[KEEP] backups are never deleted.\\n\\nDefault: true"
+msgstr ""
+
+#: lib/menu.sh:3164
+msgid "Snapshot Minimum Age"
+msgstr ""
+
+#: lib/menu.sh:3164
+msgid ""
+"Skips creating a new pre-snapshot if a recent backup was already created "
+"within this time window.\\n\\nWhy use this?\\nIf you run Advance multiple "
+"times in a row, this prevents wasting disk space on redundant snapshots."
+"\\n\\nSupported Formats:\\n  • 30s (30 seconds)\\n  • 10m (10 minutes)\\n  • "
+"2h  (2 hours)\\n  • 1d  (1 day)\\n\\nLeave empty to always create snapshots."
+msgstr ""
+
+#: lib/menu.sh:3165
+msgid "Skip Checkpoint Warning"
+msgstr ""
+
+#: lib/menu.sh:3165
+msgid ""
+"When Checkpoint is not installed, Advance asks whether to proceed without "
+"snapshots.\\n\\nTurning this ON permanently suppresses the prompt and always "
+"proceeds directly with snapshots disabled, showing a reminder instead."
+"\\n\\nDefault: false"
+msgstr ""
+
+#: lib/menu.sh:3166 lib/menu.sh:3236 lib/menu.sh:3337
+msgid "Select an option to view details and examples."
+msgstr ""
+
+#: lib/menu.sh:3168
+msgid "--- Snapshots & Safety Settings ---"
+msgstr ""
+
+#: lib/menu.sh:3198
+#, sh-printf-format
+msgid "Enter minimum age (e.g. 10m, 2h, 1d, current: %s): "
+msgstr ""
+
+#: lib/menu.sh:3217
+#, sh-printf-format
+msgid "Global Auto-Confirm        %s"
+msgstr ""
+
+#: lib/menu.sh:3218
+#, sh-printf-format
+msgid "Stalled-Command Watchdog   %s"
+msgstr ""
+
+#: lib/menu.sh:3219
+#, sh-printf-format
+msgid "Auto-Retries Limit         %s"
+msgstr ""
+
+#: lib/menu.sh:3220
+#, sh-printf-format
+msgid "Infinite Retries Mode      %s"
+msgstr ""
+
+#: lib/menu.sh:3221
+#, sh-printf-format
+msgid "Self-Update Check          %s"
+msgstr ""
+
+#: lib/menu.sh:3231
+msgid "Global Auto-Confirm"
+msgstr ""
+
+#: lib/menu.sh:3231
+msgid ""
+"When enabled, Advance automatically appends auto-confirm flags (e.g. --"
+"noconfirm, -y) to update commands for all managers set to \"Follow global\"."
+"\\n\\nWhen disabled, managers will prompt you interactively unless their per-"
+"manager setting is \"ON unless forced\".\\n\\nDefault: true (seamless "
+"updates)"
+msgstr ""
+
+#: lib/menu.sh:3232
+msgid "Stalled-Command Inactivity Watchdog"
+msgstr ""
+
+#: lib/menu.sh:3232
+msgid ""
+"Monitors running update commands for output activity and triggers a stall "
+"alert if no output is produced for this timeframe.\\n\\nWhy use this?\\nIf a "
+"package manager freezes due to an unreachable mirror, hung TCP connection, "
+"or silent prompt, Advance will detect the stall and alert you with an "
+"audible bell and desktop notification, offering to Wait, Terminate & "
+"Escalate, or Abort.\\n\\nValues:\\n• 0 or off: Disabled by default (commands "
+"run indefinitely until completion or Ctrl+C)\\n• Duration: 180s, 3m, 300s "
+"(alerts if no output is produced for this duration)\\n\\nNote: Individual "
+"managers can override this in their Advanced Engine Settings.\\n\\nDefault: "
+"0 (disabled)"
+msgstr ""
+
+#: lib/menu.sh:3233
+msgid "Auto-Retries Limit"
+msgstr ""
+
+#: lib/menu.sh:3233
+msgid ""
+"How many times Advance silently retries a failed command before stopping to "
+"ask you what to do.\\n\\nWhy use this?\\nGreat for handling brief network "
+"glitches or mirror timeouts during package downloads without stopping."
+"\\n\\nValues:\\n• 0: Stop and ask immediately on error\\n• 1, 2, 3...: Retry "
+"up to N times before asking\\n\\nDefault: 1"
+msgstr ""
+
+#: lib/menu.sh:3234
+msgid "Infinite Retries Mode"
+msgstr ""
+
+#: lib/menu.sh:3234
+msgid ""
+"Continuously retries failed commands until they succeed.\\n\\nWhy use this?"
+"\\nIdeal for unattended background updates or very flaky, slow, or rural "
+"internet connections.\\n\\nCaution:\\nIf a package has a broken dependency "
+"or conflict, this will loop until manually cancelled with Ctrl+C."
+"\\n\\nDefault: false"
+msgstr ""
+
+#: lib/menu.sh:3235
+msgid "Self-Update Check"
+msgstr ""
+
+#: lib/menu.sh:3235
+msgid ""
+"Controls how Advance checks for new versions and commits from GitHub."
+"\\n\\nModes:\\n• prompt: Interactive banner asking [Y/n/a/d] when updates "
+"are found (Default)\\n• notify: Non-intrusive notification banner only "
+"(never pauses CLI)\\n• auto: Silently and automatically update Advance "
+"before running tasks\\n• off: Disable automatic update checks "
+"entirely\\n\\nDefault: prompt"
+msgstr ""
+
+#: lib/menu.sh:3238
+msgid "--- Execution & Error Handling ---"
+msgstr ""
+
+#: lib/menu.sh:3262
+msgid "0 (disabled)"
+msgstr ""
+
+#: lib/menu.sh:3264
+#, sh-printf-format
+msgid ""
+"Enter default inactivity timeout (e.g. 180s, 3m, 0 to disable) [current: %s]:"
+msgstr ""
+
+#: lib/menu.sh:3271
+msgid "Default stalled-command watchdog disabled."
+msgstr ""
+
+#: lib/menu.sh:3278
+#, sh-printf-format
+msgid "Default stalled-command watchdog set to %ss."
+msgstr ""
+
+#: lib/menu.sh:3286
+#, sh-printf-format
+msgid "Enter retry limit (0 for always ask, current: %s): "
+msgstr ""
+
+#: lib/menu.sh:3293
+msgid ""
+"prompt  — Interactive banner: ask [Y/n/a/d] when update is available "
+"(Default)"
+msgstr ""
+
+#: lib/menu.sh:3294
+msgid "notify  — Notification banner only (never pauses execution)"
+msgstr ""
+
+#: lib/menu.sh:3295
+msgid "auto    — Automatically update before running tasks"
+msgstr ""
+
+#: lib/menu.sh:3296
+msgid "off     — Disable automatic self-update checks"
+msgstr ""
+
+#: lib/menu.sh:3300
+#, sh-printf-format
+msgid "Select Self-Update Check Mode (Current: %s)"
+msgstr ""
+
+#: lib/menu.sh:3320
+#, sh-printf-format
+msgid "Terminal Icons / Emojis    %s"
+msgstr ""
+
+#: lib/menu.sh:3321
+#, sh-printf-format
+msgid "ANSI Syntax Colors         %s"
+msgstr ""
+
+#: lib/menu.sh:3322
+#, sh-printf-format
+msgid "Language                   %s"
+msgstr ""
+
+#: lib/menu.sh:3323 lib/menu.sh:3336
+msgid "Reset Dismissed Messages"
+msgstr ""
+
+#: lib/menu.sh:3333
+msgid "Terminal Icons / Emojis"
+msgstr ""
+
+#: lib/menu.sh:3333
+msgid ""
+"Displays friendly graphical icons (📦, 🖥️, ✅, ⚠️, ❌) next to tasks and "
+"headers.\\n\\nWhen to turn off:\\nIf your terminal font does not support "
+"emojis and shows them as empty rectangles [▯] or question marks [?]."
+"\\n\\nDefault: true"
+msgstr ""
+
+#: lib/menu.sh:3334
+msgid "ANSI Syntax Colors"
+msgstr ""
+
+#: lib/menu.sh:3334
+msgid ""
+"Color-codes commands, statuses, and headers (green for success, red for "
+"errors, cyan for info).\\n\\nWhen to turn off:\\nIf using a monochrome "
+"terminal or piping output to plain text files.\\n\\nDefault: true"
+msgstr ""
+
+#: lib/menu.sh:3335
+msgid "Interface Language"
+msgstr ""
+
+#: lib/menu.sh:3335
+msgid ""
+"Select the display language for Advance menus and messages.\\n\\n• auto: "
+"Follow your system locale (LC_ALL / LANG)\\n• en:   English\\n• Other "
+"installed locales (e.g. it)\\n\\nDefault: auto"
+msgstr ""
+
+#: lib/menu.sh:3336
+msgid ""
+"Advance displays helpful tips and suggestions that can be permanently "
+"dismissed by pressing 'D'.\\n\\nSelecting this option clears the list of "
+"dismissed messages so they can appear again if triggered."
+msgstr ""
+
+#: lib/menu.sh:3339
+msgid "--- Interface & Appearance ---"
+msgstr ""
+
+#: lib/menu.sh:3366
+msgid "auto — Follow system locale"
+msgstr ""
+
+#: lib/menu.sh:3367
+msgid "en   — English"
+msgstr ""
+
+#: lib/menu.sh:3368
+msgid "it   — Italiano"
+msgstr ""
+
+#: lib/menu.sh:3374
+#, sh-printf-format
+msgid "Select Interface Language (Current: %s)"
+msgstr ""
+
+#: lib/menu.sh:3385
+msgid "Dismissed messages have been reset."
+msgstr ""
+
+#: lib/menu.sh:3387
+msgid "No dismissed messages to reset."
+msgstr ""
+
+#: lib/menu.sh:3419 lib/menu.sh:3451
+msgid "View Changelog / What's New"
+msgstr ""
+
+#: lib/menu.sh:3420
+msgid "Browse version release notes and update history."
+msgstr ""
+
+#: lib/menu.sh:3422
+msgid "Select this item to open the interactive version browser."
+msgstr ""
+
+#: lib/menu.sh:3428
+msgid "Features in Development (Upcoming)"
+msgstr ""
+
+#: lib/menu.sh:3429
+msgid "Upcoming user-facing features planned for future releases."
+msgstr ""
+
+#: lib/menu.sh:3435 lib/menu.sh:3454
+msgid "Save and Return"
+msgstr ""
+
+#: lib/menu.sh:3436
+#, sh-printf-format
+msgid ""
+"Permanently write all changes made during this session to your configuration "
+"file (%s)."
+msgstr ""
+
+#: lib/menu.sh:3440 lib/menu.sh:3455
+msgid "Discard and Exit"
+msgstr ""
+
+#: lib/menu.sh:3441
+msgid ""
+"Revert all settings back to their original values from when this menu was "
+"opened and exit."
+msgstr ""
+
+#: lib/menu.sh:3447 lib/menu.sh:3460
+msgid "Package Managers"
+msgstr ""
+
+#: lib/menu.sh:3448
+msgid "Snapshots & Safety (Checkpoint)"
+msgstr ""
+
+#: lib/menu.sh:3449 lib/menu.sh:3488
+msgid "Execution & Error Handling"
+msgstr ""
+
+#: lib/menu.sh:3450 lib/menu.sh:3499
+msgid "Interface & Appearance"
+msgstr ""
+
+#: lib/menu.sh:3452
+msgid "Features in Development [Preview]"
+msgstr ""
+
+#: lib/menu.sh:3461
+msgid ""
+"Linux uses package managers to install and update apps and system tools."
+msgstr ""
+
+#: lib/menu.sh:3463
+msgid "Here you can:"
+msgstr ""
+
+#: lib/menu.sh:3464
+msgid "• Enable or disable specific managers"
+msgstr ""
+
+#: lib/menu.sh:3465
+msgid "• Reorder group & manager priorities (Alt+Up / Alt+Down)"
+msgstr ""
+
+#: lib/menu.sh:3466
+msgid "• Add new community or custom updater scripts"
+msgstr ""
+
+#: lib/menu.sh:3468
+msgid "Active Execution Plan:"
+msgstr ""
+
+#: lib/menu.sh:3473
+msgid "Snapshots & Safety"
+msgstr ""
+
+#: lib/menu.sh:3474
+msgid ""
+"Snapshots are instant system savepoints. If an update breaks your display "
+"drivers or Wi-Fi, you can revert back to how your system was before the "
+"update in seconds."
+msgstr ""
+
+#: lib/menu.sh:3476
+msgid "Requires Checkpoint utility."
+msgstr ""
+
+#: lib/menu.sh:3478 lib/menu.sh:3491 lib/menu.sh:3502
+msgid "Current Settings:"
+msgstr ""
+
+#: lib/menu.sh:3479
+msgid "Pre-Update Backup:"
+msgstr ""
+
+#: lib/menu.sh:3480
+msgid "Post-Update Backup:"
+msgstr ""
+
+#: lib/menu.sh:3481
+msgid "Protect Pre-Snap:"
+msgstr ""
+
+#: lib/menu.sh:3482
+msgid "Protect Post-Snap:"
+msgstr ""
+
+#: lib/menu.sh:3483
+msgid "Auto-Cleanup Old:"
+msgstr ""
+
+#: lib/menu.sh:3484
+msgid "Snapshot Min Age:"
+msgstr ""
+
+#: lib/menu.sh:3489
+msgid ""
+"Controls how Advance handles network drops, download errors, and auto-"
+"confirmation."
+msgstr ""
+
+#: lib/menu.sh:3492
+msgid "Global Auto-Confirm:"
+msgstr ""
+
+#: lib/menu.sh:3493
+msgid "Auto-Retries Limit:"
+msgstr ""
+
+#: lib/menu.sh:3494
+msgid "Infinite Retries:"
+msgstr ""
+
+#: lib/menu.sh:3495
+msgid "Self-Update Check:"
+msgstr ""
+
+#: lib/menu.sh:3500
+msgid "Customize visual styling in your terminal window."
+msgstr ""
+
+#: lib/menu.sh:3503
+msgid "Icons / Emojis:"
+msgstr ""
+
+#: lib/menu.sh:3504
+msgid "Syntax Colors:"
+msgstr ""
+
+#: lib/menu.sh:3505
+msgid "Language:"
+msgstr ""
+
+#: lib/menu.sh:3522
+msgid "Select a category to view details and options."
+msgstr ""
+
+#: lib/menu.sh:3525
+msgid "--- Advance Configuration Hub ---"
+msgstr ""
+
+#: lib/menu.sh:3561 lib/menu.sh:3568
+msgid "Press Enter to return to configuration menu..."
+msgstr ""
+
+#: lib/menu.sh:3570
+msgid "Configuration saved successfully."
+msgstr ""
+
+#: lib/menu.sh:3581
+msgid "Changes discarded."
+msgstr ""
+
+#: lib/menu.sh:3590
+msgid "Self-update requires tar."
+msgstr ""
+
+#: lib/menu.sh:3608
+#, sh-printf-format
+msgid "Unsupported install channel '%s' in %s."
+msgstr ""
+
+#: lib/menu.sh:3624 lib/menu.sh:3797
+msgid "Another Advance self-update is already in progress."
+msgstr ""
+
+#: lib/menu.sh:3639
+msgid "Checking for Advance updates..."
+msgstr ""
+
+#: lib/menu.sh:3663
+#, sh-printf-format
+msgid "Downloading Advance v%s (build %s)..."
+msgstr ""
+
+#: lib/menu.sh:3665
+#, sh-printf-format
+msgid "Downloading Advance v%s..."
+msgstr ""
+
+#: lib/menu.sh:3670
+msgid "Failed to extract Advance update archive."
+msgstr ""
+
+#: lib/menu.sh:3676
+msgid "Downloaded archive is missing required Advance files."
+msgstr ""
+
+#: lib/menu.sh:3692
+#, sh-printf-format
+msgid "Failed to replace %s; restored previous installation."
+msgstr ""
+
+#: lib/menu.sh:3696 lib/menu.sh:3873
+msgid "Retrying pending installation..."
+msgstr ""
+
+#: lib/menu.sh:3698 lib/menu.sh:3875
+msgid "Repairing Advance installation..."
+msgstr ""
+
+#: lib/menu.sh:3705 lib/menu.sh:3879
+msgid ""
+"Cannot record pending installation. Self-update stopped before running the "
+"installer."
+msgstr ""
+
+#: lib/menu.sh:3711
+msgid ""
+"Update download completed, but installation failed. Retry self-update to "
+"finish installation."
+msgstr ""
+
+#: lib/menu.sh:3715 lib/menu.sh:3889
+msgid "Installation completed, but pending-install state could not be cleared."
+msgstr ""
+
+#: lib/menu.sh:3721 lib/menu.sh:3895
+#, sh-printf-format
+msgid "Advance is already up to date (v%s)."
+msgstr ""
+
+#: lib/menu.sh:3737 lib/menu.sh:3911
+#, sh-printf-format
+msgid "Advance updated successfully to v%s!"
+msgstr ""
+
+#: lib/menu.sh:3739 lib/menu.sh:3913
+#, sh-printf-format
+msgid "What's New in v%s:"
+msgstr ""
+
+#: lib/menu.sh:3743 lib/menu.sh:3917
+#, sh-printf-format
+msgid "Advance installation repaired (v%s)."
+msgstr ""
+
+#: lib/menu.sh:3755
+#, sh-printf-format
+msgid "Unknown self-update option: %s"
+msgstr ""
+
+#: lib/menu.sh:3761
+msgid "Source repo not found."
+msgstr ""
+
+#: lib/menu.sh:3762
+#, sh-printf-format
+msgid "Reinstall public Advance with: %s"
+msgstr ""
+
+#: lib/menu.sh:3766
+#, sh-printf-format
+msgid "No installer found in %s."
+msgstr ""
+
+#: lib/menu.sh:3767
+msgid ""
+"This copy of Advance was installed by a package manager; update it with your "
+"system package manager instead."
+msgstr ""
+
+#: lib/menu.sh:3777
+msgid "Git is required for self-update."
+msgstr ""
+
+#: lib/menu.sh:3788
+msgid "Self-update requires a Git checkout with a valid commit."
+msgstr ""
+
+#: lib/menu.sh:3803
+msgid ""
+"Self-update cannot update a detached HEAD. Switch to the branch you want to "
+"update first."
+msgstr ""
+
+#: lib/menu.sh:3804
+#, sh-printf-format
+msgid "Run: git -C \"%s\" checkout master"
+msgstr ""
+
+#: lib/menu.sh:3808
+msgid ""
+"Self-update stopped: uncommitted tracked changes exist. Commit or stash your "
+"changes, then retry."
+msgstr ""
+
+#: lib/menu.sh:3811
+msgid "Stash these local changes automatically and continue updating? [y/N]: "
+msgstr ""
+
+#: lib/menu.sh:3819
+#, sh-printf-format
+msgid "Stashed local changes as '%s'."
+msgstr ""
+
+#: lib/menu.sh:3820
+#, sh-printf-format
+msgid "Restore them later with: git -C \"%s\" stash pop"
+msgstr ""
+
+#: lib/menu.sh:3822
+msgid "Could not stash local changes. Self-update stopped."
+msgstr ""
+
+#: lib/menu.sh:3826
+msgid "Self-update cancelled. Local changes were preserved."
+msgstr ""
+
+#: lib/menu.sh:3830
+#, sh-printf-format
+msgid ""
+"To save them and retry: git -C \"%s\" stash push -m \"before self-update\""
+msgstr ""
+
+#: lib/menu.sh:3835
+msgid "Self-update requires a configured origin remote. No remote was changed."
+msgstr ""
+
+#: lib/menu.sh:3836
+#, sh-printf-format
+msgid "For public installs, run: git -C \"%s\" remote add origin %s"
+msgstr ""
+
+#: lib/menu.sh:3839
+#, sh-printf-format
+msgid "Checking for updates in %s (origin/%s)..."
+msgstr ""
+
+#: lib/menu.sh:3846
+#, sh-printf-format
+msgid "Your local branch has %s commit(s) not on origin/%s."
+msgstr ""
+
+#: lib/menu.sh:3847
+#, sh-printf-format
+msgid "Review with: git -C \"%s\" log --oneline origin/%s..HEAD"
+msgstr ""
+
+#: lib/menu.sh:3848
+#, sh-printf-format
+msgid ""
+"To discard local commits and match origin/%s: git -C \"%s\" reset --hard "
+"origin/%s"
+msgstr ""
+
+#: lib/menu.sh:3885
+msgid ""
+"Git update completed, but installation failed. Retry self-update to finish "
+"installation."
+msgstr ""
+
+#: lib/menu.sh:3930
+msgid "Updating companion tool (checkpoint)..."
+msgstr ""
+
+#: lib/menu.sh:3934
+msgid ""
+"Advance is up to date, but Checkpoint self-update failed. Retry with: "
+"checkpoint self-update"
+msgstr ""
+
+#: lib/menu.sh:3944
+msgid "Morning: Daily at 09:00"
+msgstr ""
+
+#: lib/menu.sh:3945
+msgid "Evening: Daily at 18:00"
+msgstr ""
+
+#: lib/menu.sh:3946
+msgid "Daily: Every night at 00:00"
+msgstr ""
+
+#: lib/menu.sh:3947
+msgid "Weekly: Every Sunday at 00:00"
+msgstr ""
+
+#: lib/menu.sh:3948
+msgid "Startup: 5 minutes after boot"
+msgstr ""
+
+#: lib/menu.sh:3949
+msgid "Custom Calendar/Interval..."
+msgstr ""
+
+#: lib/menu.sh:3951
+msgid "Disable/Remove active schedule"
+msgstr ""
+
+#: lib/menu.sh:3956
+msgid "--- Auto-Update Scheduler ---"
+msgstr ""
+
+#: lib/menu.sh:3967
+msgid "Auto-update schedule disabled and removed."
+msgstr ""
+
+#: lib/menu.sh:3983
+msgid "Days of Week"
+msgstr ""
+
+#: lib/menu.sh:3984
+msgid "Days of Month"
+msgstr ""
+
+#: lib/menu.sh:3985
+msgid "Repeating Interval (Hourly, Daily, Monthly, Yearly)"
+msgstr ""
+
+#: lib/menu.sh:3986
+msgid "Raw Systemd Timer Expression"
+msgstr ""
+
+#: lib/menu.sh:3989
+msgid "--- Custom Schedule Builder ---"
+msgstr ""
+
+#: lib/menu.sh:3995
+msgid "Monday"
+msgstr ""
+
+#: lib/menu.sh:3996
+msgid "Tuesday"
+msgstr ""
+
+#: lib/menu.sh:3997
+msgid "Wednesday"
+msgstr ""
+
+#: lib/menu.sh:3998
+msgid "Thursday"
+msgstr ""
+
+#: lib/menu.sh:3999
+msgid "Friday"
+msgstr ""
+
+#: lib/menu.sh:4000
+msgid "Saturday"
+msgstr ""
+
+#: lib/menu.sh:4001
+msgid "Sunday"
+msgstr ""
+
+#: lib/menu.sh:4004
+msgid "Select days (TAB: toggle, ENTER: confirm)"
+msgstr ""
+
+#: lib/menu.sh:4013 lib/menu.sh:4022 lib/menu.sh:4055 lib/menu.sh:4063
+#: lib/menu.sh:4071
+msgid "Enter hour of execution (0-23) [4]: "
+msgstr ""
+
+#: lib/menu.sh:4019
+msgid "Enter days of month (comma-separated, e.g. 1,15) [1]: "
+msgstr ""
+
+#: lib/menu.sh:4029
+msgid "Hours"
+msgstr ""
+
+#: lib/menu.sh:4030
+msgid "Days"
+msgstr ""
+
+#: lib/menu.sh:4031
+msgid "Months"
+msgstr ""
+
+#: lib/menu.sh:4032
+msgid "Years"
+msgstr ""
+
+#: lib/menu.sh:4035
+msgid "Select repeating unit"
+msgstr ""
+
+#: lib/menu.sh:4041
+msgid "Every 2 hours"
+msgstr ""
+
+#: lib/menu.sh:4042
+msgid "Every 4 hours"
+msgstr ""
+
+#: lib/menu.sh:4043
+msgid "Every 6 hours"
+msgstr ""
+
+#: lib/menu.sh:4044
+msgid "Every 12 hours"
+msgstr ""
+
+#: lib/menu.sh:4047
+msgid "Select interval"
+msgstr ""
+
+#: lib/menu.sh:4052
+msgid "Enter repeating interval in days (e.g. 3 for every 3 days) [1]: "
+msgstr ""
+
+#: lib/menu.sh:4060
+msgid "Enter repeating interval in months (e.g. 2 for every 2 months) [1]: "
+msgstr ""
+
+#: lib/menu.sh:4068
+msgid "Enter repeating interval in years (e.g. 1 for every year) [1]: "
+msgstr ""
+
+#: lib/menu.sh:4078
+msgid "Enter a systemd timer trigger expression."
+msgstr ""
+
+#: lib/menu.sh:4079
+msgid "Examples: OnCalendar=*-*-* 04:00:00, OnBootSec=15min"
+msgstr ""
+
+#: lib/menu.sh:4080
+msgid "Expression: "
+msgstr ""
+
+#: lib/menu.sh:4085
+msgid "Expression must start with OnCalendar=, OnBootSec=, or OnActiveSec="
+msgstr ""
+
+#: lib/menu.sh:4092
+msgid "Invalid schedule settings."
+msgstr ""
+
+#: lib/menu.sh:4125
+msgid "Auto-update schedule configured successfully!"
+msgstr ""
+
+#: lib/menu.sh:4126
+msgid "Timer Details:"
+msgstr ""
+
+#: lib/menu.sh:4129
+msgid "Failed to enable systemd timer. Check systemd logs."
+msgstr ""
+
+#: lib/plugins.sh:95
+#, sh-printf-format
+msgid "Enrolled: %s (%s) [symlinked to catalog]"
+msgstr ""
+
+#: lib/plugins.sh:176
+#, sh-printf-format
+msgid "Auto-enrolled newly detected package manager: %s"
+msgid_plural "Auto-enrolled newly detected package managers: %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/plugins.sh:321
+#, sh-printf-format
+msgid ""
+"Error in %s: FLAGS_AUTO_CONFIRM and FLAGS_INTERACTIVE cannot both be set. "
+"Disabling manager."
+msgstr ""
+
+#: lib/retry.sh:22
+msgid "ATTENTION: USER INPUT REQUIRED!"
+msgstr ""
+
+#: lib/retry.sh:33
+msgid "!!! ATTENTION REQUIRED !!!"
+msgstr ""
+
+#: lib/retry.sh:35
+#, sh-printf-format
+msgid ">>> REQUIRED ACTION: %s <<<"
+msgstr ""
+
+#: lib/retry.sh:37
+msgid "UPDATE REQUIRED"
+msgstr ""
+
+#: lib/retry.sh:67 lib/retry.sh:441
+#, sh-printf-format
+msgid "%s failed after %d retry."
+msgid_plural "%s failed after %d retries."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/retry.sh:71 lib/retry.sh:437
+#, sh-printf-format
+msgid "%s was interrupted (Ctrl+C)."
+msgstr ""
+
+#: lib/retry.sh:79
+#, sh-printf-format
+msgid "%s stalled and was terminated (inactivity timeout)."
+msgstr ""
+
+#: lib/retry.sh:93
+msgid "Command: "
+msgstr ""
+
+#: lib/retry.sh:291
+#, sh-printf-format
+msgid "%s appears stalled (no output for %ss)."
+msgstr ""
+
+#: lib/retry.sh:293
+#, sh-printf-format
+msgid ""
+"Stalled command detected in non-interactive environment (%ss without "
+"output). Terminating..."
+msgstr ""
+
+#: lib/retry.sh:308
+msgid "Command appears stalled"
+msgstr ""
+
+#: lib/retry.sh:308
+#, sh-printf-format
+msgid "(no output produced for %ss)."
+msgstr ""
+
+#: lib/retry.sh:311
+#, sh-printf-format
+msgid "Wait       — Give it more time (extend timeout by %ss)"
+msgstr ""
+
+#: lib/retry.sh:312
+msgid "Terminate  — Stop this stalled command and open the error recovery menu"
+msgstr ""
+
+#: lib/retry.sh:313
+msgid "Abort      — Stop everything and exit right now"
+msgstr ""
+
+#: lib/retry.sh:317
+msgid "Choice [W/t/a]:"
+msgstr ""
+
+#: lib/retry.sh:324
+#, sh-printf-format
+msgid "Extending timeout by %ss..."
+msgstr ""
+
+#: lib/retry.sh:329
+msgid "Terminating stalled command..."
+msgstr ""
+
+#: lib/retry.sh:353
+msgid "Invalid selection. Enter W (Wait), T (Terminate), or A (Abort)."
+msgstr ""
+
+#: lib/retry.sh:421
+#, sh-printf-format
+msgid "Detected conflict in %s. Auto-applying override..."
+msgstr ""
+
+#: lib/retry.sh:427
+#, sh-printf-format
+msgid "%s failed. Retrying in 3s (%d/%d)..."
+msgstr ""
+
+#: lib/retry.sh:439
+#, sh-printf-format
+msgid "%s stalled (inactivity timeout)."
+msgstr ""
+
+#: lib/retry.sh:449
+msgid "Orphaned Lock Detected:"
+msgstr ""
+
+#: lib/retry.sh:450
+msgid ""
+"Verified via process check (fuser/lsof/pgrep): no active process is holding "
+"this lock."
+msgstr ""
+
+#: lib/retry.sh:453
+msgid "Active Lock Contention:"
+msgstr ""
+
+#: lib/retry.sh:453
+#, sh-printf-format
+msgid "%s is currently held by a running process."
+msgstr ""
+
+#: lib/retry.sh:454
+msgid ""
+"Wait for the other package manager process to finish before choosing [R] "
+"Retry."
+msgstr ""
+
+#: lib/retry.sh:459
+msgid "Note: No auto-confirm flag is configured for this manager."
+msgstr ""
+
+#: lib/retry.sh:460
+msgid ""
+"If it stalled or failed unexpectedly, manual interaction may have been "
+"required."
+msgstr ""
+
+#: lib/retry.sh:465
+#, sh-printf-format
+msgid "Unlock       — Remove orphaned lock file (%s) and retry."
+msgstr ""
+
+#: lib/retry.sh:466
+msgid "Verified safe: no active package manager process is running."
+msgstr ""
+
+#: lib/retry.sh:468
+msgid "Retry        — Run the exact same command again."
+msgstr ""
+
+#: lib/retry.sh:469
+msgid "Use this if you think it was a temporary glitch."
+msgstr ""
+
+#: lib/retry.sh:480
+msgid "Override     — Retry with a flag to force past file conflicts."
+msgstr ""
+
+#: lib/retry.sh:481
+msgid "Use this if the error mentions \"file exists\" or \"conflicts\"."
+msgstr ""
+
+#: lib/retry.sh:499
+msgid "Interactive  — Retry in manual mode (you'll see every prompt)."
+msgstr ""
+
+#: lib/retry.sh:500
+msgid "Use this when you want to review each change yourself."
+msgstr ""
+
+#: lib/retry.sh:506
+#, sh-printf-format
+msgid "Fallback     — Try next available: %s."
+msgstr ""
+
+#: lib/retry.sh:507
+msgid "Use this if this manager is broken and another can do the job."
+msgstr ""
+
+#: lib/retry.sh:510
+msgid "Edit         — Edit the command string before retrying."
+msgstr ""
+
+#: lib/retry.sh:511
+msgid "Use this to add custom flags or modify options on the fly."
+msgstr ""
+
+#: lib/retry.sh:512
+msgid "Skip         — Skip this phase and continue with the rest."
+msgstr ""
+
+#: lib/retry.sh:513
+msgid "The update won't be applied, but nothing else is affected."
+msgstr ""
+
+#: lib/retry.sh:514
+msgid "Abort        — Stop everything and exit right now."
+msgstr ""
+
+#: lib/retry.sh:515
+msgid "Nothing further will run."
+msgstr ""
+
+#: lib/retry.sh:520
+msgid "Advance Update Failed"
+msgstr ""
+
+#: lib/retry.sh:520
+#, sh-printf-format
+msgid "Update phase '%s' failed in unattended mode."
+msgstr ""
+
+#: lib/retry.sh:522
+#, sh-printf-format
+msgid "Non-interactive environment: %s failed after %d retry. Aborting."
+msgid_plural ""
+"Non-interactive environment: %s failed after %d retries. Aborting."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/retry.sh:527
+msgid "Choice:"
+msgstr ""
+
+#: lib/retry.sh:540
+#, sh-printf-format
+msgid ""
+"Lock file %s is now in use by an active process. Cannot remove while active."
+msgstr ""
+
+#: lib/retry.sh:542
+#, sh-printf-format
+msgid "Lock file %s was already removed. Retrying..."
+msgstr ""
+
+#: lib/retry.sh:547
+#, sh-printf-format
+msgid "Removing orphaned lock file: %s..."
+msgstr ""
+
+#: lib/retry.sh:549
+#, sh-printf-format
+msgid "Orphaned lock file removed: %s"
+msgstr ""
+
+#: lib/retry.sh:554
+#, sh-printf-format
+msgid "Failed to remove lock file: %s"
+msgstr ""
+
+#: lib/retry.sh:558 lib/retry.sh:569 lib/retry.sh:589 lib/retry.sh:596
+#: lib/retry.sh:617
+msgid "Invalid choice."
+msgstr ""
+
+#: lib/retry.sh:599
+msgid "Edit command below (Enter to run, Ctrl+C to cancel):"
+msgstr ""
+
+#: lib/retry.sh:609
+msgid ""
+"Command cannot be empty. Please enter a valid command or select another "
+"option."
+msgstr ""
+
+#: lib/retry.sh:613
+msgid "Edit cancelled."
+msgstr ""
+
+#: lib/update.sh:35
+msgid "Releasing package holds..."
+msgstr ""
+
+#: lib/update.sh:82
+msgid "Advance Official Catalog:"
+msgstr ""
+
+#: lib/update.sh:83
+#, sh-printf-format
+msgid "Catalog directory: %s"
+msgstr ""
+
+#: lib/update.sh:84
+msgid "MANAGER"
+msgstr ""
+
+#: lib/update.sh:84
+msgid "GROUP"
+msgstr ""
+
+#: lib/update.sh:84
+msgid "PRIORITY"
+msgstr ""
+
+#: lib/update.sh:84
+msgid "STATUS"
+msgstr ""
+
+#: lib/update.sh:104
+msgid "Active (Enrolled via catalog)"
+msgstr ""
+
+#: lib/update.sh:106
+msgid "Active (Custom / User modified)"
+msgstr ""
+
+#: lib/update.sh:109
+msgid "Available on system (Not enrolled)"
+msgstr ""
+
+#: lib/update.sh:111
+msgid "Not installed on system"
+msgstr ""
+
+#: lib/update.sh:117
+msgid "Tip: Run 'advance catalog scan' to auto-enroll all available managers."
+msgstr ""
+
+#: lib/update.sh:120
+msgid "Probing system for catalog tools..."
+msgstr ""
+
+#: lib/update.sh:128
+#, sh-printf-format
+msgid "Successfully enrolled %s new manager(s)."
+msgstr ""
+
+#: lib/update.sh:130
+msgid "No new available catalog tools detected."
+msgstr ""
+
+#: lib/update.sh:135
+msgid "Usage: advance catalog enroll <manager_name_or_file>"
+msgstr ""
+
+#: lib/update.sh:141
+#, sh-printf-format
+msgid "Manager '%s' not found in catalog."
+msgstr ""
+
+#: lib/update.sh:152
+#, sh-printf-format
+msgid "Enrolled: %s -> %s"
+msgstr ""
+
+#: lib/update.sh:156
+msgid "Usage: advance catalog remove <manager_name_or_file>"
+msgstr ""
+
+#: lib/update.sh:162
+#, sh-printf-format
+msgid "Manager '%s' not found in active managers (%s)."
+msgstr ""
+
+#: lib/update.sh:166
+#, sh-printf-format
+msgid "Removed from active managers: %s"
+msgstr ""
+
+#: lib/update.sh:169
+msgid "Usage: advance catalog [list | scan | enroll <mgr> | remove <mgr>]"
+msgstr ""
+
+#: lib/update.sh:182 lib/update.sh:350
+msgid "Flag -L/--lang requires a language code (e.g. en, it, auto)."
+msgstr ""
+
+#: lib/update.sh:226
+#, sh-printf-format
+msgid "No uninstaller found in %s."
+msgstr ""
+
+#: lib/update.sh:227
+msgid ""
+"This copy of Advance was installed by a package manager; remove it with your "
+"system package manager instead."
+msgstr ""
+
+#: lib/update.sh:277
+msgid "Flag --only requires a manager name."
+msgstr ""
+
+#: lib/update.sh:281
+msgid "Flag --only-group requires a group name."
+msgstr ""
+
+#: lib/update.sh:285
+msgid "Flag --no requires a manager name."
+msgstr ""
+
+#: lib/update.sh:289
+msgid "Flag --no-group requires a group name."
+msgstr ""
+
+#: lib/update.sh:303
+msgid "Flag -k requires a number."
+msgstr ""
+
+#: lib/update.sh:307
+msgid "Flag --exclude requires a package name."
+msgstr ""
+
+#: lib/update.sh:311
+#, sh-printf-format
+msgid "Flag %s requires format <manager:flag> (e.g. yay:--devel)."
+msgstr ""
+
+#: lib/update.sh:324
+#, sh-printf-format
+msgid "Flag %s requires an argument <manager:flag>."
+msgstr ""
+
+#: lib/update.sh:334
+#, sh-printf-format
+msgid "Flag %s requires a manager name."
+msgstr ""
+
+#: lib/update.sh:342
+#, sh-printf-format
+msgid "Flag %s requires a duration argument (e.g. 180s, 3m, 0 to disable)."
+msgstr ""
+
+#: lib/update.sh:381
+msgid "Modes:"
+msgstr ""
+
+#: lib/update.sh:382
+msgid "Check for updates only. Add -v to list packages. No sudo required."
+msgstr ""
+
+#: lib/update.sh:384
+msgid "Target Selection:"
+msgstr ""
+
+#: lib/update.sh:385
+msgid "Only run this manager (repeatable)."
+msgstr ""
+
+#: lib/update.sh:386
+msgid "Only run this group (repeatable)."
+msgstr ""
+
+#: lib/update.sh:387
+msgid "Skip this manager (repeatable)."
+msgstr ""
+
+#: lib/update.sh:388
+msgid "Skip this group (repeatable)."
+msgstr ""
+
+#: lib/update.sh:390
+msgid "Phase Control:"
+msgstr ""
+
+#: lib/update.sh:391
+msgid "Create pre-snapshot only."
+msgstr ""
+
+#: lib/update.sh:392
+msgid "Create post-snapshot only."
+msgstr ""
+
+#: lib/update.sh:393
+msgid "Skip pre-snapshot."
+msgstr ""
+
+#: lib/update.sh:394
+msgid "Skip post-snapshot."
+msgstr ""
+
+#: lib/update.sh:395
+msgid "Skip snapshot cleanup."
+msgstr ""
+
+#: lib/update.sh:397
+msgid "Snapshot Modifiers:"
+msgstr ""
+
+#: lib/update.sh:398
+msgid "Force pre-snapshot (ignore age)."
+msgstr ""
+
+#: lib/update.sh:399
+msgid "Force post-snapshot."
+msgstr ""
+
+#: lib/update.sh:400
+msgid "Mark pre-snapshot as [KEEP]."
+msgstr ""
+
+#: lib/update.sh:401
+msgid "Mark post-snapshot as [KEEP]."
+msgstr ""
+
+#: lib/update.sh:402
+msgid "Delete [KEEP] snapshots during cleanup."
+msgstr ""
+
+#: lib/update.sh:403
+msgid "Override snapshot retention limit."
+msgstr ""
+
+#: lib/update.sh:405
+msgid "Update Modifiers:"
+msgstr ""
+
+#: lib/update.sh:406
+msgid "Append extra flag to manager for this run (repeatable)."
+msgstr ""
+
+#: lib/update.sh:407
+msgid "Clear extra flags for manager for this run (repeatable)."
+msgstr ""
+
+#: lib/update.sh:408
+msgid "Exclude package from system updates (repeatable)."
+msgstr ""
+
+#: lib/update.sh:409
+msgid "Watchdog inactivity timeout before stall prompt (e.g. 3m, 180s, 0)."
+msgstr ""
+
+#: lib/update.sh:410
+msgid "Force manual confirmation mode for all managers."
+msgstr ""
+
+#: lib/update.sh:412
+msgid "General:"
+msgstr ""
+
+#: lib/update.sh:413
+msgid "Set UI language (e.g. en, it, auto)."
+msgstr ""
+
+#: lib/update.sh:414
+msgid ""
+"Update Advance and Checkpoint suite (add -r/--repair to repair install)."
+msgstr ""
+
+#: lib/update.sh:415
+msgid "View release notes or open FZF browser."
+msgstr ""
+
+#: lib/update.sh:416
+msgid "Print version and exit."
+msgstr ""
+
+#: lib/update.sh:417
+msgid "Enable debug logs."
+msgstr ""
+
+#: lib/update.sh:418
+msgid "Display this help and exit."
+msgstr ""
+
+#: lib/update.sh:420
+msgid "Subcommands:"
+msgstr ""
+
+#: lib/update.sh:421
+msgid "Interactive settings menu."
+msgstr ""
+
+#: lib/update.sh:422
+msgid "Export package manager configuration."
+msgstr ""
+
+#: lib/update.sh:423
+msgid "Import package manager configuration."
+msgstr ""
+
+#: lib/update.sh:424
+msgid "Official manager recipes catalog."
+msgstr ""
+
+#: lib/update.sh:425
+msgid "List catalog managers and enrollment status."
+msgstr ""
+
+#: lib/update.sh:426
+msgid "Scan system and auto-enroll available tools."
+msgstr ""
+
+#: lib/update.sh:427
+msgid "Enroll a manager from the catalog."
+msgstr ""
+
+#: lib/update.sh:428
+msgid "Remove an enrolled manager."
+msgstr ""
+
+#: lib/update.sh:429
+msgid "View changelog or open interactive release notes browser."
+msgstr ""
+
+#: lib/update.sh:430
+msgid "Configure background auto-updates."
+msgstr ""
+
+#: lib/update.sh:431
+msgid "Update the tool suite (or repair per-user install)."
+msgstr ""
+
+#: lib/update.sh:432
+msgid "Uninstall per-user Advance installation (see --help)."
+msgstr ""
+
+#: lib/update.sh:434
+msgid "Groups:"
+msgstr ""
+
+#: lib/update.sh:435
+#, sh-printf-format
+msgid "Managers are organized in directories under %s/."
+msgstr ""
+
+#: lib/update.sh:436
+msgid "Each subdirectory is a group. Groups execute in order of group priority"
+msgstr ""
+
+#: lib/update.sh:437
+msgid "(default: system 100, others 50; configurable in 'advance config')."
+msgstr ""
+
+#: lib/update.sh:438
+msgid "Within each group, only the highest-priority available manager runs."
+msgstr ""
+
+#: lib/update.sh:439
+msgid "Loose .conf files are standalone (always run if enabled)."
+msgstr ""
+
+#: lib/update.sh:441
+#, sh-printf-format
+msgid "Unknown option: %s"
+msgstr ""
+
+#: lib/update.sh:533
+msgid "Offline — cannot check for remote updates."
+msgstr ""
+
+#: lib/update.sh:536
+msgid ""
+"No internet connection detected.\\n         Cannot check for or download "
+"updates.\\n         Verify your network and try again."
+msgstr ""
+
+#: lib/update.sh:542
+#, sh-printf-format
+msgid "System: %s"
+msgstr ""
+
+#: lib/update.sh:543
+#, sh-printf-format
+msgid "Verbose mode enabled. Version: %s"
+msgstr ""
+
+#: lib/update.sh:564
+#, sh-printf-format
+msgid ""
+"Snapshot profile '%s' is partially ready (%s). Run 'checkpoint check' for "
+"details."
+msgstr ""
+
+#: lib/update.sh:571
+msgid "Checkpoint is not installed"
+msgstr ""
+
+#: lib/update.sh:572
+msgid "No snapshot backend (Snapper/Timeshift) is configured in Checkpoint"
+msgstr ""
+
+#: lib/update.sh:575
+#, sh-printf-format
+msgid "Snapshots disabled (%s). Run 'advance config' to change."
+msgstr ""
+
+#: lib/update.sh:577
+msgid "Snapshots unavailable."
+msgstr ""
+
+#: lib/update.sh:578
+#, sh-printf-format
+msgid "%s — snapshots are disabled."
+msgstr ""
+
+#: lib/update.sh:579
+msgid "Snapshots let you roll back if an update breaks your system."
+msgstr ""
+
+#: lib/update.sh:580
+msgid "Yes, proceed without snapshots (this time only)"
+msgstr ""
+
+#: lib/update.sh:581
+msgid "Don't ask again (always proceed without asking)"
+msgstr ""
+
+#: lib/update.sh:582
+msgid "No, abort update"
+msgstr ""
+
+#: lib/update.sh:583
+msgid "Choice [y/d/N]: "
+msgstr ""
+
+#: lib/update.sh:590
+msgid "Proceeding without snapshots."
+msgstr ""
+
+#: lib/update.sh:596
+msgid "Saved preference: will not ask again. Run 'advance config' to change."
+msgstr ""
+
+#: lib/update.sh:599
+msgid ""
+"Update aborted. Configure Checkpoint to enable snapshots or choose to "
+"proceed without."
+msgstr ""
+
+#: lib/update.sh:615
+#, sh-printf-format
+msgid "Installing helper dependency '%s' for %s..."
+msgstr ""
+
+#: lib/update.sh:616 lib/update.sh:752
+msgid "Sudo required."
+msgstr ""
+
+#: lib/update.sh:644
+msgid "Surveying sources..."
+msgstr ""
+
+#: lib/update.sh:655
+msgid "Always runs."
+msgstr ""
+
+#: lib/update.sh:675
+msgid "Timeout. Fallback..."
+msgstr ""
+
+#: lib/update.sh:681
+msgid "Timeout."
+msgstr ""
+
+#: lib/update.sh:686
+msgid "Update available."
+msgstr ""
+
+#: lib/update.sh:691
+msgid "Up to date."
+msgstr ""
+
+#: lib/update.sh:700
+msgid "Update Check Summary:"
+msgstr ""
+
+#: lib/update.sh:713
+msgid "Always runs"
+msgstr ""
+
+#: lib/update.sh:720
+#, sh-printf-format
+msgid "%s update(s) available"
+msgstr ""
+
+#: lib/update.sh:727
+msgid "Up to date"
+msgstr ""
+
+#: lib/update.sh:733
+#, sh-printf-format
+msgid "%s source(s) scheduled to run"
+msgstr ""
+
+#: lib/update.sh:734
+#, sh-printf-format
+msgid ", %s known package update(s)"
+msgstr ""
+
+#: lib/update.sh:737
+#, sh-printf-format
+msgid "Run %s to apply."
+msgstr ""
+
+#: lib/update.sh:739
+#, sh-printf-format
+msgid "Use %s to see package lists."
+msgstr ""
+
+#: lib/update.sh:742
+msgid "Everything is up to date!"
+msgstr ""
+
+#: lib/update.sh:747
+msgid "System is up to date!"
+msgstr ""
+
+#: lib/update.sh:757
+msgid "Advance Update Required"
+msgstr ""
+
+#: lib/update.sh:757
+msgid ""
+"Background update requires sudo authentication. Please run 'advance' "
+"manually in a terminal to apply updates."
+msgstr ""
+
+#: lib/update.sh:759
+msgid ""
+"ERROR: Background update requires sudo authentication. Run 'advance' "
+"manually."
+msgstr ""
+
+#: lib/update.sh:797
+#, sh-printf-format
+msgid "Recent snapshot found (%sm ago). Skipping pre-snapshot."
+msgstr ""
+
+#: lib/update.sh:808
+msgid "[Phase: Pre-Update Snapshot]"
+msgstr ""
+
+#: lib/update.sh:834
+msgid "Pre-snapshot skipped. Continuing update..."
+msgstr ""
+
+#: lib/update.sh:902
+#, sh-printf-format
+msgid "%s has no auto-confirm flag configured — manual prompts may appear."
+msgstr ""
+
+#: lib/update.sh:903
+#, sh-printf-format
+msgid ""
+"Configure one via 'advance config' -> Package Managers -> %s -> Set Flags & "
+"Extras."
+msgstr ""
+
+#: lib/update.sh:964
+#, sh-printf-format
+msgid "Holding packages for %s: %s"
+msgstr ""
+
+#: lib/update.sh:981 lib/update.sh:1001
+#, sh-printf-format
+msgid "priority %s"
+msgstr ""
+
+#: lib/update.sh:985
+#, sh-printf-format
+msgid "[Phase: %s Update]"
+msgstr ""
+
+#: lib/update.sh:1025
+#, sh-printf-format
+msgid "[Fallback: %s Update]"
+msgstr ""
+
+#: lib/update.sh:1042
+msgid "[Phase: Post-Update Snapshot]"
+msgstr ""
+
+#: lib/update.sh:1061
+msgid "All tasks completed!"
+msgstr ""
+
+#: lib/wizard.sh:158
+msgid "(unnamed)"
+msgstr ""
+
+#: lib/wizard.sh:159
+msgid "(no command)"
+msgstr ""
+
+#: lib/wizard.sh:160
+msgid "unknown"
+msgstr ""
+
+#: lib/wizard.sh:234
+msgid "You have unsaved setup progress."
+msgstr ""
+
+#: lib/wizard.sh:235
+msgid "Continue editing (default)"
+msgstr ""
+
+#: lib/wizard.sh:236
+msgid "Save partial draft and exit (resume later)"
+msgstr ""
+
+#: lib/wizard.sh:237
+msgid "Discard changes and exit"
+msgstr ""
+
+#: lib/wizard.sh:238
+msgid "Choice [C/s/d]:"
+msgstr ""
+
+#: lib/wizard.sh:253
+#, sh-printf-format
+msgid "Partial draft saved to %s."
+msgstr ""
+
+#: lib/wizard.sh:254
+msgid "Re-open 'Add New Package Manager' anytime to resume from this draft."
+msgstr ""
+
+#: lib/wizard.sh:258
+msgid "Wizard changes discarded."
+msgstr ""
+
+#: lib/wizard.sh:333
+#, sh-printf-format
+msgid "Detected binary '%s' (found in PATH)"
+msgstr ""
+
+#: lib/wizard.sh:335
+#, sh-printf-format
+msgid "Detected binary '%s' (not currently in PATH)"
+msgstr ""
+
+#: lib/wizard.sh:355
+#, sh-printf-format
+msgid ""
+"Extracted '%s' into Auto-Confirm Flag so interactive mode stays promptable"
+msgstr ""
+
+#: lib/wizard.sh:398
+#, sh-printf-format
+msgid "Loaded smart defaults from catalog recipe (%s)"
+msgstr ""

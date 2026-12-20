@@ -155,7 +155,10 @@ _adv_wizard_list_drafts() {
         done < "$df"
         mtime=$(stat -c '%Y' "$df" 2>/dev/null || echo 0)
         [[ "$mtime" =~ ^[0-9]+$ ]] || mtime=0
-        entries+="${mtime}|${df}|${d_name:-(unnamed)}|${d_cmd:-(no command)}|${d_saved:-unknown}"$'\n'
+        local disp_name="${d_name:-$(t "(unnamed)")}"
+        local disp_cmd="${d_cmd:-$(t "(no command)")}"
+        local disp_saved="${d_saved:-$(t "unknown")}"
+        entries+="${mtime}|${df}|${disp_name}|${disp_cmd}|${disp_saved}"$'\n'
     done
     [[ -z "$entries" ]] && return 0
     printf '%s' "$entries" | sort -t'|' -k1,1nr | cut -d'|' -f2-
@@ -228,11 +231,11 @@ _adv_wizard_confirm_exit() {
     fi
 
     echo ""
-    ui_warn "You have unsaved setup progress."
-    echo -e "  [${C_GREEN}C${C_RESET}] Continue editing (default)"
-    echo -e "  [${C_CYAN}S${C_RESET}] Save partial draft and exit (resume later)"
-    echo -e "  [${C_RED}D${C_RESET}] Discard changes and exit"
-    echo -n -e "${C_BOLD}Choice [C/s/d]: ${C_RESET}"
+    ui_warn "$(t "You have unsaved setup progress.")"
+    echo -e "  [${C_GREEN}C${C_RESET}] $(t "Continue editing (default)")"
+    echo -e "  [${C_CYAN}S${C_RESET}] $(t "Save partial draft and exit (resume later)")"
+    echo -e "  [${C_RED}D${C_RESET}] $(t "Discard changes and exit")"
+    echo -n -e "${C_BOLD}$(t "Choice [C/s/d]:") ${C_RESET}"
 
     local choice=""
     if ! read -r -n 1 choice; then
@@ -247,12 +250,12 @@ _adv_wizard_confirm_exit() {
             local saved_path
             saved_path=$(_adv_wizard_save_draft "$current_draft")
             WIZ_DRAFT_FILE="$saved_path"
-            ui_ok "Partial draft saved to $(tilde_path "$saved_path")."
-            ui_info "Re-open 'Add New Package Manager' anytime to resume from this draft."
+            ui_ok "$(tf "Partial draft saved to %s." "$(tilde_path "$saved_path")")"
+            ui_info "$(t "Re-open 'Add New Package Manager' anytime to resume from this draft.")"
             WIZ_EXIT_ACTION="saved"
             ;;
         [Dd])
-            ui_info "Wizard changes discarded."
+            ui_info "$(t "Wizard changes discarded.")"
             WIZ_EXIT_ACTION="discard"
             ;;
         *)
@@ -327,9 +330,9 @@ _adv_wizard_infer_from_cmd() {
     if [[ -n "$auto_bin" ]]; then
         if command -v "$auto_bin" >/dev/null 2>&1; then
             WIZ_INFER_PATH_OK=true
-            notes="Detected binary '$auto_bin' (found in PATH)"
+            notes=$(tf "Detected binary '%s' (found in PATH)" "$auto_bin")
         else
-            notes="Detected binary '$auto_bin' (not currently in PATH)"
+            notes=$(tf "Detected binary '%s' (not currently in PATH)" "$auto_bin")
         fi
     fi
 
@@ -349,7 +352,7 @@ _adv_wizard_infer_from_cmd() {
     if [[ -n "$extracted_flag" && ${#kept_words[@]} -gt 0 ]]; then
         WIZ_FLAGS_AUTO_CONFIRM="$extracted_flag"
         WIZ_UPDATE_CMD="${kept_words[*]}"
-        notes+="${notes:+$'\n'}Extracted '$extracted_flag' into Auto-Confirm Flag so interactive mode stays promptable"
+        notes+="${notes:+$'\n'}$(tf "Extracted '%s' into Auto-Confirm Flag so interactive mode stays promptable" "$extracted_flag")"
     fi
 
     # Dynamic catalog lookup (zero hardcoded tool names)
@@ -392,7 +395,7 @@ _adv_wizard_infer_from_cmd() {
         done < "$cat_match"
 
         local cat_rel="${cat_match#"$cat_dir"/}"
-        notes+="${notes:+$'\n'}Loaded smart defaults from catalog recipe ($cat_rel)"
+        notes+="${notes:+$'\n'}$(tf "Loaded smart defaults from catalog recipe (%s)" "$cat_rel")"
     fi
 
     # Suggest clean capitalized display name avoiding existing collisions

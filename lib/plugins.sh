@@ -92,7 +92,7 @@ auto_enroll_catalog() {
             ln -sf "$conf" "$target"
             local mname
             mname=$(grep '^NAME=' "$conf" 2>/dev/null | head -n 1 | cut -d'=' -f2-)
-            [[ "$quiet" != true ]] && ui_ok "Enrolled: ${mname:-$fname} ($gname) [symlinked to catalog]"
+            [[ "$quiet" != true ]] && ui_ok "$(tf "Enrolled: %s (%s) [symlinked to catalog]" "${mname:-$fname}" "$gname")"
             ((enrolled++))
         fi
     done < <(find "$cat_dir" -type f -name "*.conf")
@@ -106,63 +106,80 @@ check_catalog_drift() {
     cat_dir=$(get_catalog_dir)
     [[ -z "$cat_dir" || ! -d "$cat_dir" ]] && return 0
     local probe_file="$PROBE_CACHE_FILE"
-    mkdir -p "$(dirname "$probe_file")"
+    local probe_dir="${probe_file%/*}"
+    [[ "$probe_dir" != "$probe_file" && ! -d "$probe_dir" ]] && mkdir -p "$probe_dir"
+
+    local conf fname parent_dir gname target
 
     # If first run, record all currently active managers so we don't spam
     if [[ ! -f "$probe_file" ]]; then
         local initial_probed=()
-        while IFS= read -r conf; do
-            [[ ! -f "$conf" ]] && continue
+        for conf in "$cat_dir"/*.conf "$cat_dir"/*/*.conf; do
+            [[ -f "$conf" ]] || continue
             if probe_manager "$conf"; then
                 initial_probed+=("${conf##*/}")
             fi
-        done < <(find "$cat_dir" -type f -name "*.conf")
+        done
         printf "%s\n" "${initial_probed[@]}" > "$probe_file"
         return 0
     fi
 
+    # Load probe history into associative array before scanning (zero grep forks)
+    local -A all_seen=()
+    local line
+    while IFS= read -r line; do
+        [[ -n "$line" ]] && all_seen["$line"]=1
+    done < "$probe_file"
+
     local newly_enrolled=()
-    local current_probed=()
-    while IFS= read -r conf; do
-        [[ ! -f "$conf" ]] && continue
-        local fname="${conf##*/}"
-        local gname
-        gname=$(basename "$(dirname "$conf")")
-        [[ "$gname" == "managers" ]] && gname=""
-        local target="$CUSTOM_DIR/$gname/$fname"
-        [[ -z "$gname" ]] && target="$CUSTOM_DIR/$fname"
+    local dirty=false
+    for conf in "$cat_dir"/*.conf "$cat_dir"/*/*.conf; do
+        [[ -f "$conf" ]] || continue
+        fname="${conf##*/}"
+        [[ -n "${all_seen[$fname]:-}" ]] && continue
+
+        parent_dir="${conf%/*}"
+        gname="${parent_dir##*/}"
+        [[ "$parent_dir" == "$cat_dir" || "$gname" == "managers" ]] && gname=""
+        if [[ -n "$gname" ]]; then
+            target="$CUSTOM_DIR/$gname/$fname"
+        else
+            target="$CUSTOM_DIR/$fname"
+        fi
+
+        if [[ -e "$target" ]]; then
+            all_seen["$fname"]=1
+            dirty=true
+            continue
+        fi
 
         if probe_manager "$conf"; then
-            current_probed+=("$fname")
-            # If not yet recorded in probe_file and not already enrolled
-            if ! grep -q -x "$fname" "$probe_file" 2>/dev/null && [[ ! -e "$target" ]]; then
-                local mname
-                mname=$(grep '^NAME=' "$conf" 2>/dev/null | head -1 | cut -d'=' -f2-)
+            all_seen["$fname"]=1
+            dirty=true
+            local mname="" k v
+            while IFS='=' read -r k v; do
+                if [[ "$k" == "NAME" ]]; then
+                    mname="$v"
+                    break
+                fi
+            done < "$conf"
 
-                # Auto-enroll newly detected manager automagically
-                mkdir -p "$(dirname "$target")"
-                ln -sf "$conf" "$target"
-                newly_enrolled+=("${mname:-$fname}${gname:+ ($gname)}")
-            fi
+            # Auto-enroll newly detected manager automagically
+            local target_dir="${target%/*}"
+            [[ "$target_dir" != "$target" && ! -d "$target_dir" ]] && mkdir -p "$target_dir"
+            ln -sf "$conf" "$target"
+            newly_enrolled+=("${mname:-$fname}${gname:+ ($gname)}")
         fi
-    done < <(find "$cat_dir" -type f -name "*.conf")
+    done
 
     if [[ ${#newly_enrolled[@]} -gt 0 ]]; then
-        ui_ok "Auto-enrolled newly detected package manager(s): ${newly_enrolled[*]}"
+        ui_ok "$(tnf "Auto-enrolled newly detected package manager: %s" "Auto-enrolled newly detected package managers: %s" "${#newly_enrolled[@]}" "${newly_enrolled[*]}")"
     fi
 
-    # Persist probe history so tools are never re-enrolled after being seen or unenrolled
-    local -A all_seen=()
-    if [[ -f "$probe_file" ]]; then
-        while IFS= read -r line; do
-            [[ -n "$line" ]] && all_seen["$line"]=1
-        done < "$probe_file"
+    # Persist probe history only when new entries were recorded
+    if [[ "$dirty" == true ]]; then
+        printf "%s\n" "${!all_seen[@]}" > "$probe_file"
     fi
-    local item
-    for item in "${current_probed[@]}"; do
-        all_seen["$item"]=1
-    done
-    printf "%s\n" "${!all_seen[@]}" > "$probe_file"
 }
 
 # Plugin schema arrays
@@ -301,7 +318,7 @@ _load_single_conf() {
     # Validation: FLAGS_AUTO_CONFIRM and FLAGS_INTERACTIVE mutual exclusivity
     if [[ -n "$flags_auto_confirm" && -n "$flags_interactive" ]]; then
         local bname="${conf##*/}"
-        ui_error "Error in $bname: FLAGS_AUTO_CONFIRM and FLAGS_INTERACTIVE cannot both be set. Disabling manager."
+        ui_error "$(tf "Error in %s: FLAGS_AUTO_CONFIRM and FLAGS_INTERACTIVE cannot both be set. Disabling manager." "$bname")"
         enabled="false"
     fi
 
@@ -370,7 +387,14 @@ load_custom_managers() {
     [[ ! -d "$CUSTOM_DIR" ]] && mkdir -p "$CUSTOM_DIR"
 
     # If managers directory has no configs at all, run auto-enrollment from catalog
-    if ! find "$CUSTOM_DIR" -name "*.conf" 2>/dev/null | grep -q .; then
+    local _has_conf=false _chk
+    for _chk in "$CUSTOM_DIR"/*.conf "$CUSTOM_DIR"/*/*.conf; do
+        if [[ -f "$_chk" ]]; then
+            _has_conf=true
+            break
+        fi
+    done
+    if [[ "$_has_conf" == false ]]; then
         auto_enroll_catalog true
     elif [[ "${CATALOG_DRIFT_CHECKED:-false}" != true ]]; then
         check_catalog_drift
@@ -387,7 +411,13 @@ load_custom_managers() {
         local group_name="${group_dir%/}"
         group_name="${group_name##*/}"
         local g_pri
-        g_pri=$(get_group_priority "$group_name")
+        if [[ -n "${GROUP_PRIORITY[$group_name]:-}" ]]; then
+            g_pri="${GROUP_PRIORITY[$group_name]}"
+        elif [[ "$group_name" == "system" ]]; then
+            g_pri="100"
+        else
+            g_pri="50"
+        fi
         group_dirs+=("$group_dir")
         group_names+=("$group_name")
         group_priorities+=("$g_pri")

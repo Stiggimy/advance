@@ -30,6 +30,7 @@ resolve_groups() {
     # Step 2: Apply group-level toggles from config (explicit -o overrides config)
     for ((i=0; i<${#CUSTOM_NAMES[@]}; i++)); do
         [[ "${run_custom[$i]}" != true ]] && continue
+        # shellcheck disable=SC2154
         [[ "${is_explicit_only[$i]}" == true ]] && continue
         group="${CUSTOM_GROUPS[$i]}"
         [[ -z "$group" ]] && continue
@@ -45,14 +46,15 @@ resolve_groups() {
     declare -A _seen_priorities
     for ((i=0; i<${#CUSTOM_NAMES[@]}; i++)); do
         [[ "${run_custom[$i]}" != true ]] && continue
+        # shellcheck disable=SC2154
         [[ "${is_explicit_only[$i]}" == true ]] && continue
         group="${CUSTOM_GROUPS[$i]}"
         [[ -z "$group" ]] && continue
         priority="${CUSTOM_PRIORITIES[$i]}"
         local key="${group}:${priority}"
         if [[ -n "${_seen_priorities[$key]}" ]]; then
-            ui_error "Priority conflict in group '$group': '${CUSTOM_NAMES[$i]}' and '${_seen_priorities[$key]}' both have priority $priority."
-            ui_error "Fix this in $(tilde_path "$CUSTOM_DIR")/$group/ before running."
+            ui_error "$(tf "Priority conflict in group '%s': '%s' and '%s' both have priority %s." "$group" "${CUSTOM_NAMES[$i]}" "${_seen_priorities[$key]}" "$priority")"
+            ui_error "$(tf "Fix this in %s/%s/ before running." "$(tilde_path "$CUSTOM_DIR")" "$group")"
             exit 1
         fi
         _seen_priorities[$key]="${CUSTOM_NAMES[$i]}"
@@ -63,6 +65,7 @@ resolve_groups() {
     declare -A _group_best_index
     for ((i=0; i<${#CUSTOM_NAMES[@]}; i++)); do
         [[ "${run_custom[$i]}" != true ]] && continue
+        # shellcheck disable=SC2154
         [[ "${is_explicit_only[$i]}" == true ]] && continue
         group="${CUSTOM_GROUPS[$i]}"
         [[ -z "$group" ]] && continue
@@ -96,6 +99,7 @@ resolve_groups() {
     # Standalone (ungrouped) managers that are enabled → active
     for ((i=0; i<${#CUSTOM_NAMES[@]}; i++)); do
         [[ "${run_custom[$i]}" != true ]] && continue
+        # shellcheck disable=SC2034
         [[ -z "${CUSTOM_GROUPS[$i]}" ]] && mgr_status[$i]="active"
     done
 }
@@ -104,7 +108,6 @@ resolve_groups() {
 get_fallback_chain() {
     local exclude_idx="$1"
     local group="${CUSTOM_GROUPS[$exclude_idx]}"
-    local result=()
 
     [[ -z "$group" ]] && return
 

@@ -52,11 +52,17 @@ if [[ "$_migrate_state" == true && ! -f "$ADVANCE_STATE_DIR/dismissed_messages" 
 fi
 unset _migrate_config _migrate_data _migrate_cache _migrate_state
 
+# shellcheck disable=SC2034
 CONFIG_FILE="$ADVANCE_CONFIG_DIR/config"
+# shellcheck disable=SC2034
 EXCLUDES_FILE="$ADVANCE_CONFIG_DIR/excludes"
+# shellcheck disable=SC2034
 CUSTOM_DIR="$ADVANCE_CONFIG_DIR/managers.d"
+# shellcheck disable=SC2034
 OVERRIDES_DIR="$ADVANCE_CONFIG_DIR/overrides.d"
+# shellcheck disable=SC2034
 DISMISSED_FILE="$ADVANCE_STATE_DIR/dismissed_messages"
+# shellcheck disable=SC2034
 PROBE_CACHE_FILE="$ADVANCE_CACHE_DIR/catalog.probed"
 
 # Print a path with $HOME shortened to ~ for user-facing messages.

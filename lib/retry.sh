@@ -19,7 +19,7 @@ request_attention() {
         action_end=$'\e[0m'
     fi
     echo -e "\n${banner_start} ######################################################## ${banner_end}"
-    echo -e "${banner_start} # ATTENTION: USER INPUT REQUIRED! # ${banner_end}"
+    echo -e "${banner_start} # $(t "ATTENTION: USER INPUT REQUIRED!") # ${banner_end}"
     echo -e "${banner_start} ######################################################## ${banner_end}\n"
     if [[ "$USE_EMOJI" == true ]]; then
         [[ -n "$art_start" ]] && echo -e "$art_start"
@@ -30,11 +30,11 @@ request_attention() {
         echo " ██   ██    ██       ██    ███████ ██   ████    ██    ██  ██████  ██   ████ "
         [[ -n "$art_end" ]] && echo -e "$art_end"
     else
-        echo -e "${C_BOLD}${C_YELLOW}!!! ATTENTION REQUIRED !!!${C_RESET}"
+        echo -e "${C_BOLD}${C_YELLOW}$(t "!!! ATTENTION REQUIRED !!!")${C_RESET}"
     fi
-    echo -e "${action_start}>>> REQUIRED ACTION: $msg <<<${action_end}\n"
+    echo -e "${action_start}$(tf ">>> REQUIRED ACTION: %s <<<" "$msg")${action_end}\n"
     command -v notify-send >/dev/null 2>&1 && \
-        NOTIFICATION_ID=$(notify-send -p "UPDATE REQUIRED" "$msg" -u critical -i dialog-warning -a "advance" 2>/dev/null || true)
+        NOTIFICATION_ID=$(notify-send -p "$(t "UPDATE REQUIRED")" "$msg" -u critical -i dialog-warning -a "advance" 2>/dev/null || true)
     echo -e "\a"
 }
 
@@ -63,11 +63,12 @@ _render_retry_box() {
 
     local icon="[FAIL]"
     local icon_w=6
-    local title_text="$phase failed after $attempts $retry_word."
+    local title_text
+    title_text=$(tnf "%s failed after %d retry." "%s failed after %d retries." "$attempts" "$phase" "$attempts")
     if [[ $exit_code -eq 130 ]]; then
         icon="[WARN]"
         icon_w=6
-        title_text="$phase was interrupted (Ctrl+C)."
+        title_text=$(tf "%s was interrupted (Ctrl+C)." "$phase")
         if [[ "$USE_EMOJI" == true ]]; then
             icon="⚠️"
             icon_w=2
@@ -75,7 +76,7 @@ _render_retry_box() {
     elif [[ $exit_code -eq 124 ]]; then
         icon="[STALL]"
         icon_w=7
-        title_text="$phase stalled and was terminated (inactivity timeout)."
+        title_text=$(tf "%s stalled and was terminated (inactivity timeout)." "$phase")
         if [[ "$USE_EMOJI" == true ]]; then
             icon="⏱️"
             icon_w=2
@@ -88,7 +89,8 @@ _render_retry_box() {
     local clean_title
     clean_title=$(printf '%b' "$title_text" | sed 's/\x1b\[[0-9;]*m//g')
     local title_vis_len=$((icon_w + 1 + ${#clean_title}))
-    local cmd_prefix="Command: "
+    local cmd_prefix
+    cmd_prefix="$(t "Command: ")"
 
     local max_cmd_line_len=0
     local cmd_l
@@ -286,9 +288,9 @@ run_with_retry() {
                 else
                     local elapsed=$((now - last_time))
                     if [[ $elapsed -ge $stall_timeout ]]; then
-                        request_attention "$phase appears stalled (no output for ${stall_timeout}s)."
+                        request_attention "$(tf "%s appears stalled (no output for %ss)." "$phase" "$stall_timeout")"
                         if [[ ! -t 0 ]]; then
-                            ui_warn "Stalled command detected in non-interactive environment (${stall_timeout}s without output). Terminating..."
+                            ui_warn "$(tf "Stalled command detected in non-interactive environment (%ss without output). Terminating..." "$stall_timeout")"
                             _terminate_proc_tree "$cmd_pid" TERM
                             local k
                             for ((k=0; k<30; k++)); do
@@ -303,28 +305,28 @@ run_with_retry() {
                             break
                         fi
 
-                        echo -e "\n${C_BOLD}${C_YELLOW}⚠️  Command appears stalled${C_RESET}${C_YELLOW} (no output produced for ${stall_timeout}s).${C_RESET}"
-                        echo -e "   ${C_CYAN}Command:${C_RESET} $cmd"
-                        echo -e "\nWhat would you like to do?"
-                        echo -e "  [${C_GREEN}W${C_RESET}] Wait       — Give it more time (extend timeout by ${stall_timeout}s)"
-                        echo -e "  [${C_YELLOW}T${C_RESET}] Terminate  — Stop this stalled command and open the error recovery menu"
-                        echo -e "  [${C_RED}A${C_RESET}] Abort      — Stop everything and exit right now\n"
+                        echo -e "\n${C_BOLD}${C_YELLOW}⚠️  $(t "Command appears stalled")${C_RESET}${C_YELLOW} $(tf "(no output produced for %ss)." "$stall_timeout")${C_RESET}"
+                        echo -e "   ${C_CYAN}$(t "Command:")${C_RESET} $cmd"
+                        echo -e "\n$(t "What would you like to do?")"
+                        echo -e "  [${C_GREEN}W${C_RESET}] $(tf "Wait       — Give it more time (extend timeout by %ss)" "$stall_timeout")"
+                        echo -e "  [${C_YELLOW}T${C_RESET}] $(t "Terminate  — Stop this stalled command and open the error recovery menu")"
+                        echo -e "  [${C_RED}A${C_RESET}] $(t "Abort      — Stop everything and exit right now")\n"
 
                         local s_act=""
                         while true; do
-                            echo -e -n "${C_BOLD}Choice [W/t/a]:${C_RESET} "
+                            echo -e -n "${C_BOLD}$(t "Choice [W/t/a]:")${C_RESET} "
                             read -r -n 1 s_act
                             echo ""
                             case "$s_act" in
                                 [Ww]|"")
                                     close_attention
                                     last_time=$(date +%s)
-                                    ui_info "Extending timeout by ${stall_timeout}s..."
+                                    ui_info "$(tf "Extending timeout by %ss..." "$stall_timeout")"
                                     break
                                     ;;
                                 [Tt])
                                     close_attention
-                                    ui_warn "Terminating stalled command..."
+                                    ui_warn "$(t "Terminating stalled command...")"
                                     _terminate_proc_tree "$cmd_pid" TERM
                                     local k
                                     for ((k=0; k<30; k++)); do
@@ -348,7 +350,7 @@ run_with_retry() {
                                     exit 1
                                     ;;
                                 *)
-                                    ui_warn "Invalid selection. Enter W (Wait), T (Terminate), or A (Abort)."
+                                    ui_warn "$(t "Invalid selection. Enter W (Wait), T (Terminate), or A (Abort).")"
                                     ;;
                             esac
                         done
@@ -416,13 +418,13 @@ run_with_retry() {
         if [[ $attempts -lt $max_retries ]]; then
             ((attempts++))
             if [[ "$force_ready" == true && "$force_applied" == false ]]; then
-                ui_warn "Detected conflict in $phase. Auto-applying override..."
+                ui_warn "$(tf "Detected conflict in %s. Auto-applying override..." "$phase")"
                 local op="$override_flag"
                 [[ -z "$op" ]] && op="$force_payload"
                 cmd="$original_cmd $op"
                 force_applied=true
             else
-                ui_warn "$phase failed. Retrying in 3s ($attempts/$max_retries)..."
+                ui_warn "$(tf "%s failed. Retrying in 3s (%d/%d)..." "$phase" "$attempts" "$max_retries")"
                 sleep 3
             fi
             continue
@@ -432,11 +434,11 @@ run_with_retry() {
         local retry_word="retries"
         [[ $attempts -eq 1 ]] && retry_word="retry"
         if [[ $exit_code -eq 130 ]]; then
-            request_attention "$phase was interrupted (Ctrl+C)."
+            request_attention "$(tf "%s was interrupted (Ctrl+C)." "$phase")"
         elif [[ $exit_code -eq 124 ]]; then
-            request_attention "$phase stalled (inactivity timeout)."
+            request_attention "$(tf "%s stalled (inactivity timeout)." "$phase")"
         else
-            request_attention "$phase failed after $attempts $retry_word."
+            request_attention "$(tnf "%s failed after %d retry." "%s failed after %d retries." "$attempts" "$phase" "$attempts")"
         fi
 
         # Escalation Box
@@ -444,27 +446,27 @@ run_with_retry() {
 
         if [[ $lock_status -eq 0 ]]; then
             local lock_icon="[LOCK] "; [[ "$USE_EMOJI" == true ]] && lock_icon="🔓 "
-            echo -e "${C_YELLOW}${lock_icon}${C_BOLD}Orphaned Lock Detected:${C_RESET}${C_YELLOW} $lock_file${C_RESET}"
-            echo -e "${C_YELLOW}    Verified via process check (fuser/lsof/pgrep): no active process is holding this lock.${C_RESET}\n"
+            echo -e "${C_YELLOW}${lock_icon}${C_BOLD}$(t "Orphaned Lock Detected:")${C_RESET}${C_YELLOW} $lock_file${C_RESET}"
+            echo -e "${C_YELLOW}    $(t "Verified via process check (fuser/lsof/pgrep): no active process is holding this lock.")${C_RESET}\n"
         elif [[ $lock_status -eq 2 ]]; then
             local busy_icon="[BUSY] "; [[ "$USE_EMOJI" == true ]] && busy_icon="🔒 "
-            echo -e "${C_YELLOW}${busy_icon}${C_BOLD}Active Lock Contention:${C_RESET}${C_YELLOW} $lock_file is currently held by a running process.${C_RESET}"
-            echo -e "${C_YELLOW}    Wait for the other package manager process to finish before choosing [R] Retry.${C_RESET}\n"
+            echo -e "${C_YELLOW}${busy_icon}${C_BOLD}$(t "Active Lock Contention:")${C_RESET}${C_YELLOW} $(tf "%s is currently held by a running process." "$lock_file")${C_RESET}"
+            echo -e "${C_YELLOW}    $(t "Wait for the other package manager process to finish before choosing [R] Retry.")${C_RESET}\n"
         fi
 
         if [[ "$type" != "checkpoint" && "$phase" != *Snapshot* && -z "$no_interactive_flag" && -z "$interactive_flag" ]]; then
             local note_icon="[!] "; [[ "$USE_EMOJI" == true ]] && note_icon="⚠️  "
-            echo -e "${C_YELLOW}${note_icon}Note: No auto-confirm flag is configured for this manager.${C_RESET}"
-            echo -e "${C_YELLOW}    If it stalled or failed unexpectedly, manual interaction may have been required.${C_RESET}\n"
+            echo -e "${C_YELLOW}${note_icon}$(t "Note: No auto-confirm flag is configured for this manager.")${C_RESET}"
+            echo -e "${C_YELLOW}    $(t "If it stalled or failed unexpectedly, manual interaction may have been required.")${C_RESET}\n"
         fi
 
-        echo -e "What would you like to do?\n"
+        echo -e "$(t "What would you like to do?")\n"
         if [[ $lock_status -eq 0 ]]; then
-            echo -e "  [${C_GREEN}U${C_RESET}] Unlock       — Remove orphaned lock file ($lock_file) and retry."
-            echo -e "                     Verified safe: no active package manager process is running."
+            echo -e "  [${C_GREEN}U${C_RESET}] $(tf "Unlock       — Remove orphaned lock file (%s) and retry." "$lock_file")"
+            echo -e "                     $(t "Verified safe: no active package manager process is running.")"
         fi
-        echo -e "  [${C_GREEN}R${C_RESET}] Retry        — Run the exact same command again."
-        echo -e "                     Use this if you think it was a temporary glitch."
+        echo -e "  [${C_GREEN}R${C_RESET}] $(t "Retry        — Run the exact same command again.")"
+        echo -e "                     $(t "Use this if you think it was a temporary glitch.")"
 
         local has_override=false
         local op_payload=""
@@ -475,8 +477,8 @@ run_with_retry() {
         fi
 
         if [[ "$has_override" == true ]]; then
-            echo -e "  [${C_PURP}O${C_RESET}] Override     — Retry with a flag to force past file conflicts."
-            echo -e "                     Use this if the error mentions \"file exists\" or \"conflicts\"."
+            echo -e "  [${C_PURP}O${C_RESET}] $(t "Override     — Retry with a flag to force past file conflicts.")"
+            echo -e "                     $(t "Use this if the error mentions \"file exists\" or \"conflicts\".")"
         fi
 
         local has_yes_pipe=false
@@ -494,35 +496,35 @@ run_with_retry() {
         fi
 
         if [[ "$has_interactive" == true ]]; then
-            echo -e "  [${C_CYAN}I${C_RESET}] Interactive  — Retry in manual mode (you'll see every prompt)."
-            echo -e "                     Use this when you want to review each change yourself."
+            echo -e "  [${C_CYAN}I${C_RESET}] $(t "Interactive  — Retry in manual mode (you'll see every prompt).")"
+            echo -e "                     $(t "Use this when you want to review each change yourself.")"
         fi
 
         local has_fallback=false
         if [[ -n "$fallback_label" ]]; then
             has_fallback=true
-            echo -e "  [${C_BLUE}F${C_RESET}] Fallback     — Try next available: ${C_BOLD}$fallback_label${C_RESET}."
-            echo -e "                     Use this if this manager is broken and another can do the job."
+            echo -e "  [${C_BLUE}F${C_RESET}] $(tf "Fallback     — Try next available: %s." "${C_BOLD}${fallback_label}${C_RESET}")"
+            echo -e "                     $(t "Use this if this manager is broken and another can do the job.")"
         fi
 
-        echo -e "  [${C_CYAN}E${C_RESET}] Edit         — Edit the command string before retrying."
-        echo -e "                     Use this to add custom flags or modify options on the fly."
-        echo -e "  [${C_YELLOW}S${C_RESET}] Skip         — Skip this phase and continue with the rest."
-        echo -e "                     The update won't be applied, but nothing else is affected."
-        echo -e "  [${C_RED}A${C_RESET}] Abort        — Stop everything and exit right now."
-        echo -e "                     Nothing further will run.\n"
+        echo -e "  [${C_CYAN}E${C_RESET}] $(t "Edit         — Edit the command string before retrying.")"
+        echo -e "                     $(t "Use this to add custom flags or modify options on the fly.")"
+        echo -e "  [${C_YELLOW}S${C_RESET}] $(t "Skip         — Skip this phase and continue with the rest.")"
+        echo -e "                     $(t "The update won't be applied, but nothing else is affected.")"
+        echo -e "  [${C_RED}A${C_RESET}] $(t "Abort        — Stop everything and exit right now.")"
+        echo -e "                     $(t "Nothing further will run.")\n"
 
         if [[ ! -t 0 ]]; then
             close_attention
             if command -v notify-send >/dev/null 2>&1; then
-                notify-send -u critical -a "advance" -i dialog-error "Advance Update Failed" "Update phase '$phase' failed in unattended mode." 2>/dev/null || true
+                notify-send -u critical -a "advance" -i dialog-error "$(t "Advance Update Failed")" "$(tf "Update phase '%s' failed in unattended mode." "$phase")" 2>/dev/null || true
             fi
-            ui_error "Non-interactive environment: $phase failed after $attempts retries. Aborting."
+            ui_error "$(tnf "Non-interactive environment: %s failed after %d retry. Aborting." "Non-interactive environment: %s failed after %d retries. Aborting." "$attempts" "$phase" "$attempts")"
             return 1
         fi
 
         while true; do
-            echo -e -n "${C_BOLD}Choice:${C_RESET} "
+            echo -e -n "${C_BOLD}$(t "Choice:")${C_RESET} "
             read -r -n 1 action
             echo ""
             case "$action" in
@@ -535,25 +537,25 @@ run_with_retry() {
                             recheck_status=$?
                         fi
                         if [[ $recheck_status -eq 2 ]]; then
-                            ui_warn "Lock file $lock_file is now in use by an active process. Cannot remove while active."
+                            ui_warn "$(tf "Lock file %s is now in use by an active process. Cannot remove while active." "$lock_file")"
                         elif [[ $recheck_status -eq 1 ]]; then
-                            ui_info "Lock file $lock_file was already removed. Retrying..."
+                            ui_info "$(tf "Lock file %s was already removed. Retrying..." "$lock_file")"
                             close_attention
                             attempts=0
                             break
                         else
-                            ui_info "Removing orphaned lock file: $lock_file..."
+                            ui_info "$(tf "Removing orphaned lock file: %s..." "$lock_file")"
                             if rm -f "$lock_file" 2>/dev/null || sudo rm -f "$lock_file"; then
-                                ui_ok "Orphaned lock file removed: $lock_file"
+                                ui_ok "$(tf "Orphaned lock file removed: %s" "$lock_file")"
                                 close_attention
                                 attempts=0
                                 break
                             else
-                                ui_error "Failed to remove lock file: $lock_file"
+                                ui_error "$(tf "Failed to remove lock file: %s" "$lock_file")"
                             fi
                         fi
                     else
-                        echo "Invalid choice."
+                        printf '%s\n' "$(t "Invalid choice.")"
                     fi ;;
                 [Rr]) close_attention; attempts=0; break ;;
                 [Oo])
@@ -564,7 +566,7 @@ run_with_retry() {
                         attempts=0
                         break
                     else
-                        echo "Invalid choice."
+                        printf '%s\n' "$(t "Invalid choice.")"
                     fi ;;
                 [Ii])
                     if [[ "$has_interactive" == true ]]; then
@@ -584,17 +586,17 @@ run_with_retry() {
                         attempts=0
                         break
                     else
-                        echo "Invalid choice."
+                        printf '%s\n' "$(t "Invalid choice.")"
                     fi ;;
                 [Ff])
                     if [[ "$has_fallback" == true ]]; then
                         close_attention
                         return 2  # Special: fallback requested
                     else
-                        echo "Invalid choice."
+                        printf '%s\n' "$(t "Invalid choice.")"
                     fi ;;
                 [Ee])
-                    echo -e "\n${C_BOLD}Edit command below (Enter to run, Ctrl+C to cancel):${C_RESET}"
+                    echo -e "\n${C_BOLD}$(t "Edit command below (Enter to run, Ctrl+C to cancel):")${C_RESET}"
                     local custom_cmd=""
                     if read -e -r -i "$cmd" -p "> " custom_cmd; then
                         custom_cmd=$(trim "$custom_cmd")
@@ -604,15 +606,15 @@ run_with_retry() {
                             attempts=0
                             break
                         else
-                            ui_warn "Command cannot be empty. Please enter a valid command or select another option."
+                            ui_warn "$(t "Command cannot be empty. Please enter a valid command or select another option.")"
                         fi
                     else
                         echo ""
-                        ui_info "Edit cancelled."
+                        ui_info "$(t "Edit cancelled.")"
                     fi ;;
                 [Ss]) close_attention; return 1 ;;
                 [Aa]) close_attention; exit 1 ;;
-                *) echo "Invalid choice." ;;
+                *) printf '%s\n' "$(t "Invalid choice.")" ;;
             esac
         done
     done
